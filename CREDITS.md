@@ -685,6 +685,7 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   两站模型文件均未随 GLB 分发，仅作存在性/尺寸参照，几何按公开
   尺寸自建，标注 3D 重建演示、非官方渲染。
 
+- @google/model-viewer 3.5.0（assets/model-viewer.min.js，自托管）：BSD-3-Clause / Apache-2.0，Copyright Google LLC，用于价格册 601 项 GLB 3D 查看（原 unpkg CDN 在国内常加载失败，改为自托管优先、CDN 兜底）。
 - Three.js r128（assets/three.min.js、assets/OrbitControls.js）：MIT License，Copyright © 2010-2021 three.js authors，用于零件小实验 3D 舞台。
 - 圣诞树点灯实验场景（assets/lab/christmas/）：基于泉提供的参考实现，开场与控制面板为本站改造
   （index.html 及 three.module.js / OrbitControls / EffectComposer /

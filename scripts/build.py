@@ -1981,17 +1981,38 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     }
   };
   /* 真 GLB 模型查看器：model-viewer 懒加载，热点/索引/BOM/组装步骤联动 */
-  var MV_SRC = "https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
+  /* model-viewer 自托管优先（unpkg 在国内常挂死致 3D 全空白），CDN 兜底，每源 8 秒超时 */
+  function mvSources() {
+    var local = (typeof CFG !== "undefined" && CFG.asset === "site")
+      ? "assets/hardware/model-viewer.min.js" : "assets/model-viewer.min.js";
+    return [local,
+      "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js",
+      "https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"];
+  }
   function loadModelViewer(cb) {
     if (window.customElements && customElements.get("model-viewer")) { cb(true); return; }
     if (window.__mvLoading) { window.__mvLoading.push(cb); return; }
     window.__mvLoading = [cb];
-    var s = document.createElement("script");
-    s.type = "module"; s.src = MV_SRC;
-    s.onload = function () { (window.__mvLoading || []).forEach(function (f) { f(true); }); window.__mvLoading = null; };
-    s.onerror = function () { (window.__mvLoading || []).forEach(function (f) { f(false); }); window.__mvLoading = null; };
-    document.head.appendChild(s);
+    var srcs = mvSources(), i = 0;
+    function done(ok) { var q = window.__mvLoading || []; window.__mvLoading = null;
+      q.forEach(function (f) { f(ok); }); }
+    function tryNext() {
+      if (window.customElements && customElements.get("model-viewer")) { done(true); return; }
+      if (i >= srcs.length) { done(false); return; }
+      var s = document.createElement("script"); s.type = "module"; s.src = srcs[i++];
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; s.remove(); tryNext(); } }, 8000);
+      s.onload = function () { if (settled) return; settled = true; clearTimeout(timer);
+        if (window.customElements && customElements.get("model-viewer")) done(true); else tryNext(); };
+      s.onerror = function () { if (settled) return; settled = true; clearTimeout(timer); tryNext(); };
+      document.head.appendChild(s);
+    }
+    tryNext();
   }
+  window.__loadModelViewer = loadModelViewer;
+  /* 空闲时预加载，点 3D 查看不用等组件下载 */
+  if (window.requestIdleCallback) requestIdleCallback(function () { loadModelViewer(function () {}); }, { timeout: 4000 });
+  else setTimeout(function () { loadModelViewer(function () {}); }, 2500);
   function modelUrl(file) {
     return CFG.asset === "site" ? "assets/hardware/models/" + String(file).split("/").pop() : file;
   }
@@ -3708,19 +3729,18 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
   function modelUrl(f){return CFG.asset==="site"
     ? "assets/hardware/models/"+String(f).split("/").pop() : f;}
   function loadMV(cb){
+    if(window.__loadModelViewer){window.__loadModelViewer(cb);return;}
     if(window.customElements&&customElements.get("model-viewer")){cb(true);return;}
-    if(window.__mvLoading){window.__mvLoading.push(cb);return;}
-    window.__mvLoading=[cb];
     var s=document.createElement("script");s.type="module";
-    s.src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
-    s.onload=function(){(window.__mvLoading||[]).forEach(function(f){f(true);});window.__mvLoading=null;};
-    s.onerror=function(){(window.__mvLoading||[]).forEach(function(f){f(false);});window.__mvLoading=null;};
+    s.src=(CFG.asset==="site"?"assets/hardware/model-viewer.min.js":"assets/model-viewer.min.js");
+    s.onload=function(){cb(!!(window.customElements&&customElements.get("model-viewer")));};
+    s.onerror=function(){cb(false);};
     document.head.appendChild(s);
   }
   var modal=null;
   function close(){ if(modal){modal.remove();modal=null;document.body.style.overflow="";} }
   function kaataaUrl(m){var p=(m.kaataa&&m.kaataa.path)||"assets/kaataa-esp32s3/";
-    var u=CFG.asset==="site"?p.replace(/^assets\//,"assets/hardware/"):p; return u+"?lang="+(lang==="en"?"en":"zh");}
+    var u=CFG.asset==="site"?p.replace(/^assets\//,"assets/hardware/"):p; return u+"?lang="+((typeof lang!=="undefined"&&lang==="en")?"en":"zh");}
   function open(slug,name,img){
     var m=MODELS[slug]; if(!m) return;
     if(!m.file&&m.kaataa){window.open(kaataaUrl(m),"_blank","noopener");return;}
@@ -3741,7 +3761,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
     modal.innerHTML='<div class="m3d-box"><div class="m3d-head"><div class="m3d-title"><b>'+esc(name)+
       ' · 3D 交互解析</b><span class="bv-tag">'+(m.board?esc(m.board)+" · ":"")+
       (m.grade?"分级 "+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","official-shell-cad":"官方外壳 CAD","official-cad-rebuild":"官方 CAD 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade):(m.route==="ref"?"参考设计尺寸":"照片贴图兜底"))+" · "+
-      m.dimsMm[1]+"×"+m.dimsMm[0]+"mm · "+Math.round(m.bytes/1024)+' KB</span>'+
+      m.dimsMm[1]+"×"+m.dimsMm[0]+"mm · "+Math.round(m.bytes/1024)+' KB</span></div>'+
       '<span class="bv-tools"><button type="button" data-m3d-act="front">正面</button>'+
       '<button type="button" data-m3d-act="back">背面</button>'+
       '<button type="button" data-m3d-act="prev" aria-label="上一个组件">← 组件</button>'+
@@ -3751,12 +3771,11 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<button type="button" data-m3d-act="reset">总览</button>'+
       (m.kaataa?'<a class="kaataa3d-link" href="'+kaataaUrl(m)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #0b7a6e;border-radius:999px;color:#0b7a6e;font-size:12px;text-decoration:none;background:rgba(11,122,110,.08)">"+esc(m.kaataa.label||"kaataa3d 高细节版 ↗")+"</a>':"")+
       '<button type="button" data-m3d-act="lang" aria-label="切换语言 Switch language">EN</button>'+
-      '<button type="button" data-m3d-act="lang" aria-label="切换语言 Switch language">EN</button>'+
         '<button type="button" data-m3d-act="close" aria-label="关闭">✕</button></span></div>'+
       '<div class="bv-stage m3d-stage"><model-viewer class="bv-mv" data-m3d-mv src="'+esc(modelUrl(m.file))+
       '" alt="'+esc(name)+' 3D 重建模型" camera-controls touch-action="pan-y" camera-orbit="-35deg 62deg auto" '+
       'min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto" shadow-intensity="1" '+
-      'shadow-softness="0.85" exposure="1.12" environment-image="neutral" loading="lazy">'+hots+
+      'shadow-softness="0.85" exposure="1.12" environment-image="neutral" loading="eager" reveal="auto">'+hots+
       '<div class="bv-loading" slot="poster"><div class="bv-skel" aria-hidden="true"></div><span>正在加载 3D 模型…</span></div></model-viewer><span class="drag-hint">拖动旋转 · 滚轮 / 双指缩放 · 点编号看特写</span></div>'+
       '<div class="bv-body"><div class="bv-index"><h5>组件索引</h5>'+index+'</div>'+
       '<div class="bv-detail" data-m3d-detail></div></div>'+
@@ -3816,11 +3835,17 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       else if(e.key==="ArrowRight") step(1);
       else if(e.key==="ArrowLeft") step(-1);});
     applyM3dLang();
-    loadMV(function(ok){
-      if(!ok&&mv) mv.outerHTML='<div class="bv-loading">3D 组件加载失败（网络），先看实拍图：'+
+    if(mv) mv.addEventListener("error",function(){
+      if(mv&&mv.isConnected) mv.outerHTML='<div class="bv-loading">3D 模型加载失败，先看实拍图：'+
         (img?'<br><img src="'+esc(img)+'" alt="'+esc(name)+' 实拍图" style="max-width:100%;max-height:260px">':"")+"</div>";
     });
-    if(m.hotspots&&m.hotspots[0]) select(m.hotspots[0].id);
+    loadMV(function(ok){
+      if(!ok&&mv&&mv.isConnected) mv.outerHTML='<div class="bv-loading">3D 组件加载失败（网络），先看实拍图：'+
+        (img?'<br><img src="'+esc(img)+'" alt="'+esc(name)+' 实拍图" style="max-width:100%;max-height:260px">':"")+"</div>";
+    });
+    if(m.hotspots&&m.hotspots[0]){var h0=m.hotspots[0];curId=h0.id;
+      modal.querySelectorAll("[data-m3d-hot]").forEach(function(el){el.classList.toggle("sel",el.dataset.m3dHot===h0.id);});
+      detail.innerHTML="<h4>"+h0.no+" · "+esc(h0.name)+"</h4><p>"+esc(h0.desc||"")+"</p><p>点编号或左侧索引看特写，拖动旋转。</p>";}
   }
   document.addEventListener("click",function(e){
     var b=e.target.closest("[data-model3d]"); if(!b) return;
