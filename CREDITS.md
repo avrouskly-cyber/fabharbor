@@ -725,3 +725,5 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - M5Stack Stamp-P4X（slug m5stack-stamp-p4x，价格册第 601 项，¥93）：
   参数与价格来自 M5Stack 官方商店（$12.95 模块价，https://shop.m5stack.com/products/m5stamp-esp32p4x-module ）；
   卡图 assets/m5stack-stamp-p4x.webp 与示意页 assets/stamp-p4x/ 为造物工坊程序化示意，非官方图。
+
+- 2026-12-27 新增 34 项（树莓派 17 + 乐鑫 ESP32 17，价格册 602–635）：卡图为 Raspberry Pi Ltd / Espressif 官方产品图（各自商标归权利人），仅作产品识别；价格为官方/样品参考价按汇率 7.2 折算，来源见 data/parts.json 每项 sourceUrl。新增项未建 3D：有官方文档依据的已在 note 标注依据，未建模前不展示 3D；无依据者只留实拍图。
