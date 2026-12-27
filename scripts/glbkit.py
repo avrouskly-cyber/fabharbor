@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared procedural-GLB kit for IdeaForge model rebuilds.
+"""Shared procedural-GLB kit for FabHarbor model rebuilds.
 
 Coordinate convention (same as build_esp32_s3_n16r8.py sample):
 mm everywhere in builder code; x = width, y = up (thickness/height),
@@ -319,7 +319,7 @@ def write_glb(mesh, mats, textures, path, extras, node_name='model'):
         prims.append({'attributes': attrs,
                       'indices': ia, 'material': mat_index[name]})
     gltf = {
-        'asset': {'version': '2.0', 'generator': 'IdeaForge P0 ready-3D pipeline',
+        'asset': {'version': '2.0', 'generator': 'FabHarbor P0 ready-3D pipeline',
                   'extras': extras},
         'scene': 0, 'scenes': [{'nodes': [0]}],
         'nodes': [{'mesh': 0, 'name': node_name}],

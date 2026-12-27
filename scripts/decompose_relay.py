@@ -121,7 +121,7 @@ def fetch_link_meta(url):
         if not _public_host(u.hostname):
             raise ValueError("该地址不可达或非公网")
         req = urllib.request.Request(url, headers={
-            "User-Agent": "Mozilla/5.0 (compatible; OpenHardwareWorkshop/1.0; +https://tangoai.club/tools/hardware.html)",
+            "User-Agent": "Mozilla/5.0 (compatible; FabHarbor/1.0)",
             "Accept": "text/html"})
         opener = urllib.request.build_opener(_NoRedirect)
         try:

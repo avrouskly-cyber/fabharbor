@@ -247,7 +247,7 @@ if __name__ == '__main__':
             'file': f'assets/models/{slug}.glb',
             'bytes': os.path.getsize(path),
             'route': 'ref', 'grade': 'parametric-rebuild',
-            'source': f'参数化重建（造物工坊自写，非官方渲染）：{src}；尺寸为典型版估算，针序以实物丝印为准',
+            'source': f'参数化重建（智造港自写，非官方渲染）：{src}；尺寸为典型版估算，针序以实物丝印为准',
             'dimsMm': dims, 'form': 'module', 'hotspots': hot,
         }
         print(slug, os.path.getsize(path), 'tris', mesh.tris_count(), 'hot', len(hot))

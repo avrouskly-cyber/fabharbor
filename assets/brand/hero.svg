@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="FabHarbor · 智造港 — 由一粒元器件，到一座智慧工廠">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f6f5"/>
+      <stop offset=".55" stop-color="#eef7f4"/>
+      <stop offset="1" stop-color="#e0f2ee"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16211c"/>
+      <stop offset="1" stop-color="#0b7a6e"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b4a42" flood-opacity=".14"/>
+    </filter>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#0b7a6e" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <circle cx="1010" cy="150" r="210" fill="#0b7a6e" opacity=".06"/>
+  <circle cx="610" cy="565" r="170" fill="#0e9f8f" opacity=".07"/>
+  <path d="M0 585c120-24 220 18 340 0s220-42 340-18 220 22 340 0 180-14 180-14v122H0z" fill="#0b7a6e" opacity=".06"/>
+
+  <!-- brand lockup -->
+  <g transform="translate(64 48)">
+    <rect width="42" height="42" rx="11" fill="#0b7a6e"/>
+    <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1)">
+      <rect x="10.5" y="10.5" width="19" height="19" rx="3.2"/>
+      <path d="M10.5 15H7M10.5 20H7M10.5 25H7M29.5 15H33M29.5 20H33M29.5 25H33M16 10.5V7M20 10.5V7M24 10.5V7M16 29.5V33M20 29.5V33M24 29.5V33"/>
+      <path d="M14.4 23.4V17l3.6 2.3L21.6 17l3.6 2.3 3.6-2.3v6.4" fill="#ffffff" stroke="none"/>
+      <path d="M13 27.1c2-1.4 3.7-1.4 5.8 0s3.7 1.4 5.8 0 3.7-1.4 5.8 0" stroke-width="1.8"/>
+    </g>
+    <text x="54" y="22" font-family="-apple-system,BlinkMacSystemFont,'PingFang HK','PingFang SC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="800" fill="#16211c">FabHarbor <tspan fill="#0b7a6e">· 智造港</tspan></text>
+    <text x="54.5" y="38" font-family="-apple-system,BlinkMacSystemFont,'PingFang HK','PingFang SC','Microsoft JhengHei',sans-serif" font-size="10.5" font-weight="600" fill="#52625a" letter-spacing=".6">SMART HARDWARE WORKBENCH · HONG KONG</text>
+  </g>
+
+  <!-- headline -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'PingFang HK','PingFang SC','Microsoft JhengHei',sans-serif">
+    <text x="64" y="226" font-size="60" font-weight="800" fill="url(#ink)" letter-spacing="-1">由一粒元器件，</text>
+    <text x="64" y="302" font-size="60" font-weight="800" fill="#0b7a6e" letter-spacing="-1">到一座智慧工廠。</text>
+    <text x="66" y="348" font-size="19" font-weight="600" fill="#52625a" letter-spacing=".2">From a single component to a smart factory</text>
+    <g font-size="14" font-weight="700" fill="#0b7a6e">
+      <rect x="64" y="386" width="128" height="36" rx="18" fill="#ffffff" stroke="#c3e0d9"/>
+      <text x="128" y="409" text-anchor="middle">BOM 價格冊</text>
+      <rect x="204" y="386" width="140" height="36" rx="18" fill="#ffffff" stroke="#c3e0d9"/>
+      <text x="274" y="409" text-anchor="middle">五段流程</text>
+      <rect x="356" y="386" width="128" height="36" rx="18" fill="#ffffff" stroke="#c3e0d9"/>
+      <text x="420" y="409" text-anchor="middle">買前驗證</text>
+      <rect x="496" y="386" width="116" height="36" rx="18" fill="#ffffff" stroke="#c3e0d9"/>
+      <text x="554" y="409" text-anchor="middle">3D 拆解</text>
+    </g>
+  </g>
+
+  <!-- component-to-factory illustration -->
+  <g>
+    <!-- circuit traces -->
+    <g fill="none" stroke="#0e9f8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7">
+      <path d="M700 392h58l26-26h62"/>
+      <path d="M700 420h86l30 30h58"/>
+      <path d="M700 434h52l24 24h48"/>
+      <path d="M764 366h36"/>
+      <circle cx="796" cy="366" r="5" fill="#0e9f8f"/>
+      <circle cx="746" cy="420" r="5" fill="#0e9f8f"/>
+      <circle cx="872" cy="450" r="5" fill="#0e9f8f"/>
+      <path d="M858 366h44M782 450h22"/>
+    </g>
+
+    <!-- chip -->
+    <g filter="url(#soft)">
+      <rect x="612" y="356" width="88" height="88" rx="16" fill="#ffffff" stroke="#0b7a6e" stroke-width="4"/>
+      <g stroke="#0b7a6e" stroke-width="4" stroke-linecap="round">
+        <path d="M628 342v14M646 342v14M664 342v14M682 342v14M628 444v14M646 444v14M664 444v14M682 444v14"/>
+        <path d="M598 372h14M598 390h14M598 408h14M598 426h14M700 372h14M700 390h14M700 408h14M700 426h14"/>
+      </g>
+      <path d="M636 414v-30l10 7 10-7 10 7 10-7v30z" fill="#0b7a6e"/>
+      <path d="M630 426c7-5 13-5 20 0s13 5 20 0 13-5 20 0" fill="none" stroke="#0e9f8f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="656" cy="368" r="6" fill="#f5a623"/>
+    </g>
+
+    <!-- harbor water & quay -->
+    <g fill="none" stroke="#0e9f8f" stroke-linecap="round">
+      <path d="M760 548c22-12 44-12 66 0s44 12 66 0 44-12 66 0 44 12 66 0 44-12 66 0" stroke-width="5" opacity=".55"/>
+      <path d="M808 580c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0" stroke-width="4" opacity=".35"/>
+      <path d="M856 606c18-8 36-8 54 0s36 8 54 0 36-8 54 0" stroke-width="3" opacity=".25"/>
+    </g>
+    <rect x="760" y="506" width="356" height="34" rx="8" fill="#0b7a6e"/>
+    <rect x="760" y="506" width="356" height="9" rx="4.5" fill="#0e9f8f"/>
+
+    <!-- factory -->
+    <g filter="url(#soft)">
+      <rect x="806" y="408" width="178" height="98" rx="10" fill="#ffffff" stroke="#0b7a6e" stroke-width="4"/>
+      <path d="M816 408l28-30 28 30 28-30 28 30 28-30 28 30" fill="#e0f2ee" stroke="#0b7a6e" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="826" y="438" width="30" height="24" rx="5" fill="#0e9f8f" opacity=".75"/>
+      <rect x="872" y="438" width="30" height="24" rx="5" fill="#0e9f8f" opacity=".55"/>
+      <rect x="918" y="438" width="30" height="24" rx="5" fill="#0e9f8f" opacity=".75"/>
+      <rect x="842" y="476" width="42" height="30" rx="5" fill="#0b7a6e"/>
+      <rect x="902" y="476" width="58" height="12" rx="6" fill="#fdf0d7" stroke="#9a5b00" stroke-width="2"/>
+      <!-- antenna -->
+      <path d="M972 408V368" stroke="#0b7a6e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="972" cy="362" r="7" fill="#f5a623"/>
+      <path d="M956 380c6-8 26-8 32 0" fill="none" stroke="#0e9f8f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- gantry crane -->
+    <g fill="none" stroke="#0b7a6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1014 506V360h86M1014 392h86M1054 360v-22"/>
+      <path d="M1054 338v42"/>
+      <path d="M1068 506V414h42v92"/>
+      <path d="M1014 506h-18M1100 506h18"/>
+    </g>
+    <rect x="1040" y="380" width="28" height="26" rx="4" fill="#fdf0d7" stroke="#9a5b00" stroke-width="2.5"/>
+    <path d="M1040 393h28M1054 380v26" stroke="#9a5b00" stroke-width="2"/>
+
+    <!-- containers -->
+    <g stroke="#0b7a6e" stroke-width="3">
+      <rect x="770" y="474" width="42" height="26" rx="4" fill="#e0f2ee"/>
+      <rect x="722" y="478" width="40" height="22" rx="4" fill="#fdf0d7" stroke="#9a5b00"/>
+      <path d="M776 482h30M776 491h30M728 486h28M728 494h28" stroke-width="2" opacity=".65"/>
+    </g>
+
+    <!-- floating components -->
+    <g>
+      <g transform="translate(902 250) rotate(8)">
+        <rect width="58" height="34" rx="8" fill="#ffffff" stroke="#0b7a6e" stroke-width="3"/>
+        <path d="M10 10h12v14H10zM32 14h16M32 22h16" stroke="#0e9f8f" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(1010 292) rotate(-8)">
+        <circle r="24" fill="#ffffff" stroke="#0b7a6e" stroke-width="3"/>
+        <path d="M-12 0h24M0-12v24" stroke="#0e9f8f" stroke-width="3" stroke-linecap="round"/>
+        <circle r="6" fill="#f5a623"/>
+      </g>
+      <g transform="translate(830 286) rotate(-4)">
+        <rect width="48" height="30" rx="7" fill="#e0f2ee" stroke="#0b7a6e" stroke-width="3"/>
+        <path d="M8 15l8-7 8 14 8-14 8 7" fill="none" stroke="#0b7a6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- footer line -->
+  <text x="64" y="632" font-family="-apple-system,BlinkMacSystemFont,'PingFang HK','PingFang SC','Microsoft JhengHei',sans-serif" font-size="13" font-weight="600" fill="#52625a" letter-spacing=".4">FabHarbor · 智造港 — 先算帳、再驗證、後動手</text>
+</svg>

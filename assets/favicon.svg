@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b7a6e"/><text x="32" y="42" font-size="30" font-family="sans-serif" font-weight="700" fill="#fff" text-anchor="middle">IF</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FabHarbor · 智造港">
+  <rect width="64" height="64" rx="15" fill="#0b7a6e"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="17" y="15" width="30" height="30" rx="5"/>
+    <path d="M17 22h-5M17 30h-5M17 38h-5M47 22h5M47 30h5M47 38h5M25 15v-5M32 15v-5M39 15v-5M25 49v-5M32 49v-5M39 49v-5"/>
+    <path d="M23 36V27l5.5 3.5L34 27l5.5 3.5L45 27v9" fill="#ffffff" stroke="none"/>
+    <path d="M21 40.5c3-2 5.5-2 8.5 0s5.5 2 8.5 0 5.5-2 8.5 0" stroke-width="2.6"/>
+  </g>
+</svg>

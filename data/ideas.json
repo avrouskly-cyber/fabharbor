@@ -3111,7 +3111,7 @@
    "checkedAt": "2026-12-22",
    "resultNote": "iterx desktop-assistant 实证（ESP32-S3+DHT+OLED+语音链）：INMP441+MAX98357A 已录入 iterx，check/build/sim 全过（2026-12-22）；I2S 全双工 GPIO5 BCLK / GPIO6 WS 共用、GPIO7 麦克风 SD、GPIO10 功放 DIN，串口 i2s:ready，OLED 显示 25.0C/50%。仿真由 iterx 驱动（Apache-2.0）。",
    "wiringImage": "assets/sim/desktop-assistant-wiring.png",
-   "wiringImageUrl": "https://tangoai.club/tools/assets/hardware/desktop-assistant-wiring.png",
+   "wiringImageUrl": "assets/sim/desktop-assistant-wiring.png",
    "screenOutput": "串口：i2s:ready\nOLED：25.0C / 50%",
    "artifacts": {
     "idea": "小智桌面助手",
@@ -3200,7 +3200,7 @@
     "boundary": "仿真验逻辑与接线：INMP441/MAX98357 驱动在仿真中 bypass（legacy i2s.h），音质/功耗/WiFi 稳定性验不了；过程展示为事件时间线+重建帧动图，无连续像素帧序列/视频。"
    },
    "screenImage": "assets/sim/desktop-assistant-oled.png",
-   "screenImageUrl": "https://tangoai.club/tools/assets/hardware/desktop-assistant-oled.png"
+   "screenImageUrl": "assets/sim/desktop-assistant-oled.png"
   }
  ]
 }

@@ -555,7 +555,7 @@ def write_glb(mesh, textures, path):
               '厂商/批次未标注，细节以实物为准')
     gltf = {
         'asset': {'version': '2.0',
-                  'generator': 'IdeaForge procedural rebuild (esp32-s3-n16r8 sample)',
+                  'generator': 'FabHarbor procedural rebuild (esp32-s3-n16r8 sample)',
                   'extras': {'board': 'ESP32-S3 N16R8 双 USB-C 裸板（2x22，排针未焊）',
                              'source_grade': 'photo-datasheet-rebuild',
                              'source': source,

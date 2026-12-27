@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""造物工坊 IdeaForge 宣传图生成（读 cover_copy.py 配置出图）。
+"""FabHarbor · 智造港 宣传图生成（读 cover_copy.py 配置出图）。
 
 产物：
 - cover-base-v2.png  无字底图 1600x900：渐变底 + 右侧两块板面板（2026-12-25
-  泉令：ESP-Mosaico 醒目大图 + ESP32-S3，均为泉用 kaataa3d 制作的高精度
+  ：ESP-Mosaico 醒目大图 + ESP32-S3，均为FabHarbor 3D 制作的高精度
   3D 截图裁主体，标签条留空）。网页文字层 HTML/CSS 叠加，四语共用这一张，
   切语言不换图。板面丝印等模型固有文字除外。
 - cover-og-zh.png og 例外静态图（中文版，含文字）：社交抓取不执行 HTML 叠字，
@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-# 右侧宣传位两块板（kaataa3d 高精度 3D 截图裁主体，无 UI 框）：
+# 右侧宣传位两块板（FabHarbor 3D 高精度 3D 截图裁主体，无 UI 框）：
 # (文件, x, y, 图宽, 图高)；标签条在图下方 40px，文字走文字层/og 绘制
 BOARD_CARDS = [('esp-mosaico-v2.jpg', 916, 170, 578, 340),
                ('esp32-s3-kaataa.jpg', 916, 564, 578, 196)]
@@ -94,7 +94,7 @@ def base_canvas():
     for gx in range(880, 1580, 46):
         for gy in range(60, 870, 46):
             d.ellipse([gx, gy, gx + 5, gy + 5], fill=(14, 140, 128, 110))
-    # 右侧两块板面板（框标题/kaataa3d 是文字层，不进底图；进度条无字保留）
+    # 右侧两块板面板（框标题/FabHarbor 3D 是文字层，不进底图；进度条无字保留）
     rr(d, [DX, DY, DX + DW, DY + DH], 34, fill=(255, 255, 255, 190), outline=TEAL, width=3)
     d.line([DX + 36, DY + 68, DX + DW - 36, DY + 68], fill=(215, 232, 227), width=6)
     d.line([DX + 36, DY + 68, DX + DW - 36, DY + 68], fill=AMBER, width=6)
@@ -149,7 +149,7 @@ def render_og(lang='zh'):
         d.text((86, 788 + i * 36), link, font=font('en', 23), fill=GREY)
     d.text((DX + 36, DY + 22), c['frame_title'],
            font=fit(lang, c['frame_title'], 'sans', DW - 72 - 170, 30), fill=INK)
-    d.text((DX + DW - 36, DY + 28), 'kaataa3d', font=font('en', 28, 'sansb'), fill=TEALD, anchor='ra')
+    d.text((DX + DW - 36, DY + 28), 'FabHarbor 3D', font=font('en', 28, 'sansb'), fill=TEALD, anchor='ra')
     for label, (_, x, y, w, h) in zip(c['parts'], BOARD_CARDS):
         d.text((x + 14, y + h + 8), label, font=fit(lang, label, 'sans', w - 28, 22, 13), fill=INK)
     return img

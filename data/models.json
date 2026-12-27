@@ -1,6 +1,6 @@
 {
  "meta": {
-  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 与 core-100 补充批分级见各条 grade/source；esp-mosaico 为泉用 kaataa3d 制作的高细节页（无 GLB，kaataa 字段指向展示页）；参数以官方文档/BOM为准",
+  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 与 core-100 补充批分级见各条 grade/source；esp-mosaico 为 FabHarbor 高细节 3D 展示页（无 GLB，kaataa 字段指向展示页）；参数以官方文档/BOM为准",
   "count": 601,
   "rule20261227": "无开源文档/尺寸依据不展示3D（show3d=false），只留实拍图；有文档按文档真3D。",
   "show3dCount": 66
@@ -177,11 +177,11 @@
     }
    ],
    "kaataa": {
-    "tool": "kaataa3d",
-    "author": "泉",
+    "tool": "fabharbor",
+    "author": "FabHarbor",
     "board": "ESP32-S3-DevKitC-1 N16R8",
     "path": "assets/kaataa-esp32s3/",
-    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），与本查看器并列"
+    "note": "FabHarbor 高细节 3D 展示模型（程序化 Three.js，非 GLB），与本查看器并列"
    },
    "show3d": true,
    "docBasis": "照片与同版式公开规格重建（尺寸未经实测验证）：卡片实拍（双 USB-C N16R8 裸板）+ WROOM-1 模组官方尺寸 18.0x25.5mm + 同版式克隆板公开规格 PCB 57.15x27.94mm/排针 2x22·2.54mm； STEP、非实测，厂商/批次未标注，细节以实物为准"
@@ -277,7 +277,7 @@
     "label": "程序化 3D 解析 ↗",
     "path": "assets/kaataa-esp32-cam/",
     "board": "ESP32-CAM",
-    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写），点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
+    "note": "FabHarbor 程序化 Three.js 建模，点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
    },
    "show3d": true,
    "docBasis": "参数化重建：Ai-Thinker 规格 40.5×27mm + 卡片实拍（模组/摄像头/microSD 背槽/2×8 排针）。立创 EDA C277946 3D 权利归立创，未核到可分发条款，未使用。3D 重建演示，渲染。"
@@ -357,11 +357,11 @@
     }
    ],
    "kaataa": {
-    "tool": "kaataa3d",
-    "author": "泉",
+    "tool": "fabharbor",
+    "author": "FabHarbor",
     "board": "Raspberry Pi 5（点器件看 CPU / 电源 / GPIO / RP1 特写与背面）",
     "path": "assets/kaataa-pi5/",
-    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），点器件看 CPU / 电源 / GPIO / RP1 特写与背面，与本查看器并列"
+    "note": "FabHarbor 高细节 3D 展示模型（程序化 Three.js，非 GLB），点器件看 CPU / 电源 / GPIO / RP1 特写与背面，与本查看器并列"
    },
    "show3d": true,
    "docBasis": "Raspberry Pi 官方整板 3D STEP With Graphics（MIT，https://pip.raspberrypi.com/categories/892-raspberry-pi-5 ，RP-010082-CA-1）转 GLB 并抽稀至可分发体积；几何为官方模型，抽稀后细节以实物为准。3D 重建演示"
@@ -481,7 +481,7 @@
     "label": "程序化 3D 解析 ↗",
     "path": "assets/kaataa-pi-zero-2w/",
     "board": "Raspberry Pi Zero 2 W",
-    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写），点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
+    "note": "FabHarbor 程序化 Three.js 建模，点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
    },
    "show3d": true,
    "docBasis": "参数化重建：官方机械尺寸 65×30mm + 卡片实拍布局。GrabCAD 社区 STEP （https://grabcad.com/library/raspberry-pi-zero-2-w-1 ）授权为私人/非商用公开，未随 GLB 分发。3D 重建演示，渲染。"
@@ -565,7 +565,7 @@
     "label": "程序化 3D 解析 ↗",
     "path": "assets/kaataa-uno-r4/",
     "board": "Arduino Uno R4 WiFi",
-    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写），点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
+    "note": "FabHarbor 程序化 Three.js 建模，点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
    },
    "show3d": true,
    "docBasis": "Arduino 官方 STEP（ABX00087，https://docs.arduino.cc/hardware/uno-r4-wifi/ ）转 GLB 并抽稀。3D 重建演示，渲染。"
@@ -644,7 +644,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-5": {
    "file": "assets/models/orange-pi-5.glb",
@@ -1117,15 +1117,15 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "raspberry-pi-pico-2": {
    "kaataa": {
-    "tool": "kaataa3d",
-    "author": "泉",
+    "tool": "fabharbor",
+    "author": "FabHarbor",
     "board": "Raspberry Pi Pico 2（点器件切换视角、看引脚图）",
     "path": "assets/kaataa-pico2/",
-    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），点器件切换视角、看引脚图，与本查看器并列"
+    "note": "FabHarbor 高细节 3D 展示模型（程序化 Three.js，非 GLB），点器件切换视角、看引脚图，与本查看器并列"
    },
    "file": "assets/models/raspberry-pi-pico-2.glb",
    "bytes": 695732,
@@ -1241,7 +1241,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi5-active-cooler": {
    "file": "assets/models/pi5-active-cooler.glb",
@@ -1597,7 +1597,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sensecap-watcher": {
    "file": "assets/models/sensecap-watcher.glb",
@@ -1649,7 +1649,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "watchy-board": {
    "file": "assets/models/watchy-board.glb",
@@ -1725,7 +1725,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp32-c6-board": {
    "file": "assets/models/esp32-c6-board.glb",
@@ -1876,7 +1876,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "raspberry-pi-pico-2w": {
    "file": "assets/models/raspberry-pi-pico-2w.glb",
@@ -2070,7 +2070,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sense-hat": {
    "file": "assets/models/sense-hat.glb",
@@ -2221,7 +2221,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-zero-case": {
    "file": "assets/models/pi-zero-case.glb",
@@ -2273,7 +2273,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "nvme-hat-ssd": {
    "file": "assets/models/nvme-hat-ssd.glb",
@@ -2349,7 +2349,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "large-storage-drive": {
    "file": "assets/models/large-storage-drive.glb",
@@ -2401,7 +2401,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp32-c3-supermini": {
    "file": "assets/models/esp32-c3-supermini.glb",
@@ -2477,7 +2477,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiao-esp32c6": {
    "file": "assets/models/xiao-esp32c6.glb",
@@ -2628,7 +2628,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp8266-nodemcu": {
    "file": "assets/models/esp8266-nodemcu.glb",
@@ -2704,7 +2704,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "arduino-nano-every": {
    "file": "assets/models/arduino-nano-every.glb",
@@ -2855,7 +2855,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rp2040-zero": {
    "file": "assets/models/rp2040-zero.glb",
@@ -2931,7 +2931,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiao-rp2040": {
    "file": "assets/models/xiao-rp2040.glb",
@@ -3283,7 +3283,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "waveshare-esp32s3-touch-128": {
    "file": "assets/models/waveshare-esp32s3-touch-128.glb",
@@ -3335,7 +3335,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-zero-3": {
    "file": "assets/models/orange-pi-zero-3.glb",
@@ -3636,7 +3636,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ttgo-t-display": {
    "file": "assets/models/ttgo-t-display.glb",
@@ -3712,7 +3712,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lilygo-t-embed": {
    "file": "assets/models/lilygo-t-embed.glb",
@@ -3788,7 +3788,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "waveshare-esp32s3-round": {
    "file": "assets/models/waveshare-esp32s3-round.glb",
@@ -3840,7 +3840,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "raspberry-pi-4": {
    "file": "assets/models/raspberry-pi-4.glb",
@@ -4178,7 +4178,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaozhi-assembly": {
    "file": "assets/models/xiaozhi-assembly.glb",
@@ -4344,7 +4344,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "su-03t": {
    "file": "assets/models/su-03t.glb",
@@ -4410,7 +4410,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "inmp441": {
    "file": "assets/models/inmp441.glb",
@@ -4686,7 +4686,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sg90": {
    "file": "assets/models/sg90.glb",
@@ -4817,7 +4817,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-camera-3": {
    "file": "assets/models/pi-camera-3.glb",
@@ -4910,7 +4910,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dupont-wires": {
    "file": "assets/models/dupont-wires.glb",
@@ -4950,7 +4950,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "breadboard": {
    "file": "assets/models/breadboard.glb",
@@ -5170,7 +5170,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ws2812-strip": {
    "file": "assets/models/ws2812-strip.glb",
@@ -5485,7 +5485,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-c-cable": {
    "file": "assets/models/usb-c-cable.glb",
@@ -5525,7 +5525,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pin-headers": {
    "file": "assets/models/pin-headers.glb",
@@ -5577,7 +5577,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "alligator-clip-leads": {
    "file": "assets/models/alligator-clip-leads.glb",
@@ -5617,7 +5617,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "perfboard": {
    "file": "assets/models/perfboard.glb",
@@ -5657,7 +5657,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp32-io-shield": {
    "file": "assets/models/esp32-io-shield.glb",
@@ -5709,7 +5709,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "standoff-screw-kit": {
    "file": "assets/models/standoff-screw-kit.glb",
@@ -5761,7 +5761,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "acrylic-base-plate": {
    "file": "assets/models/acrylic-base-plate.glb",
@@ -5801,7 +5801,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ov2640-camera": {
    "file": "assets/models/ov2640-camera.glb",
@@ -5905,7 +5905,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ov5640-camera": {
    "file": "assets/models/ov5640-camera.glb",
@@ -5957,7 +5957,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "max9814-mic": {
    "file": "assets/models/max9814-mic.glb",
@@ -6009,7 +6009,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "electret-microphone": {
    "file": "assets/models/electret-microphone.glb",
@@ -6061,7 +6061,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "audio-jack-35mm": {
    "file": "assets/models/audio-jack-35mm.glb",
@@ -6113,7 +6113,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hc-05-bluetooth": {
    "file": "assets/models/hc-05-bluetooth.glb",
@@ -6293,7 +6293,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ipex-fpc-antenna": {
    "file": "assets/models/ipex-fpc-antenna.glb",
@@ -6333,7 +6333,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "antenna-24g-rod": {
    "file": "assets/models/antenna-24g-rod.glb",
@@ -6373,7 +6373,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gps-neo6m-module": {
    "file": "assets/models/gps-neo6m-module.glb",
@@ -6501,7 +6501,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-boost-module": {
    "file": "assets/models/usb-boost-module.glb",
@@ -6553,7 +6553,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lipo-protection-1s": {
    "file": "assets/models/lipo-protection-1s.glb",
@@ -6605,7 +6605,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "led-kit-5mm": {
    "file": "assets/models/led-kit-5mm.glb",
@@ -6657,7 +6657,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "resistor-kit": {
    "file": "assets/models/resistor-kit.glb",
@@ -6709,7 +6709,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "capacitor-kit": {
    "file": "assets/models/capacitor-kit.glb",
@@ -6761,7 +6761,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tactile-buttons": {
    "file": "assets/models/tactile-buttons.glb",
@@ -6813,7 +6813,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rotary-encoder-ec11": {
    "file": "assets/models/rotary-encoder-ec11.glb",
@@ -6865,7 +6865,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "buzzer-module": {
    "file": "assets/models/buzzer-module.glb",
@@ -6917,7 +6917,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "toggle-switch-spdt": {
    "file": "assets/models/toggle-switch-spdt.glb",
@@ -6969,7 +6969,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tb6612-motor-driver": {
    "file": "assets/models/tb6612-motor-driver.glb",
@@ -7074,7 +7074,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tt-geared-motor": {
    "file": "assets/models/tt-geared-motor.glb",
@@ -7191,7 +7191,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mg996r-servo": {
    "file": "assets/models/mg996r-servo.glb",
@@ -7401,7 +7401,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rc522-rfid": {
    "file": "assets/models/rc522-rfid.glb",
@@ -7453,14 +7453,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "am312-pir": {
    "file": "assets/models/am312-pir.glb",
    "bytes": 157660,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：AM312 按泉给 HC-SR312(AM312) 说明书 PDF（Adafruit 4871 附件）重建：PCB 10×8mm、VCC/VOUT/GND、DC2.7–12V、延时2秒、小菲涅尔透镜Ø约12mm（卡片图）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：AM312 按 HC-SR312(AM312) 说明书 PDF（Adafruit 4871 附件）重建：PCB 10×8mm、VCC/VOUT/GND、DC2.7–12V、延时2秒、小菲涅尔透镜Ø约12mm（卡片图）；针序以实物丝印为准",
    "dimsMm": [
     8.0,
     10.0
@@ -7529,7 +7529,7 @@
     }
    ],
    "show3d": true,
-   "docBasis": "参数化真3D重建（造物工坊自写，渲染、非照片平铺）：AM312 按泉给 HC-SR312(AM312) 说明书 PDF（Adafruit 4871 附件）重建：PCB 10×8mm、VCC/VOUT/GND、DC2.7–12V、延时2秒、小菲涅尔透镜Ø约12mm（卡片图）；针序以实物丝印为准"
+   "docBasis": "参数化真3D重建（智造港自写，渲染、非照片平铺）：AM312 按 HC-SR312(AM312) 说明书 PDF（Adafruit 4871 附件）重建：PCB 10×8mm、VCC/VOUT/GND、DC2.7–12V、延时2秒、小菲涅尔透镜Ø约12mm（卡片图）；针序以实物丝印为准"
   },
   "solar-panel": {
    "file": "assets/models/solar-panel.glb",
@@ -7569,7 +7569,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "solar-charge-controller": {
    "file": "assets/models/solar-charge-controller.glb",
@@ -7621,7 +7621,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "3d-printed-parts": {
    "file": "assets/models/3d-printed-parts.glb",
@@ -7673,7 +7673,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lipo-battery-250mah": {
    "file": "assets/models/lipo-battery-250mah.glb",
@@ -7725,7 +7725,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lipo-battery": {
    "file": "assets/models/lipo-battery.glb",
@@ -7777,7 +7777,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bird-nest-box": {
    "file": "assets/models/bird-nest-box.glb",
@@ -7829,7 +7829,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "epaper-price-tag": {
    "file": "assets/models/epaper-price-tag.glb",
@@ -7881,7 +7881,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "st7789-tft-display": {
    "file": "assets/models/st7789-tft-display.glb",
@@ -7933,7 +7933,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "small-display": {
    "file": "assets/models/small-display.glb",
@@ -7985,7 +7985,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "touch-display-7inch": {
    "file": "assets/models/touch-display-7inch.glb",
@@ -8037,7 +8037,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "portable-display": {
    "file": "assets/models/portable-display.glb",
@@ -8089,7 +8089,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "epaper-154": {
    "file": "assets/models/epaper-154.glb",
@@ -8141,7 +8141,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "epaper-29": {
    "file": "assets/models/epaper-29.glb",
@@ -8193,7 +8193,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rf-433mhz-module": {
    "file": "assets/models/rf-433mhz-module.glb",
@@ -8245,7 +8245,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ir-transceiver-module": {
    "file": "assets/models/ir-transceiver-module.glb",
@@ -8297,7 +8297,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-ai-camera-imx500": {
    "file": "assets/models/pi-ai-camera-imx500.glb",
@@ -8349,7 +8349,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-hq-camera": {
    "file": "assets/models/pi-hq-camera.glb",
@@ -8401,7 +8401,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "respeaker-2mic-hat": {
    "file": "assets/models/respeaker-2mic-hat.glb",
@@ -8453,7 +8453,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-microphone": {
    "file": "assets/models/usb-microphone.glb",
@@ -8505,7 +8505,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-sound-card": {
    "file": "assets/models/usb-sound-card.glb",
@@ -8557,7 +8557,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ds18b20-probe": {
    "file": "assets/models/ds18b20-probe.glb",
@@ -8649,14 +8649,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bno085-imu": {
    "file": "assets/models/bno085-imu.glb",
    "bytes": 93168,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：BNO085 板典型版 24×18mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：BNO085 板典型版 24×18mm；针序以实物丝印为准",
    "dimsMm": [
     18,
     24
@@ -8702,14 +8702,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "vl53l0x-tof": {
    "file": "assets/models/vl53l0x-tof.glb",
    "bytes": 93096,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：VL53L0X 小板典型版 20×16mm（双光学窗凸起）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：VL53L0X 小板典型版 20×16mm（双光学窗凸起）；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -8755,7 +8755,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pca9685-servo-driver": {
    "file": "assets/models/pca9685-servo-driver.glb",
@@ -8937,7 +8937,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rc-car-chassis": {
    "file": "assets/models/rc-car-chassis.glb",
@@ -8977,7 +8977,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ups-hat": {
    "file": "assets/models/ups-hat.glb",
@@ -9029,7 +9029,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "csi-camera-cable": {
    "file": "assets/models/csi-camera-cable.glb",
@@ -9069,7 +9069,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hdmi-cable": {
    "file": "assets/models/hdmi-cable.glb",
@@ -9109,7 +9109,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "micro-hdmi-adapter": {
    "file": "assets/models/micro-hdmi-adapter.glb",
@@ -9161,7 +9161,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "otg-cable": {
    "file": "assets/models/otg-cable.glb",
@@ -9201,7 +9201,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hdmi-capture": {
    "file": "assets/models/hdmi-capture.glb",
@@ -9253,7 +9253,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bluetooth-gamepad": {
    "file": "assets/models/bluetooth-gamepad.glb",
@@ -9305,7 +9305,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "zigbee-thread-coordinator": {
    "file": "assets/models/zigbee-thread-coordinator.glb",
@@ -9357,7 +9357,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "two-way-mirror": {
    "file": "assets/models/two-way-mirror.glb",
@@ -9397,7 +9397,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rtsp-ip-camera": {
    "file": "assets/models/rtsp-ip-camera.glb",
@@ -9449,7 +9449,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "atx-control-cable": {
    "file": "assets/models/atx-control-cable.glb",
@@ -9489,7 +9489,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "oled-13-sh1106": {
    "file": "assets/models/oled-13-sh1106.glb",
@@ -9541,7 +9541,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "display-128-gc9a01": {
    "file": "assets/models/display-128-gc9a01.glb",
@@ -9593,7 +9593,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "display-154-st7789": {
    "file": "assets/models/display-154-st7789.glb",
@@ -9645,7 +9645,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "display-20-st7789": {
    "file": "assets/models/display-20-st7789.glb",
@@ -9697,7 +9697,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "display-24-ili9341": {
    "file": "assets/models/display-24-ili9341.glb",
@@ -9749,7 +9749,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "display-28-ili9341": {
    "file": "assets/models/display-28-ili9341.glb",
@@ -9801,7 +9801,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-display-35-gpio": {
    "file": "assets/models/pi-display-35-gpio.glb",
@@ -9853,7 +9853,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-display-35-hdmi": {
    "file": "assets/models/pi-display-35-hdmi.glb",
@@ -9905,7 +9905,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "display-5-hdmi": {
    "file": "assets/models/display-5-hdmi.glb",
@@ -9957,7 +9957,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "epaper-42": {
    "file": "assets/models/epaper-42.glb",
@@ -10009,7 +10009,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "epaper-75": {
    "file": "assets/models/epaper-75.glb",
@@ -10061,7 +10061,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ws2812-matrix-8x8": {
    "file": "assets/models/ws2812-matrix-8x8.glb",
@@ -10113,7 +10113,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "max7219-matrix": {
    "file": "assets/models/max7219-matrix.glb",
@@ -10165,7 +10165,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tm1637-display": {
    "file": "assets/models/tm1637-display.glb",
@@ -10217,7 +10217,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lcd1602-i2c": {
    "file": "assets/models/lcd1602-i2c.glb",
@@ -10269,7 +10269,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "speaker-3w-40mm": {
    "file": "assets/models/speaker-3w-40mm.glb",
@@ -10321,7 +10321,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "speaker-5w-40mm": {
    "file": "assets/models/speaker-5w-40mm.glb",
@@ -10373,7 +10373,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "speaker-cavity": {
    "file": "assets/models/speaker-cavity.glb",
@@ -10425,7 +10425,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bone-conduction-transducer": {
    "file": "assets/models/bone-conduction-transducer.glb",
@@ -10477,7 +10477,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pam8403-amp": {
    "file": "assets/models/pam8403-amp.glb",
@@ -10529,7 +10529,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dfplayer-mini": {
    "file": "assets/models/dfplayer-mini.glb",
@@ -10581,7 +10581,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "vs1053-audio-module": {
    "file": "assets/models/vs1053-audio-module.glb",
@@ -10633,7 +10633,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pam8610-amp": {
    "file": "assets/models/pam8610-amp.glb",
@@ -10685,7 +10685,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tpa3116-amp": {
    "file": "assets/models/tpa3116-amp.glb",
@@ -10737,14 +10737,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dht11-sensor": {
    "file": "assets/models/dht11-sensor.glb",
    "bytes": 85952,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：DHT11 模块典型版 24×16mm（蓝色栅格外壳凸起+3针）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：DHT11 模块典型版 24×16mm（蓝色栅格外壳凸起+3针）；针序以实物丝印为准",
    "dimsMm": [
     16,
     24
@@ -10790,14 +10790,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rain-sensor-module": {
    "file": "assets/models/rain-sensor-module.glb",
    "bytes": 113512,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：雨滴模块典型版：控制板32×14mm+独立叉指感应板（LM393）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：雨滴模块典型版：控制板32×14mm+独立叉指感应板（LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     48,
     40
@@ -10891,14 +10891,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "flame-sensor-module": {
    "file": "assets/models/flame-sensor-module.glb",
    "bytes": 88532,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：火焰传感器模块典型版 32×14mm（红外探头+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：火焰传感器模块典型版 32×14mm（红外探头+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     14.0,
     32.0
@@ -10980,14 +10980,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sound-sensor-module": {
    "file": "assets/models/sound-sensor-module.glb",
    "bytes": 90180,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：声音传感器模块典型版 32×14mm（驻极体咪头+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：声音传感器模块典型版 32×14mm（驻极体咪头+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     14.0,
     32.0
@@ -11069,14 +11069,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hall-sensor-module": {
    "file": "assets/models/hall-sensor-module.glb",
    "bytes": 47872,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：霍尔模块典型版 26×15mm（TO-92霍尔元件+指示灯，S/+/-）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：霍尔模块典型版 26×15mm（TO-92霍尔元件+指示灯，S/+/-）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     15.0,
     26.0
@@ -11134,7 +11134,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ssr-module-g3mb": {
    "file": "assets/models/ssr-module-g3mb.glb",
@@ -11186,7 +11186,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mosfet-driver-module": {
    "file": "assets/models/mosfet-driver-module.glb",
@@ -11238,14 +11238,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ina219-sensor": {
    "file": "assets/models/ina219-sensor.glb",
    "bytes": 102820,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：INA219 板典型版 26×20mm（SOIC-8+采样电阻+螺丝端子凸起）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：INA219 板典型版 26×20mm（SOIC-8+采样电阻+螺丝端子凸起）；针序以实物丝印为准",
    "dimsMm": [
     20,
     26
@@ -11315,14 +11315,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ldr-sensor-module": {
    "file": "assets/models/ldr-sensor-module.glb",
    "bytes": 92460,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：LM393 光敏模块典型版 32×14mm（GL5528+电位器+LM393+AO/DO/GND/VCC；与3针KY-018区分）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：LM393 光敏模块典型版 32×14mm（GL5528+电位器+LM393+AO/DO/GND/VCC；与3针KY-018区分）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     14.0,
     32.0
@@ -11404,7 +11404,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "joystick-module-ky023": {
    "file": "assets/models/joystick-module-ky023.glb",
@@ -11456,7 +11456,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ps2-controller-kit": {
    "file": "assets/models/ps2-controller-kit.glb",
@@ -11508,7 +11508,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ir-remote-kit": {
    "file": "assets/models/ir-remote-kit.glb",
@@ -11560,7 +11560,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "respeaker-4mic-array": {
    "file": "assets/models/respeaker-4mic-array.glb",
@@ -11612,7 +11612,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lm386-amp": {
    "file": "assets/models/lm386-amp.glb",
@@ -11664,7 +11664,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-touch-display2-5": {
    "file": "assets/models/pi-touch-display2-5.glb",
@@ -11716,7 +11716,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pi-touch-display2-7": {
    "file": "assets/models/pi-touch-display2-7.glb",
@@ -11768,7 +11768,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "arducam-imx519": {
    "file": "assets/models/arducam-imx519.glb",
@@ -11820,7 +11820,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "inky-phat": {
    "file": "assets/models/inky-phat.glb",
@@ -11872,7 +11872,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "inky-impression-73": {
    "file": "assets/models/inky-impression-73.glb",
@@ -11924,7 +11924,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "csi-hdmi-adapter-tc358743": {
    "file": "assets/models/csi-hdmi-adapter-tc358743.glb",
@@ -11976,7 +11976,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "battery-holder-18650": {
    "file": "assets/models/battery-holder-18650.glb",
@@ -12028,7 +12028,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "power-bank": {
    "file": "assets/models/power-bank.glb",
@@ -12080,7 +12080,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lora-sx1262-module": {
    "file": "assets/models/lora-sx1262-module.glb",
@@ -12132,7 +12132,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pn532-nfc-module": {
    "file": "assets/models/pn532-nfc-module.glb",
@@ -12203,7 +12203,7 @@
    "bytes": 80092,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：LTR-559 小板典型版 20×16mm（光学窗凸起）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：LTR-559 小板典型版 20×16mm（光学窗凸起）；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -12249,14 +12249,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sht31-sensor": {
    "file": "assets/models/sht31-sensor.glb",
    "bytes": 81488,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SHT31 小板典型版 20×16mm（金属盖传感器+4针）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SHT31 小板典型版 20×16mm（金属盖传感器+4针）；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -12302,14 +12302,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "scd40-co2-sensor": {
    "file": "assets/models/scd40-co2-sensor.glb",
    "bytes": 93884,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SCD40 板典型版 26×20mm（白色传感器块凸起）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SCD40 板典型版 26×20mm（白色传感器块凸起）；针序以实物丝印为准",
    "dimsMm": [
     20,
     26
@@ -12355,7 +12355,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lipo-battery-1000mah": {
    "file": "assets/models/lipo-battery-1000mah.glb",
@@ -12407,7 +12407,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bird-feeder-shell": {
    "file": "assets/models/bird-feeder-shell.glb",
@@ -12459,7 +12459,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cooling-fan-5v": {
    "file": "assets/models/cooling-fan-5v.glb",
@@ -12499,7 +12499,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aluminum-heatsink-kit": {
    "file": "assets/models/aluminum-heatsink-kit.glb",
@@ -12539,7 +12539,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "auxiliary-kit": {
    "file": "assets/models/auxiliary-kit.glb",
@@ -12591,7 +12591,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "uln2003-driver": {
    "file": "assets/models/uln2003-driver.glb",
@@ -12643,7 +12643,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "a4988-stepper-driver": {
    "file": "assets/models/a4988-stepper-driver.glb",
@@ -12695,7 +12695,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "caster-wheel": {
    "file": "assets/models/caster-wheel.glb",
@@ -12735,7 +12735,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mecanum-wheels": {
    "file": "assets/models/mecanum-wheels.glb",
@@ -12775,7 +12775,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "robot-arm-kit-sg90": {
    "file": "assets/models/robot-arm-kit-sg90.glb",
@@ -12827,7 +12827,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mist-maker-108khz": {
    "file": "assets/models/mist-maker-108khz.glb",
@@ -12879,7 +12879,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mist-maker-17mhz": {
    "file": "assets/models/mist-maker-17mhz.glb",
@@ -12931,7 +12931,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-mist-module": {
    "file": "assets/models/usb-mist-module.glb",
@@ -12983,7 +12983,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "humidifier-cotton-wick": {
    "file": "assets/models/humidifier-cotton-wick.glb",
@@ -13035,7 +13035,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "capacitive-water-level-sensor": {
    "file": "assets/models/capacitive-water-level-sensor.glb",
@@ -13075,7 +13075,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "float-level-switch": {
    "file": "assets/models/float-level-switch.glb",
@@ -13115,7 +13115,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mini-submersible-pump": {
    "file": "assets/models/mini-submersible-pump.glb",
@@ -13167,7 +13167,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "peristaltic-pump": {
    "file": "assets/models/peristaltic-pump.glb",
@@ -13219,7 +13219,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "solenoid-valve-12v": {
    "file": "assets/models/solenoid-valve-12v.glb",
@@ -13271,7 +13271,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "solenoid-valve-5v": {
    "file": "assets/models/solenoid-valve-5v.glb",
@@ -13323,7 +13323,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "yf-s201-flow-sensor": {
    "file": "assets/models/yf-s201-flow-sensor.glb",
@@ -13363,7 +13363,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tds-sensor-sen0244": {
    "file": "assets/models/tds-sensor-sen0244.glb",
@@ -13403,7 +13403,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "turbo-fan-5015": {
    "file": "assets/models/turbo-fan-5015.glb",
@@ -13443,7 +13443,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "turbo-fan-7530": {
    "file": "assets/models/turbo-fan-7530.glb",
@@ -13483,7 +13483,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ptc-heater-element": {
    "file": "assets/models/ptc-heater-element.glb",
@@ -13523,7 +13523,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "polyimide-heater-film": {
    "file": "assets/models/polyimide-heater-film.glb",
@@ -13563,7 +13563,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pan-tilt-bracket": {
    "file": "assets/models/pan-tilt-bracket.glb",
@@ -13615,7 +13615,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "curtain-motor-zigbee": {
    "file": "assets/models/curtain-motor-zigbee.glb",
@@ -13667,7 +13667,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "curtain-motor-wifi": {
    "file": "assets/models/curtain-motor-wifi.glb",
@@ -13719,7 +13719,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "smart-lock-body": {
    "file": "assets/models/smart-lock-body.glb",
@@ -13771,7 +13771,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-smart-switch-1": {
    "file": "assets/models/xiaomi-smart-switch-1.glb",
@@ -13823,7 +13823,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-smart-switch-2": {
    "file": "assets/models/xiaomi-smart-switch-2.glb",
@@ -13875,7 +13875,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mijia-thermo-hygro-2": {
    "file": "assets/models/mijia-thermo-hygro-2.glb",
@@ -13927,7 +13927,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mijia-thermo-hygro-pro": {
    "file": "assets/models/mijia-thermo-hygro-pro.glb",
@@ -13979,7 +13979,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-door-sensor-2": {
    "file": "assets/models/xiaomi-door-sensor-2.glb",
@@ -14031,7 +14031,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-motion-sensor-2s": {
    "file": "assets/models/xiaomi-motion-sensor-2s.glb",
@@ -14083,7 +14083,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mijia-light-sensor": {
    "file": "assets/models/mijia-light-sensor.glb",
@@ -14135,7 +14135,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-water-guard-2": {
    "file": "assets/models/xiaomi-water-guard-2.glb",
@@ -14187,7 +14187,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-smoke-guard-2": {
    "file": "assets/models/xiaomi-smoke-guard-2.glb",
@@ -14239,7 +14239,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xiaomi-gas-guard": {
    "file": "assets/models/xiaomi-gas-guard.glb",
@@ -14291,7 +14291,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mijia-smart-plug-3": {
    "file": "assets/models/mijia-smart-plug-3.glb",
@@ -14343,7 +14343,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mijia-smart-plug-zigbee": {
    "file": "assets/models/mijia-smart-plug-zigbee.glb",
@@ -14395,7 +14395,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mijia-ir-remote": {
    "file": "assets/models/mijia-ir-remote.glb",
@@ -14447,7 +14447,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aqara-thermo-hygro": {
    "file": "assets/models/aqara-thermo-hygro.glb",
@@ -14499,7 +14499,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aqara-door-sensor": {
    "file": "assets/models/aqara-door-sensor.glb",
@@ -14551,7 +14551,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aqara-motion-sensor": {
    "file": "assets/models/aqara-motion-sensor.glb",
@@ -14603,7 +14603,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "qingping-air-lite": {
    "file": "assets/models/qingping-air-lite.glb",
@@ -14655,14 +14655,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sht30-sensor": {
    "file": "assets/models/sht30-sensor.glb",
    "bytes": 82456,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SHT30 小板典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SHT30 小板典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -14708,14 +14708,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sht40-sensor": {
    "file": "assets/models/sht40-sensor.glb",
    "bytes": 80072,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SHT40 小板典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SHT40 小板典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -14761,14 +14761,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aht20-sensor": {
    "file": "assets/models/aht20-sensor.glb",
    "bytes": 142844,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：AHT20 按 DFRobot SEN0527 公开文档重建：wiki 尺寸 30×20.5mm、DC2–5V、I2C 0x38（dfrobot.com/product-2603.html，含2D尺寸/3D STP文档）+卡片实拍布局（金属盖传感器+隔热开槽+VCC/GND/SCL/SDA镀金孔+双安装孔）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：AHT20 按 DFRobot SEN0527 公开文档重建：wiki 尺寸 30×20.5mm、DC2–5V、I2C 0x38（dfrobot.com/product-2603.html，含2D尺寸/3D STP文档）+卡片实拍布局（金属盖传感器+隔热开槽+VCC/GND/SCL/SDA镀金孔+双安装孔）；针序以实物丝印为准",
    "dimsMm": [
     20.5,
     30.0
@@ -14849,7 +14849,7 @@
     }
    ],
    "show3d": true,
-   "docBasis": "参数化真3D重建（造物工坊自写，渲染、非照片平铺）：AHT20 按 DFRobot SEN0527 公开文档重建：wiki 尺寸 30×20.5mm、DC2–5V、I2C 0x38（dfrobot.com/product-2603.html，含2D尺寸/3D STP文档）+卡片实拍布局（金属盖传感器+隔热开槽+VCC/"
+   "docBasis": "参数化真3D重建（智造港自写，渲染、非照片平铺）：AHT20 按 DFRobot SEN0527 公开文档重建：wiki 尺寸 30×20.5mm、DC2–5V、I2C 0x38（dfrobot.com/product-2603.html，含2D尺寸/3D STP文档）+卡片实拍布局（金属盖传感器+隔热开槽+VCC/"
   },
   "max6675-thermocouple": {
    "file": "assets/models/max6675-thermocouple.glb",
@@ -14889,14 +14889,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mlx90614-ir-sensor": {
    "file": "assets/models/mlx90614-ir-sensor.glb",
    "bytes": 97132,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：MLX90614 GY-906 典型版 20×16mm（TO-39金属罐凸起）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：MLX90614 GY-906 典型版 20×16mm（TO-39金属罐凸起）；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -14942,7 +14942,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "digital-thermometer-finished": {
    "file": "assets/models/digital-thermometer-finished.glb",
@@ -14994,7 +14994,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mh-z19b-co2": {
    "file": "assets/models/mh-z19b-co2.glb",
@@ -15046,7 +15046,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pms5003-pm-sensor": {
    "file": "assets/models/pms5003-pm-sensor.glb",
@@ -15098,14 +15098,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sgp30-tvoc": {
    "file": "assets/models/sgp30-tvoc.glb",
    "bytes": 79928,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SGP30 小板典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SGP30 小板典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -15151,14 +15151,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mq2-gas-sensor": {
    "file": "assets/models/mq2-gas-sensor.glb",
    "bytes": 112092,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：MQ-2 模块典型版 32×22mm（金属网罩气敏元件+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：MQ-2 模块典型版 32×22mm（金属网罩气敏元件+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     22.0,
     32.0
@@ -15240,14 +15240,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mq135-air-sensor": {
    "file": "assets/models/mq135-air-sensor.glb",
    "bytes": 113052,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：MQ-135 模块典型版 32×22mm（金属网罩气敏元件+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：MQ-135 模块典型版 32×22mm（金属网罩气敏元件+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     22.0,
     32.0
@@ -15329,7 +15329,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ze08-ch2o-sensor": {
    "file": "assets/models/ze08-ch2o-sensor.glb",
@@ -15381,7 +15381,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "door-magnet-switch": {
    "file": "assets/models/door-magnet-switch.glb",
@@ -15433,14 +15433,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sw420-vibration-sensor": {
    "file": "assets/models/sw420-vibration-sensor.glb",
    "bytes": 93984,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化重建（造物工坊自写，非官方渲染）：SW-420 模块典型版 32×14mm（卡片实拍核对：蓝色震动圆柱/103电位器/LM393/DO-GND-VCC）；尺寸为典型版估算，针序以实物丝印为准",
+   "source": "参数化重建（智造港自写，非官方渲染）：SW-420 模块典型版 32×14mm（卡片实拍核对：蓝色震动圆柱/103电位器/LM393/DO-GND-VCC）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
     14.0,
     32.0
@@ -15522,7 +15522,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sw520d-tilt-switch": {
    "file": "assets/models/sw520d-tilt-switch.glb",
@@ -15574,7 +15574,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "glass-break-sensor": {
    "file": "assets/models/glass-break-sensor.glb",
@@ -15626,7 +15626,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "leak-detection-rope": {
    "file": "assets/models/leak-detection-rope.glb",
@@ -15666,7 +15666,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ip5306-power-board": {
    "file": "assets/models/ip5306-power-board.glb",
@@ -15718,7 +15718,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "qi-wireless-charging-kit": {
    "file": "assets/models/qi-wireless-charging-kit.glb",
@@ -15770,7 +15770,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "power-adapter-12v2a": {
    "file": "assets/models/power-adapter-12v2a.glb",
@@ -15822,7 +15822,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dcdc-buck-module": {
    "file": "assets/models/dcdc-buck-module.glb",
@@ -15874,7 +15874,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-power-meter": {
    "file": "assets/models/usb-power-meter.glb",
@@ -15926,7 +15926,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ws2811": {
    "file": "assets/models/ws2811.glb",
@@ -15966,7 +15966,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sk6812-rgbw": {
    "file": "assets/models/sk6812-rgbw.glb",
@@ -16006,7 +16006,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cob-v-v": {
    "file": "assets/models/cob-v-v.glb",
@@ -16046,7 +16046,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-3": {
    "file": "assets/models/灯光-3.glb",
@@ -16098,7 +16098,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "uv-led-nm": {
    "file": "assets/models/uv-led-nm.glb",
@@ -16150,7 +16150,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-5": {
    "file": "assets/models/灯光-5.glb",
@@ -16202,7 +16202,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-6": {
    "file": "assets/models/灯光-6.glb",
@@ -16254,7 +16254,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-7": {
    "file": "assets/models/灯光-7.glb",
@@ -16306,7 +16306,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-8": {
    "file": "assets/models/灯光-8.glb",
@@ -16346,7 +16346,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-9": {
    "file": "assets/models/灯光-9.glb",
@@ -16386,7 +16386,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pwm-v": {
    "file": "assets/models/pwm-v.glb",
@@ -16438,7 +16438,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-11": {
    "file": "assets/models/灯光-11.glb",
@@ -16490,7 +16490,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "灯光-12": {
    "file": "assets/models/灯光-12.glb",
@@ -16542,7 +16542,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "音频-13": {
    "file": "assets/models/音频-13.glb",
@@ -16594,7 +16594,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "fm-rda5807-tea5767": {
    "file": "assets/models/fm-rda5807-tea5767.glb",
@@ -16646,7 +16646,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "midi-midi": {
    "file": "assets/models/midi-midi.glb",
@@ -16698,7 +16698,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "音频-16": {
    "file": "assets/models/音频-16.glb",
@@ -16750,7 +16750,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "音频-17": {
    "file": "assets/models/音频-17.glb",
@@ -16802,7 +16802,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "音频-18": {
    "file": "assets/models/音频-18.glb",
@@ -16854,7 +16854,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "i2s-dac-pcm5102": {
    "file": "assets/models/i2s-dac-pcm5102.glb",
@@ -16906,7 +16906,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "es8388": {
    "file": "assets/models/es8388.glb",
@@ -16958,7 +16958,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ld3320": {
    "file": "assets/models/ld3320.glb",
@@ -17010,7 +17010,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tts-syn6288-xfs5152": {
    "file": "assets/models/tts-syn6288-xfs5152.glb",
@@ -17062,7 +17062,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "音频-23": {
    "file": "assets/models/音频-23.glb",
@@ -17114,7 +17114,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "音频-24": {
    "file": "assets/models/音频-24.glb",
@@ -17166,7 +17166,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "isd1820": {
    "file": "assets/models/isd1820.glb",
@@ -17218,14 +17218,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "max30100": {
    "file": "assets/models/max30100.glb",
    "bytes": 93736,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：MAX30100 板典型版 24×18mm（光学窗+双LED凸起）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：MAX30100 板典型版 24×18mm（光学窗+双LED凸起）；针序以实物丝印为准",
    "dimsMm": [
     18,
     24
@@ -17271,14 +17271,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "max30205": {
    "file": "assets/models/max30205.glb",
    "bytes": 82208,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：MAX30205 小板典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：MAX30205 小板典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -17324,7 +17324,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ad8232": {
    "file": "assets/models/ad8232.glb",
@@ -17376,7 +17376,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "myoware-emg": {
    "file": "assets/models/myoware-emg.glb",
@@ -17428,7 +17428,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "spo2": {
    "file": "assets/models/spo2.glb",
@@ -17468,7 +17468,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "可穿戴健康-31": {
    "file": "assets/models/可穿戴健康-31.glb",
@@ -17508,7 +17508,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pcb-fpc": {
    "file": "assets/models/pcb-fpc.glb",
@@ -17548,7 +17548,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "可穿戴健康-33": {
    "file": "assets/models/可穿戴健康-33.glb",
@@ -17588,7 +17588,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "可穿戴健康-34": {
    "file": "assets/models/可穿戴健康-34.glb",
@@ -17640,7 +17640,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gsr-grove": {
    "file": "assets/models/gsr-grove.glb",
@@ -17692,7 +17692,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "可穿戴健康-36": {
    "file": "assets/models/可穿戴健康-36.glb",
@@ -17744,7 +17744,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "可穿戴健康-37": {
    "file": "assets/models/可穿戴健康-37.glb",
@@ -17796,7 +17796,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "npk-rs485": {
    "file": "assets/models/npk-rs485.glb",
@@ -17836,7 +17836,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ec-ph-rs485": {
    "file": "assets/models/ec-ph-rs485.glb",
@@ -17876,7 +17876,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "guva-s12sd-veml6075-ml8511": {
    "file": "assets/models/guva-s12sd-veml6075-ml8511.glb",
@@ -17928,7 +17928,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "农业户外-41": {
    "file": "assets/models/农业户外-41.glb",
@@ -17968,7 +17968,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "农业户外-42": {
    "file": "assets/models/农业户外-42.glb",
@@ -18008,7 +18008,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "农业户外-43": {
    "file": "assets/models/农业户外-43.glb",
@@ -18048,14 +18048,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bmp280-bmp388": {
    "file": "assets/models/bmp280-bmp388.glb",
    "bytes": 90240,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：BMP280/388 小板典型版 20×16mm（6针）；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：BMP280/388 小板典型版 20×16mm（6针）；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -18101,14 +18101,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hmc5883l-qmc5883l": {
    "file": "assets/models/hmc5883l-qmc5883l.glb",
    "bytes": 80488,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：GY-271/273 典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：GY-271/273 典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -18154,14 +18154,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "adxl345": {
    "file": "assets/models/adxl345.glb",
    "bytes": 88764,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：ADXL345 GY-291 典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：ADXL345 GY-291 典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -18207,7 +18207,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lora-lorawan": {
    "file": "assets/models/lora-lorawan.glb",
@@ -18259,7 +18259,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "农业户外-48": {
    "file": "assets/models/农业户外-48.glb",
@@ -18311,7 +18311,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gx12-m12": {
    "file": "assets/models/gx12-m12.glb",
@@ -18363,7 +18363,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ds3218-servo": {
    "file": "assets/models/ds3218-servo.glb",
@@ -18415,7 +18415,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lx-16a-bus-servo": {
    "file": "assets/models/lx-16a-bus-servo.glb",
@@ -18467,7 +18467,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sts3215-bus-servo": {
    "file": "assets/models/sts3215-bus-servo.glb",
@@ -18519,7 +18519,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "micro-servo-2g": {
    "file": "assets/models/micro-servo-2g.glb",
@@ -18571,7 +18571,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "nema17-stepper-motor": {
    "file": "assets/models/nema17-stepper-motor.glb",
@@ -18623,7 +18623,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tmc2209-stepper-driver": {
    "file": "assets/models/tmc2209-stepper-driver.glb",
@@ -18675,7 +18675,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "n20-gear-motor": {
    "file": "assets/models/n20-gear-motor.glb",
@@ -18727,7 +18727,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jgb37-520-encoder-motor": {
    "file": "assets/models/jgb37-520-encoder-motor.glb",
@@ -18779,7 +18779,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "a2212-brushless-esc-kit": {
    "file": "assets/models/a2212-brushless-esc-kit.glb",
@@ -18831,7 +18831,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "coin-vibration-motor-1027": {
    "file": "assets/models/coin-vibration-motor-1027.glb",
@@ -18883,7 +18883,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "linear-actuator-12v": {
    "file": "assets/models/linear-actuator-12v.glb",
@@ -18935,7 +18935,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "electromagnet-p25-20": {
    "file": "assets/models/electromagnet-p25-20.glb",
@@ -18987,7 +18987,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mini-vacuum-pump-370": {
    "file": "assets/models/mini-vacuum-pump-370.glb",
@@ -19039,7 +19039,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "silicone-vacuum-cup": {
    "file": "assets/models/silicone-vacuum-cup.glb",
@@ -19091,7 +19091,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "robot-arm-6dof-metal-kit": {
    "file": "assets/models/robot-arm-6dof-metal-kit.glb",
@@ -19143,7 +19143,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "omni-wheel-58mm": {
    "file": "assets/models/omni-wheel-58mm.glb",
@@ -19183,7 +19183,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tracked-chassis-kit": {
    "file": "assets/models/tracked-chassis-kit.glb",
@@ -19223,7 +19223,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bearing-608": {
    "file": "assets/models/bearing-608.glb",
@@ -19263,7 +19263,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "linear-bearing-lm8uu": {
    "file": "assets/models/linear-bearing-lm8uu.glb",
@@ -19303,7 +19303,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jaw-coupling-5x8": {
    "file": "assets/models/jaw-coupling-5x8.glb",
@@ -19343,7 +19343,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "t8-leadscrew-300mm": {
    "file": "assets/models/t8-leadscrew-300mm.glb",
@@ -19383,7 +19383,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "linear-shaft-8mm-300mm": {
    "file": "assets/models/linear-shaft-8mm-300mm.glb",
@@ -19423,7 +19423,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aluminum-extrusion-2020": {
    "file": "assets/models/aluminum-extrusion-2020.glb",
@@ -19463,7 +19463,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "carbon-fiber-plate-200x300x2": {
    "file": "assets/models/carbon-fiber-plate-200x300x2.glb",
@@ -19503,7 +19503,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "universal-joint-coupling": {
    "file": "assets/models/universal-joint-coupling.glb",
@@ -19543,7 +19543,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "spring-assortment-200pcs": {
    "file": "assets/models/spring-assortment-200pcs.glb",
@@ -19583,7 +19583,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "neodymium-magnet-assortment": {
    "file": "assets/models/neodymium-magnet-assortment.glb",
@@ -19623,7 +19623,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "linear-rail-mgn12-300mm": {
    "file": "assets/models/linear-rail-mgn12-300mm.glb",
@@ -19663,7 +19663,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gt2-belt-pulley-kit": {
    "file": "assets/models/gt2-belt-pulley-kit.glb",
@@ -19703,7 +19703,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "plastic-gear-assortment-75pcs": {
    "file": "assets/models/plastic-gear-assortment-75pcs.glb",
@@ -19743,7 +19743,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "roller-chain-sprocket-25h": {
    "file": "assets/models/roller-chain-sprocket-25h.glb",
@@ -19783,7 +19783,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pla-filament-1kg": {
    "file": "assets/models/pla-filament-1kg.glb",
@@ -19823,7 +19823,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "petg-filament-1kg": {
    "file": "assets/models/petg-filament-1kg.glb",
@@ -19863,7 +19863,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tpu-filament-1kg": {
    "file": "assets/models/tpu-filament-1kg.glb",
@@ -19903,7 +19903,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "uv-resin-405nm-1kg": {
    "file": "assets/models/uv-resin-405nm-1kg.glb",
@@ -19955,7 +19955,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hot-glue-gun-kit": {
    "file": "assets/models/hot-glue-gun-kit.glb",
@@ -20007,7 +20007,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cable-ties-100pcs": {
    "file": "assets/models/cable-ties-100pcs.glb",
@@ -20059,7 +20059,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "m2-m3-screw-assortment": {
    "file": "assets/models/m2-m3-screw-assortment.glb",
@@ -20111,7 +20111,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "laser-cut-acrylic-3mm": {
    "file": "assets/models/laser-cut-acrylic-3mm.glb",
@@ -20151,7 +20151,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pvc-foam-board-5mm": {
    "file": "assets/models/pvc-foam-board-5mm.glb",
@@ -20191,7 +20191,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "basswood-plywood-3mm": {
    "file": "assets/models/basswood-plywood-3mm.glb",
@@ -20231,7 +20231,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "epoxy-ab-glue-50ml": {
    "file": "assets/models/epoxy-ab-glue-50ml.glb",
@@ -20283,7 +20283,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sandpaper-assortment": {
    "file": "assets/models/sandpaper-assortment.glb",
@@ -20335,7 +20335,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "soldering-iron-kit-60w": {
    "file": "assets/models/soldering-iron-kit-60w.glb",
@@ -20387,7 +20387,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "heat-shrink-tubing-kit": {
    "file": "assets/models/heat-shrink-tubing-kit.glb",
@@ -20427,7 +20427,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-95": {
    "file": "assets/models/电源-95.glb",
@@ -20479,7 +20479,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-96": {
    "file": "assets/models/电源-96.glb",
@@ -20531,7 +20531,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-97": {
    "file": "assets/models/电源-97.glb",
@@ -20583,7 +20583,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aa-aaa": {
    "file": "assets/models/aa-aaa.glb",
@@ -20635,7 +20635,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cr2032": {
    "file": "assets/models/cr2032.glb",
@@ -20675,7 +20675,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cr2032-2": {
    "file": "assets/models/cr2032-2.glb",
@@ -20727,7 +20727,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-101": {
    "file": "assets/models/电源-101.glb",
@@ -20779,7 +20779,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ip2368": {
    "file": "assets/models/ip2368.glb",
@@ -20831,7 +20831,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ip2312": {
    "file": "assets/models/ip2312.glb",
@@ -20883,7 +20883,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pwm-mppt-v": {
    "file": "assets/models/pwm-mppt-v.glb",
@@ -20935,7 +20935,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xl4015": {
    "file": "assets/models/xl4015.glb",
@@ -20987,7 +20987,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-106": {
    "file": "assets/models/电源-106.glb",
@@ -21039,7 +21039,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "usb-pd": {
    "file": "assets/models/usb-pd.glb",
@@ -21091,7 +21091,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "type-c": {
    "file": "assets/models/type-c.glb",
@@ -21143,7 +21143,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-109": {
    "file": "assets/models/电源-109.glb",
@@ -21195,7 +21195,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xt30-xt60": {
    "file": "assets/models/xt30-xt60.glb",
@@ -21247,7 +21247,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-111": {
    "file": "assets/models/电源-111.glb",
@@ -21299,7 +21299,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "电源-112": {
    "file": "assets/models/电源-112.glb",
@@ -21351,7 +21351,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-113": {
    "file": "assets/models/工具耗材-113.glb",
@@ -21403,7 +21403,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-114": {
    "file": "assets/models/工具耗材-114.glb",
@@ -21455,7 +21455,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-115": {
    "file": "assets/models/工具耗材-115.glb",
@@ -21507,7 +21507,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-116": {
    "file": "assets/models/工具耗材-116.glb",
@@ -21559,7 +21559,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-117": {
    "file": "assets/models/工具耗材-117.glb",
@@ -21611,7 +21611,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-118": {
    "file": "assets/models/工具耗材-118.glb",
@@ -21663,7 +21663,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-119": {
    "file": "assets/models/工具耗材-119.glb",
@@ -21715,7 +21715,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dso138": {
    "file": "assets/models/dso138.glb",
@@ -21767,7 +21767,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-121": {
    "file": "assets/models/工具耗材-121.glb",
@@ -21819,7 +21819,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sn-b": {
    "file": "assets/models/sn-b.glb",
@@ -21871,7 +21871,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-123": {
    "file": "assets/models/工具耗材-123.glb",
@@ -21923,7 +21923,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-124": {
    "file": "assets/models/工具耗材-124.glb",
@@ -21975,7 +21975,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-125": {
    "file": "assets/models/工具耗材-125.glb",
@@ -22015,7 +22015,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-126": {
    "file": "assets/models/工具耗材-126.glb",
@@ -22055,7 +22055,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-127": {
    "file": "assets/models/工具耗材-127.glb",
@@ -22095,7 +22095,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-128": {
    "file": "assets/models/工具耗材-128.glb",
@@ -22147,7 +22147,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-129": {
    "file": "assets/models/工具耗材-129.glb",
@@ -22199,7 +22199,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-130": {
    "file": "assets/models/工具耗材-130.glb",
@@ -22251,7 +22251,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-131": {
    "file": "assets/models/工具耗材-131.glb",
@@ -22291,7 +22291,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "工具耗材-132": {
    "file": "assets/models/工具耗材-132.glb",
@@ -22343,7 +22343,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "obd2-elm327": {
    "file": "assets/models/obd2-elm327.glb",
@@ -22395,7 +22395,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "can-mcp2515-tja1050": {
    "file": "assets/models/can-mcp2515-tja1050.glb",
@@ -22447,7 +22447,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "can-sn65hvd230-v": {
    "file": "assets/models/can-sn65hvd230-v.glb",
@@ -22499,7 +22499,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-136": {
    "file": "assets/models/汽车电子-136.glb",
@@ -22551,7 +22551,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-137": {
    "file": "assets/models/汽车电子-137.glb",
@@ -22603,7 +22603,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-138": {
    "file": "assets/models/汽车电子-138.glb",
@@ -22655,7 +22655,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tpms": {
    "file": "assets/models/tpms.glb",
@@ -22707,7 +22707,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gps-g": {
    "file": "assets/models/gps-g.glb",
@@ -22759,7 +22759,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "g-cat-air780e": {
    "file": "assets/models/g-cat-air780e.glb",
@@ -22811,7 +22811,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "nb-iot-bc26": {
    "file": "assets/models/nb-iot-bc26.glb",
@@ -22863,7 +22863,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-143": {
    "file": "assets/models/汽车电子-143.glb",
@@ -22915,7 +22915,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-144": {
    "file": "assets/models/汽车电子-144.glb",
@@ -22955,7 +22955,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-145": {
    "file": "assets/models/汽车电子-145.glb",
@@ -22995,7 +22995,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-146": {
    "file": "assets/models/汽车电子-146.glb",
@@ -23035,7 +23035,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "j1939-deutsch": {
    "file": "assets/models/j1939-deutsch.glb",
@@ -23087,7 +23087,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-148": {
    "file": "assets/models/汽车电子-148.glb",
@@ -23139,7 +23139,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-149": {
    "file": "assets/models/汽车电子-149.glb",
@@ -23191,7 +23191,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "汽车电子-150": {
    "file": "assets/models/汽车电子-150.glb",
@@ -23243,7 +23243,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ghz-bsd": {
    "file": "assets/models/ghz-bsd.glb",
@@ -23295,7 +23295,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jetson-orin-nx-gb": {
    "file": "assets/models/jetson-orin-nx-gb.glb",
@@ -23347,7 +23347,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jetson-agx-orin-gb": {
    "file": "assets/models/jetson-agx-orin-gb.glb",
@@ -23399,7 +23399,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-plus-rk3588": {
    "file": "assets/models/orange-pi-plus-rk3588.glb",
@@ -23451,7 +23451,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "radxa-rock-b-rk3588": {
    "file": "assets/models/radxa-rock-b-rk3588.glb",
@@ -23503,7 +23503,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "aipro-b": {
    "file": "assets/models/aipro-b.glb",
@@ -23555,7 +23555,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "贵档计算-157": {
    "file": "assets/models/贵档计算-157.glb",
@@ -23607,7 +23607,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "google-coral-dev-board-coral-m-accelerator": {
    "file": "assets/models/google-coral-dev-board-coral-m-accelerator.glb",
@@ -23659,7 +23659,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hailo-m-ai-hat-tops": {
    "file": "assets/models/hailo-m-ai-hat-tops.glb",
@@ -23711,7 +23711,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "x3-pi-rdk-x3-rdk-x5": {
    "file": "assets/models/x3-pi-rdk-x3-rdk-x5.glb",
@@ -23763,7 +23763,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "k230-canmv-k230": {
    "file": "assets/models/k230-canmv-k230.glb",
@@ -23815,7 +23815,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bm1684x-se5-ai": {
    "file": "assets/models/bm1684x-se5-ai.glb",
@@ -23867,7 +23867,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "intel-n100": {
    "file": "assets/models/intel-n100.glb",
@@ -23919,7 +23919,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mac-mini-m4": {
    "file": "assets/models/mac-mini-m4.glb",
@@ -23971,7 +23971,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "realsense-d435i": {
    "file": "assets/models/realsense-d435i.glb",
@@ -24023,7 +24023,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "luxonis-oak-d-lite": {
    "file": "assets/models/luxonis-oak-d-lite.glb",
@@ -24075,7 +24075,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mlx90640": {
    "file": "assets/models/mlx90640.glb",
@@ -24127,7 +24127,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "flir-lepton-purethermal": {
    "file": "assets/models/flir-lepton-purethermal.glb",
@@ -24179,7 +24179,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rplidar-a1-a1m8": {
    "file": "assets/models/rplidar-a1-a1m8.glb",
@@ -24231,7 +24231,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rplidar-c1": {
    "file": "assets/models/rplidar-c1.glb",
@@ -24283,7 +24283,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "livox-mid-mid-s": {
    "file": "assets/models/livox-mid-mid-s.glb",
@@ -24335,7 +24335,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "uwb-dwm3000-evb": {
    "file": "assets/models/uwb-dwm3000-evb.glb",
@@ -24387,7 +24387,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rtk-gps-zed-f9p-sparkfun-gps-rtk2": {
    "file": "assets/models/rtk-gps-zed-f9p-sparkfun-gps-rtk2.glb",
@@ -24439,7 +24439,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "vl53l5cx-tof": {
    "file": "assets/models/vl53l5cx-tof.glb",
@@ -24491,7 +24491,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ti-iwr6843isk": {
    "file": "assets/models/ti-iwr6843isk.glb",
@@ -24543,7 +24543,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mv-cs016": {
    "file": "assets/models/mv-cs016.glb",
@@ -24595,7 +24595,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dji-osmo-pocket": {
    "file": "assets/models/dji-osmo-pocket.glb",
@@ -24647,7 +24647,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "imx219": {
    "file": "assets/models/imx219.glb",
@@ -24699,7 +24699,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mycobot": {
    "file": "assets/models/mycobot.glb",
@@ -24751,7 +24751,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lerobot-so-so-arm101": {
    "file": "assets/models/lerobot-so-so-arm101.glb",
@@ -24803,7 +24803,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mini-pupper-mangdang": {
    "file": "assets/models/mini-pupper-mangdang.glb",
@@ -24855,7 +24855,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pixhawk-c-holybro": {
    "file": "assets/models/pixhawk-c-holybro.glb",
@@ -24907,7 +24907,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dji-mini-k": {
    "file": "assets/models/dji-mini-k.glb",
@@ -24959,7 +24959,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cybergear": {
    "file": "assets/models/cybergear.glb",
@@ -25011,7 +25011,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ddsm115": {
    "file": "assets/models/ddsm115.glb",
@@ -25063,7 +25063,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hat": {
    "file": "assets/models/hat.glb",
@@ -25115,7 +25115,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hat-2": {
    "file": "assets/models/hat-2.glb",
@@ -25167,7 +25167,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "boox-note-max-tab-x-c": {
    "file": "assets/models/boox-note-max-tab-x-c.glb",
@@ -25219,7 +25219,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "xreal-air-ar": {
    "file": "assets/models/xreal-air-ar.glb",
@@ -25259,7 +25259,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "meta-quest": {
    "file": "assets/models/meta-quest.glb",
@@ -25299,7 +25299,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "play6": {
    "file": "assets/models/play6.glb",
@@ -25351,7 +25351,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hat-d": {
    "file": "assets/models/hat-d.glb",
@@ -25403,7 +25403,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "unitree-go2": {
    "file": "assets/models/unitree-go2.glb",
@@ -25455,7 +25455,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ds1102z-e-fnirsi-d": {
    "file": "assets/models/ds1102z-e-fnirsi-d.glb",
@@ -25507,7 +25507,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hackrf-one-sdr": {
    "file": "assets/models/hackrf-one-sdr.glb",
@@ -25559,7 +25559,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rtl-sdr-blog-v4": {
    "file": "assets/models/rtl-sdr-blog-v4.glb",
@@ -25611,7 +25611,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "fy6900-dg1022z": {
    "file": "assets/models/fy6900-dg1022z.glb",
@@ -25663,7 +25663,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bambu-lab-a1": {
    "file": "assets/models/bambu-lab-a1.glb",
@@ -25715,7 +25715,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bambu-lab-p1s": {
    "file": "assets/models/bambu-lab-p1s.glb",
@@ -25767,7 +25767,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "atomstack-a5-pro-xtool-d1-pro": {
    "file": "assets/models/atomstack-a5-pro-xtool-d1-pro.glb",
@@ -25819,7 +25819,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cnc": {
    "file": "assets/models/cnc.glb",
@@ -25871,7 +25871,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sipeed-tang-nano-k-k": {
    "file": "assets/models/sipeed-tang-nano-k-k.glb",
@@ -25923,7 +25923,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "zynq": {
    "file": "assets/models/zynq.glb",
@@ -25975,7 +25975,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "lora-rak7268-dragino-lps8": {
    "file": "assets/models/lora-rak7268-dragino-lps8.glb",
@@ -26027,7 +26027,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "g-rm500q-simcom-sim8202g-m2": {
    "file": "assets/models/g-rm500q-simcom-sim8202g-m2.glb",
@@ -26079,7 +26079,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rockblock": {
    "file": "assets/models/rockblock.glb",
@@ -26131,7 +26131,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "saleae-logic-dslogic-plus": {
    "file": "assets/models/saleae-logic-dslogic-plus.glb",
@@ -26183,7 +26183,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ld2410": {
    "file": "assets/models/ld2410.glb",
@@ -26237,7 +26237,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dht22": {
    "file": "assets/models/dht22.glb",
@@ -26380,7 +26380,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "引用文档未使用/版型不符或仅 typical 尺寸（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ch32v003-dev-board": {
    "file": "assets/models/ch32v003-dev-board.glb",
@@ -26432,7 +26432,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ch32v307-dev-board": {
    "file": "assets/models/ch32v307-dev-board.glb",
@@ -26484,7 +26484,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gd32f103-dev-board": {
    "file": "assets/models/gd32f103-dev-board.glb",
@@ -26536,7 +26536,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gd32vf103-longan-nano": {
    "file": "assets/models/gd32vf103-longan-nano.glb",
@@ -26588,7 +26588,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bl616-m0s-dock": {
    "file": "assets/models/bl616-m0s-dock.glb",
@@ -26640,7 +26640,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "bl618-ai-m61-32s-kit": {
    "file": "assets/models/bl618-ai-m61-32s-kit.glb",
@@ -26692,7 +26692,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "k210-maixcube": {
    "file": "assets/models/k210-maixcube.glb",
@@ -26744,7 +26744,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp32-h2-devkitm-1": {
    "file": "assets/models/esp32-h2-devkitm-1.glb",
@@ -26796,7 +26796,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp32-c5-dev-board": {
    "file": "assets/models/esp32-c5-dev-board.glb",
@@ -26848,7 +26848,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "stm32h743-weact-core": {
    "file": "assets/models/stm32h743-weact-core.glb",
@@ -26900,7 +26900,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "stm32f411-blackpill": {
    "file": "assets/models/stm32f411-blackpill.glb",
@@ -26952,7 +26952,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "nrf54l15-dk": {
    "file": "assets/models/nrf54l15-dk.glb",
@@ -27004,7 +27004,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "air001-dev-board": {
    "file": "assets/models/air001-dev-board.glb",
@@ -27056,7 +27056,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "air32f103-dev-board": {
    "file": "assets/models/air32f103-dev-board.glb",
@@ -27108,7 +27108,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "py32f030-startkit": {
    "file": "assets/models/py32f030-startkit.glb",
@@ -27160,7 +27160,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ch32v203-qt-py": {
    "file": "assets/models/ch32v203-qt-py.glb",
@@ -27212,7 +27212,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "hx711-load-cell-kit": {
    "file": "assets/models/hx711-load-cell-kit.glb",
@@ -27264,14 +27264,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "icm-20948-module": {
    "file": "assets/models/icm-20948-module.glb",
    "bytes": 94216,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：ICM-20948 板典型版 24×18mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：ICM-20948 板典型版 24×18mm；针序以实物丝印为准",
    "dimsMm": [
     18,
     24
@@ -27317,14 +27317,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mpu9250-module": {
    "file": "assets/models/mpu9250-module.glb",
    "bytes": 88368,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：MPU9250 GY-9250 典型版 22×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：MPU9250 GY-9250 典型版 22×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     22
@@ -27370,7 +27370,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "fsr-pressure-film": {
    "file": "assets/models/fsr-pressure-film.glb",
@@ -27422,7 +27422,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "pc817-optocoupler-pack": {
    "file": "assets/models/pc817-optocoupler-pack.glb",
@@ -27474,7 +27474,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "transistor-assortment-kit": {
    "file": "assets/models/transistor-assortment-kit.glb",
@@ -27526,7 +27526,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "diode-assortment-kit": {
    "file": "assets/models/diode-assortment-kit.glb",
@@ -27578,7 +27578,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mosfet-assortment-pack": {
    "file": "assets/models/mosfet-assortment-pack.glb",
@@ -27630,7 +27630,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tec1-12706-peltier": {
    "file": "assets/models/tec1-12706-peltier.glb",
@@ -27682,7 +27682,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "gan-pd-65w-charger": {
    "file": "assets/models/gan-pd-65w-charger.glb",
@@ -27734,7 +27734,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mgm240p-matter-module": {
    "file": "assets/models/mgm240p-matter-module.glb",
@@ -27786,14 +27786,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "vl53l1x-tof-module": {
    "file": "assets/models/vl53l1x-tof-module.glb",
    "bytes": 92820,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：VL53L1X 小板典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：VL53L1X 小板典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -27839,14 +27839,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "scd41-co2-module": {
    "file": "assets/models/scd41-co2-module.glb",
    "bytes": 95544,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SCD41 板典型版 26×20mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SCD41 板典型版 26×20mm；针序以实物丝印为准",
    "dimsMm": [
     20,
     26
@@ -27892,7 +27892,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "as5600-magnetic-encoder": {
    "file": "assets/models/as5600-magnetic-encoder.glb",
@@ -27944,7 +27944,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ld2450-mmwave-radar": {
    "file": "assets/models/ld2450-mmwave-radar.glb",
@@ -27996,7 +27996,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tf-luna-lidar": {
    "file": "assets/models/tf-luna-lidar.glb",
@@ -28048,14 +28048,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sgp40-voc-module": {
    "file": "assets/models/sgp40-voc-module.glb",
    "bytes": 86060,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：SGP40 板典型版 24×20mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：SGP40 板典型版 24×20mm；针序以实物丝印为准",
    "dimsMm": [
     20,
     24
@@ -28101,14 +28101,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ens160-air-quality-module": {
    "file": "assets/models/ens160-air-quality-module.glb",
    "bytes": 84440,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：ENS160 板典型版 22×18mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：ENS160 板典型版 22×18mm；针序以实物丝印为准",
    "dimsMm": [
     18,
     22
@@ -28154,14 +28154,14 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "qmi8658-imu-module": {
    "file": "assets/models/qmi8658-imu-module.glb",
    "bytes": 83232,
    "route": "ref",
    "grade": "parametric-rebuild",
-   "source": "参数化真3D重建（造物工坊自写，非官方渲染、非照片平铺）：QMI8658 小板典型版 20×16mm；针序以实物丝印为准",
+   "source": "参数化真3D重建（智造港自写，非官方渲染、非照片平铺）：QMI8658 小板典型版 20×16mm；针序以实物丝印为准",
    "dimsMm": [
     16,
     20
@@ -28207,7 +28207,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "只有典型版估算/版型实拍，无文档尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "qualcomm-rb3-gen2": {
    "file": "assets/models/qualcomm-rb3-gen2.glb",
@@ -28259,7 +28259,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "qualcomm-rb5": {
    "file": "assets/models/qualcomm-rb5.glb",
@@ -28311,7 +28311,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dragonboard-410c": {
    "file": "assets/models/dragonboard-410c.glb",
@@ -28363,7 +28363,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rubik-pi-3": {
    "file": "assets/models/rubik-pi-3.glb",
@@ -28415,7 +28415,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-5-pro": {
    "file": "assets/models/orange-pi-5-pro.glb",
@@ -28467,7 +28467,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "radxa-rock-5a": {
    "file": "assets/models/radxa-rock-5a.glb",
@@ -28519,7 +28519,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "firefly-roc-rk3588s-pc": {
    "file": "assets/models/firefly-roc-rk3588s-pc.glb",
@@ -28571,7 +28571,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-3b": {
    "file": "assets/models/orange-pi-3b.glb",
@@ -28623,7 +28623,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "taishan-pi-rk3566": {
    "file": "assets/models/taishan-pi-rk3566.glb",
@@ -28675,7 +28675,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "radxa-rock-3a": {
    "file": "assets/models/radxa-rock-3a.glb",
@@ -28727,7 +28727,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "firefly-roc-rk3308b-cc-plus": {
    "file": "assets/models/firefly-roc-rk3308b-cc-plus.glb",
@@ -28779,7 +28779,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-4-lts": {
    "file": "assets/models/orange-pi-4-lts.glb",
@@ -28831,7 +28831,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "firefly-roc-rk3399-pc-pro": {
    "file": "assets/models/firefly-roc-rk3399-pc-pro.glb",
@@ -28883,7 +28883,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "luckfox-pico-rv1106": {
    "file": "assets/models/luckfox-pico-rv1106.glb",
@@ -28935,7 +28935,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rv1126-dev-board": {
    "file": "assets/models/rv1126-dev-board.glb",
@@ -28987,7 +28987,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "orange-pi-zero-2-h616": {
    "file": "assets/models/orange-pi-zero-2-h616.glb",
@@ -29163,7 +29163,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "allwinner-t507-dev-board": {
    "file": "assets/models/allwinner-t507-dev-board.glb",
@@ -29215,7 +29215,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "allwinner-v853-dev-board": {
    "file": "assets/models/allwinner-v853-dev-board.glb",
@@ -29267,7 +29267,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "khadas-vim3-a311d": {
    "file": "assets/models/khadas-vim3-a311d.glb",
@@ -29319,7 +29319,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "odroid-c4-s905x3": {
    "file": "assets/models/odroid-c4-s905x3.glb",
@@ -29371,7 +29371,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "radxa-zero-s905y2": {
    "file": "assets/models/radxa-zero-s905y2.glb",
@@ -29535,7 +29535,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mediatek-genio-510-evk": {
    "file": "assets/models/mediatek-genio-510-evk.glb",
@@ -29587,7 +29587,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mediatek-genio-700-evk": {
    "file": "assets/models/mediatek-genio-700-evk.glb",
@@ -29639,7 +29639,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mediatek-genio-1200-evk": {
    "file": "assets/models/mediatek-genio-1200-evk.glb",
@@ -29691,7 +29691,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "radxa-nio-12l-genio1200": {
    "file": "assets/models/radxa-nio-12l-genio1200.glb",
@@ -29743,7 +29743,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "mt7621-router-board": {
    "file": "assets/models/mt7621-router-board.glb",
@@ -29795,7 +29795,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "banana-pi-bpi-r3-mt7986": {
    "file": "assets/models/banana-pi-bpi-r3-mt7986.glb",
@@ -29847,7 +29847,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jetson-nano-b01": {
    "file": "assets/models/jetson-nano-b01.glb",
@@ -29899,7 +29899,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jetson-xavier-nx-devkit": {
    "file": "assets/models/jetson-xavier-nx-devkit.glb",
@@ -29951,7 +29951,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "jetson-orin-nano-super": {
    "file": "assets/models/jetson-orin-nano-super.glb",
@@ -30003,7 +30003,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "asus-nuc-14-pro": {
    "file": "assets/models/asus-nuc-14-pro.glb",
@@ -30055,7 +30055,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "intel-nuc-13-pro": {
    "file": "assets/models/intel-nuc-13-pro.glb",
@@ -30107,7 +30107,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "beelink-ser5-max-ryzen": {
    "file": "assets/models/beelink-ser5-max-ryzen.glb",
@@ -30159,7 +30159,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rdk-ultra": {
    "file": "assets/models/rdk-ultra.glb",
@@ -30211,7 +30211,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "axera-ax650n-aixinpai-pro": {
    "file": "assets/models/axera-ax650n-aixinpai-pro.glb",
@@ -30263,7 +30263,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "cambricon-mlu220-m2": {
    "file": "assets/models/cambricon-mlu220-m2.glb",
@@ -30315,7 +30315,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sophgo-bm1684-m2": {
    "file": "assets/models/sophgo-bm1684-m2.glb",
@@ -30367,7 +30367,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "milk-v-duo-256m-sg2002": {
    "file": "assets/models/milk-v-duo-256m-sg2002.glb",
@@ -30419,7 +30419,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "milk-v-duo-s-sg2000": {
    "file": "assets/models/milk-v-duo-s-sg2000.glb",
@@ -30471,7 +30471,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "starfive-visionfive-2": {
    "file": "assets/models/starfive-visionfive-2.glb",
@@ -30523,7 +30523,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "milk-v-mars": {
    "file": "assets/models/milk-v-mars.glb",
@@ -30575,7 +30575,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sipeed-lichee-pi-4a": {
    "file": "assets/models/sipeed-lichee-pi-4a.glb",
@@ -30627,7 +30627,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "quectel-ec800m-cn": {
    "file": "assets/models/quectel-ec800m-cn.glb",
@@ -30679,7 +30679,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "quectel-ec200u-cn": {
    "file": "assets/models/quectel-ec200u-cn.glb",
@@ -30731,7 +30731,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "waveshare-sim7600g-h-hat": {
    "file": "assets/models/waveshare-sim7600g-h-hat.glb",
@@ -30783,7 +30783,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "simcom-a7670c-devboard": {
    "file": "assets/models/simcom-a7670c-devboard.glb",
@@ -30835,7 +30835,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ml307a-gcln": {
    "file": "assets/models/ml307a-gcln.glb",
@@ -30887,7 +30887,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "air780ep-core-board": {
    "file": "assets/models/air780ep-core-board.glb",
@@ -30939,7 +30939,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "quectel-rm500u-cn": {
    "file": "assets/models/quectel-rm500u-cn.glb",
@@ -30991,7 +30991,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "quectel-bc260y-cn": {
    "file": "assets/models/quectel-bc260y-cn.glb",
@@ -31043,7 +31043,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ebyte-e22-900m30s": {
    "file": "assets/models/ebyte-e22-900m30s.glb",
@@ -31095,7 +31095,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "efr32xg24-explorer-kit": {
    "file": "assets/models/efr32xg24-explorer-kit.glb",
@@ -31147,7 +31147,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp32-c5-devkitc-1": {
    "file": "assets/models/esp32-c5-devkitc-1.glb",
@@ -31199,7 +31199,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rtl8852be-wifi6-m2": {
    "file": "assets/models/rtl8852be-wifi6-m2.glb",
@@ -31251,7 +31251,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "dwm3001cdk-uwb-kit": {
    "file": "assets/models/dwm3001cdk-uwb-kit.glb",
@@ -31303,7 +31303,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sparkfun-neo-m9n": {
    "file": "assets/models/sparkfun-neo-m9n.glb",
@@ -31355,7 +31355,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "atgm336h-5n71": {
    "file": "assets/models/atgm336h-5n71.glb",
@@ -31407,7 +31407,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "ydlidar-x2": {
    "file": "assets/models/ydlidar-x2.glb",
@@ -31459,7 +31459,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "rplidar-s2": {
    "file": "assets/models/rplidar-s2.glb",
@@ -31511,7 +31511,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "unitree-lidar-l2": {
    "file": "assets/models/unitree-lidar-l2.glb",
@@ -31563,7 +31563,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "arducam-imx477-ircut": {
    "file": "assets/models/arducam-imx477-ircut.glb",
@@ -31615,7 +31615,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "waveshare-imx219-160": {
    "file": "assets/models/waveshare-imx219-160.glb",
@@ -31667,7 +31667,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "arducam-64mp-ov64a40": {
    "file": "assets/models/arducam-64mp-ov64a40.glb",
@@ -31719,7 +31719,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "realsense-d455": {
    "file": "assets/models/realsense-d455.glb",
@@ -31771,7 +31771,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "luxonis-oak-d-pro-poe": {
    "file": "assets/models/luxonis-oak-d-pro-poe.glb",
@@ -31823,7 +31823,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "stereolabs-zed-2i": {
    "file": "assets/models/stereolabs-zed-2i.glb",
@@ -31875,7 +31875,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "arducam-ov9281": {
    "file": "assets/models/arducam-ov9281.glb",
@@ -31927,7 +31927,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sparkfun-ch340g-serial": {
    "file": "assets/models/sparkfun-ch340g-serial.glb",
@@ -31979,7 +31979,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "sparkfun-ft232rl-serial": {
    "file": "assets/models/sparkfun-ft232rl-serial.glb",
@@ -32031,7 +32031,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tplink-ue300-rtl8153": {
    "file": "assets/models/tplink-ue300-rtl8153.glb",
@@ -32083,7 +32083,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "raspberry-pi-poe-plus-hat": {
    "file": "assets/models/raspberry-pi-poe-plus-hat.glb",
@@ -32135,7 +32135,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "tplink-tl-poe150s": {
    "file": "assets/models/tplink-tl-poe150s.glb",
@@ -32187,7 +32187,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "w5500-ethernet-module": {
    "file": "assets/models/w5500-ethernet-module.glb",
@@ -32239,7 +32239,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "waveshare-5g-dongle-adapter": {
    "file": "assets/models/waveshare-5g-dongle-adapter.glb",
@@ -32291,7 +32291,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "quectel-eg25-g-minipcie": {
    "file": "assets/models/quectel-eg25-g-minipcie.glb",
@@ -32343,7 +32343,7 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "m5stack-chain-captain": {
    "file": "assets/models/m5stack-chain-captain.glb",
@@ -32395,22 +32395,22 @@
    ],
    "show3d": false,
    "docBasis": null,
-   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "照片贴图模板，无开源文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   },
   "esp-mosaico": {
    "route": "kaataa",
-   "grade": "kaataa3d",
+   "grade": "fabharbor-3d",
    "board": "ESP-Mosaico（ESP32-S31 模块化套件）",
-   "source": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB）：整机外观 / 核心板正面 / 背面三视图，独立展示页 assets/kaataa-mosaico/；非官方渲染，参数以官方文档为准",
+   "source": "FabHarbor 高细节 3D 展示模型（程序化 Three.js，非 GLB）：整机外观 / 核心板正面 / 背面三视图，独立展示页 assets/kaataa-mosaico/；非官方渲染，参数以官方文档为准",
    "kaataa": {
-    "tool": "kaataa3d",
-    "author": "泉",
+    "tool": "fabharbor",
+    "author": "FabHarbor",
     "board": "ESP-Mosaico（ESP32-S31）",
     "path": "assets/kaataa-mosaico/",
-    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），整机外观 / 核心板正面 / 背面三视图"
+    "note": "FabHarbor 高细节 3D 展示模型（程序化 Three.js，非 GLB），整机外观 / 核心板正面 / 背面三视图"
    },
    "show3d": true,
-   "docBasis": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB）：整机外观 / 核心板正面 / 背面三视图，独立展示页 assets/kaataa-mosaico/；渲染，参数以官方文档为准"
+   "docBasis": "FabHarbor 高细节 3D 展示模型（程序化 Three.js，非 GLB）：整机外观 / 核心板正面 / 背面三视图，独立展示页 assets/kaataa-mosaico/；渲染，参数以官方文档为准"
   },
   "m5stack-stamp-p4x": {
    "file": null,
@@ -32421,7 +32421,7 @@
     22,
     29.8
    ],
-   "source": "造物工坊程序化Three.js（借鉴kaataa3d交互）：assets/kaataa-stamp-p4x/，参数/原理图/PinMap以docs.m5stack.com/en/core/Stamp-P4X为准，非官方渲染",
+   "source": "智造港FabHarbor 程序化 Three.js：assets/kaataa-stamp-p4x/，参数/原理图/PinMap以docs.m5stack.com/en/core/Stamp-P4X为准，非官方渲染",
    "hotspots": [
     {
      "id": "soc",
@@ -32477,12 +32477,12 @@
     "label": "程序化 3D 解析 ↗",
     "path": "assets/kaataa-stamp-p4x/",
     "board": "Stamp-P4X",
-    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写，非泉 kaataa3d 制作），点器件看特写，中英文可切换；尺寸29.8×22×4.1mm与布局按M5Stack官方文档/原理图/PinMap，细节示意非实拍"
+    "note": "FabHarbor 程序化 Three.js 建模（非官方渲染），点器件看特写，中英文可切换；尺寸29.8×22×4.1mm与布局按M5Stack官方文档/原理图/PinMap，细节示意非实拍"
    },
    "show3d": true,
    "docBasis": "M5Stack 官方文档 docs.m5stack.com/en/core/Stamp-P4X（参数/原理图/PinMap）",
-   "removed3dReason": "source 未引用文档/尺寸依据（泉2026-12-27规矩：无开源文档不要3D，只留实拍图）"
+   "removed3dReason": "source 未引用文档/尺寸依据（2026-12-27规矩：无开源文档不要3D，只留实拍图）"
   }
  },
- "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）；arduino-uno-r4/esp32-cam/pi-zero-2w 另有程序化 Three.js 解析页（借鉴 kaataa3d 交互）"
+ "note": "；raspberry-pi-5 另有 FabHarbor 高细节 3D 展示页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有 FabHarbor 高细节 3D 展示页 assets/kaataa-pico2/（与官方 GLB 并列）；arduino-uno-r4/esp32-cam/pi-zero-2w 另有 FabHarbor 程序化 Three.js 解析页"
 }

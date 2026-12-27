@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 48" role="img" aria-label="FabHarbor · 智造港">
+  <g transform="translate(0 4)">
+    <rect width="40" height="40" rx="10" fill="#2dd4bf"/>
+    <g fill="none" stroke="#06231f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10.5" y="10" width="19" height="20" rx="3.2"/>
+      <path d="M10.5 14.5H7M10.5 20H7M10.5 25.5H7M29.5 14.5H33M29.5 20H33M29.5 25.5H33M16 10V6.8M20 10V6.8M24 10V6.8M16 30v3.2M20 30v3.2M24 30v3.2"/>
+      <path d="M14.4 23.6v-6.4l3.6 2.3 3.6-2.3 3.6 2.3 3.6-2.3v6.4" fill="#06231f" stroke="none"/>
+      <path d="M13 27.4c2-1.4 3.7-1.4 5.8 0s3.7 1.4 5.8 0 3.7-1.4 5.8 0" stroke-width="1.8"/>
+    </g>
+  </g>
+  <text x="49" y="23" font-family="-apple-system,BlinkMacSystemFont,'PingFang HK','PingFang SC','Microsoft JhengHei',sans-serif" font-size="18.5" font-weight="800" fill="#edf3f0" letter-spacing=".2">FabHarbor · 智造港</text>
+  <text x="49.5" y="39" font-family="-apple-system,BlinkMacSystemFont,'PingFang HK','PingFang SC','Microsoft JhengHei',sans-serif" font-size="9.6" font-weight="600" fill="#2dd4bf" letter-spacing=".5">由一粒元器件，到一座智慧工廠</text>
+</svg>

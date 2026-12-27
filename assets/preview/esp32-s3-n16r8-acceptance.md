@@ -13,5 +13,5 @@
 - GLB：828,404 B，7,600 tris，13 热点。
   sha256 a3847f6404f8d43eecb82a846fc57124ded408359fd2c8825161f0bfece05dfb
   三处同一文件：开源库 assets/models/esp32-s3.glb、网站
-  tangoai.club/tools/assets/hardware/models/esp32-s3.glb、工作台经
+  assets/models/esp32-s3.glb、工作台经
   modelGlb 转发网站文件（bytes 校验一致）。
