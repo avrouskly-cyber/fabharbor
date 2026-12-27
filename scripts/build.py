@@ -1025,7 +1025,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <span class="ohbcv-brand"><i aria-hidden="true"></i><span>造物工坊 · IdeaForge</span></span>
 <p class="ohbcv-title"><span>把想法，</span><span class="ohbcv-t2">做成真的。</span></p>
 <p class="ohbcv-sub">做硬件应该像做软件一样简单</p>
-<div class="ohbcv-cards"><div class="ohbcv-card"><b>601</b><span>项元器件 · 全部 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
+<div class="ohbcv-cards"><div class="ohbcv-card"><b>601</b><span>项元器件 · 66 件有文档依据 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
 <div class="ohbcv-stages"><ol><li>创意</li><li>仿真</li><li>采购</li><li>组装</li><li>成品</li></ol></div>
 <p class="ohbcv-bottom">一句话拆解创意 → 方案 + BOM 预估单</p>
 <div class="ohbcv-links"><span>tangoai.club/tools/hardware.html</span><span>github.com/momoq/open-hardware-bom</span></div>
@@ -1232,7 +1232,7 @@ const priced = parts.filter(p => p.priceLow != null);
 $("sub").textContent =
   `我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。`;
 $("stats").innerHTML = [
-  [parts.length, "项零件，都有图和 3D"], [priced.length, "项，价格我查到了"],
+  [parts.length, "项零件都有实拍图，有开源文档依据的才做 3D"], [priced.length, "项，价格我查到了"],
   [`${ideas.length}+${external.length}`, "我攒的点子 + 别人的项目"], ["5 段", "从想法到做完"]
 ].map(([n,t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
 $("narrativeNote").textContent =
@@ -3933,7 +3933,7 @@ if(["zh","en","ja","ko"].indexOf(lang)<0)lang="zh";
 var EXACT={
 /* 宣传图文字层（底图无字，文字走字典） */
 "做硬件应该像做软件一样简单":"Building hardware should be as easy as building software",
-"项元器件 · 全部 3D":"parts · all in 3D",
+"项元器件 · 66 件有文档依据 3D":"parts · 66 with documented 3D",
 "项 Amazon 美元价已核":"Amazon prices checked",
 "五段":"5 steps",
 "创意到成品流水线":"idea to finished product",
@@ -3951,7 +3951,7 @@ var EXACT={
 "601 项零件带图带价 · 整机 BOM · 零件 3D":"601 parts with photos & prices · full-build BOMs · part 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"Idea → Simulate → Buy → Assemble → Finished",
 "主视图切换":"Main view","一键部署 ▾":"Deploy ▾","买前验证":"Before you buy",
-"项零件，都有图和 3D":"parts, all with photos & 3D",
+"项零件都有实拍图，有开源文档依据的才做 3D":"parts with photos; 3D only where documented",
 "项，价格我查到了":"prices I tracked down",
 "我攒的点子 + 别人的项目":"my ideas + other people's projects",
 "5 段":"5 stages",
@@ -4798,7 +4798,7 @@ def main():
         return 1
     write_csv(parts)
     models_doc = load("models.json") if (ROOT / "data" / "models.json").exists() else {"models": {}}
-    data = {"parts": parts, "models": models_doc.get("models", {}),
+    data = {"parts": parts, "models": {k: v for k, v in models_doc.get("models", {}).items() if v.get("show3d") is not False},  # 泉2026-12-27: 无开源文档依据不展示3D
             "examples": projects["examples"],
             "external": projects["externalProjects"], "sim": sim, "ideasDoc": ideas_doc,
             "decomposeRules": decompose_rules}
