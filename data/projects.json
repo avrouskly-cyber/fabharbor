@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-27",
   "currency": "CNY",
   "structure": "examples=本仓整机 BOM 示例（合计只算已计价项）；externalProjects=外部开源 AI 硬件 DIY 项目索引，parts 为本仓零件 slug 引用。",
   "licenseNote": "外部项目许可证以各仓库为准；标注非商用的项目只能自用/学习，商用须自研替代或另行授权。"
@@ -1607,6 +1607,127 @@
    ],
    "budget": "作者核心 BOM ~$97–103≈¥700–742（元件 $61.65/275 件 + PCB + UVC 摄像头 + 紧固件，5 件摊销；外壳另计）；价格册参照 RP2040 板 ¥28–36（板上裸芯片非等价）、USB-C 线 ¥24.9–27.9 已有不计；SPH0641×64/EP4CE10 FPGA/FT232HL/SHT40/M12 摄像头待核实未计入，国内打样贴片价待核实",
    "note": "⚠️许可证先行：仓库无 LICENSE、README 未声明，传播帖称 MIT 与仓库不符——默认保留所有权利，造物工坊只做索引拆解、不搬设计文件，复刻/商用先向作者 jlcjak 确认授权。2026-12-01 建仓，约465 stars/41 forks/无 Release，用 Backplane AI 辅助画板。原理：64× Knowles SPH0641LM4H-1 超声 MEMS 麦克风 146mm Vogel 黄金角螺旋阵列围同轴 M12 UVC 摄像头，Intel Cyclone IV E EP4CE10 FPGA 做 64 路 DDR PDM 采集+CIC 抽取，RP2040 上电自动加载 FPGA 位流，SHT40 温湿度声速补偿，FE1.1S hub 合并 FT232HL 原始 64ch×96kS/s PCM（12.7MB/s）+720p 视频，一根 USB-C 连 Linux/Android 实时波束成形热力图；40kHz 分辨率约3.0°×3.7°，定位压缩空气泄漏/轴承故障/局部放电，对标 Fluke ii900 等 $4,000–12,000+ 商用机且原始数据开放。作者自报真机验证 64/64 麦克风在线、持续流 0 丢序 0 溢出。文件齐：KiCad/Gerber/BOM/CPL（275 件 ERC/DRC 0 错误）、FPGA Verilog+预编译 rbf、RP2040 固件、PC/Android App、外壳 CAD。难度5：4层板全贴片不建议手焊、摄像头改线、FT232H EEPROM 一次性烧写。合规：被动接收无发射无频段许可问题，注意现场录音隐私。BOM 拆解见 budget，待核实不编价。"
+  },
+  {
+   "name": "LeRobot + SO-101 模仿学习机械臂",
+   "category": "机器人学习",
+   "url": "https://github.com/huggingface/lerobot",
+   "license": "Apache-2.0（软件与硬件仓均有 LICENSE；模型权重/数据集各自许可）",
+   "difficulty": 4,
+   "parts": [
+    "lerobot-so-so-arm101",
+    "sts3215-bus-servo",
+    "3d-printed-parts",
+    "usb-c-cable"
+   ],
+   "budget": "单从臂国内 BOM ¥682 / 主从双臂 ¥1,343（册内价待核实）",
+   "note": "主从双臂遥操作采集示教数据，训练 ACT/Diffusion/SmolVLA 策略后自主执行。约29.7k stars，具身智能入门事实标准；训练需 GPU，采集质量决定上限。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "Omi 开源 AI 可穿戴记忆吊坠",
+   "category": "可穿戴",
+   "url": "https://github.com/BasedHardware/omi",
+   "license": "MIT（全仓；⚠️托管云不开源，自托管不受官方支持）",
+   "difficulty": 3,
+   "parts": [
+    "xiao-nrf52840-sense",
+    "lipo-battery-250mah",
+    "microsd-card",
+    "3d-printed-parts"
+   ],
+   "budget": "DevKit 已知件 ¥142–194 + 外壳待核实",
+   "note": "吊坠采音 BLE 推手机，后端实时转写/摘要/可检索记忆，MCP 可供 Agent 调用。约14.3k stars。隐私：默认走官方云，录音合规另议。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "Open Duck Mini v2 RL 双足机器人",
+   "category": "机器人学习",
+   "url": "https://github.com/apirrone/Open_Duck_Mini",
+   "license": "Apache-2.0（主仓与 Runtime 均有 LICENSE，2026-12-27 核；外观涉商标，商用须改）",
+   "difficulty": 5,
+   "parts": [
+    "pi-zero-2w",
+    "sts3215-bus-servo",
+    "sg90",
+    "microsd-card",
+    "3d-printed-parts"
+   ],
+   "budget": "已知件约 ¥1,592–2,647 + IMU/电池待核实（上游称全 BOM <$400，舵机册内价偏高待核）",
+   "note": "MuJoCo 强化学习训行走策略，Pi Zero 2W 板载推理，14×STS3215+IMU 闭环 sim2real。约5k stars，装配标定门槛高。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "Reachy Mini 桌面表达机器人",
+   "category": "桌面机器人",
+   "url": "https://github.com/pollen-robotics/reachy_mini",
+   "license": "软件 Apache-2.0；⚠️硬件设计 CC BY-SA-NC 非商用，完整 STEP 未放出",
+   "difficulty": 3,
+   "parts": [
+    "raspberry-pi-compute-module-4",
+    "speaker-5w-40mm",
+    "lipo-battery"
+   ],
+   "budget": "已知件 ¥311–1,440 + 套件价待核实",
+   "note": "6DOF Stewart 平台头部+转体+双天线，相机/4麦/喇叭，Pi CM4 跑 LLM 对话与手势跟踪，MuJoCo 仿真可零硬件先行。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "ESP-DL 乐鑫端侧深度学习框架",
+   "category": "视觉相机",
+   "url": "https://github.com/espressif/esp-dl",
+   "license": "MIT（模型权重许可另核）",
+   "difficulty": 4,
+   "parts": [
+    "xiao-esp32s3-sense",
+    "esp32-s3",
+    "esp32-p4-board",
+    "ov2640-camera"
+   ],
+   "budget": "XIAO Sense ¥48.99–62 起，有机会整机 ¥100 内",
+   "note": "ONNX/PyTorch 经 ESP-PPQ 量化导出，S3/P4 双核推理，人脸/检测跑在 ¥10 级主控上。乐鑫现行主推检测路线。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "DepthAI / OAK-D Lite 深度视觉",
+   "category": "视觉相机",
+   "url": "https://github.com/luxonis/depthai-core",
+   "license": "MIT（⚠️RVC4 固件含厂商预编译模块，须接受厂商 EULA）",
+   "difficulty": 3,
+   "parts": [
+    "luxonis-oak-d-lite",
+    "raspberry-pi-5",
+    "usb-c-cable"
+   ],
+   "budget": "已知件 ¥2,462–2,565（OAK 册内价待复核）",
+   "note": "双目立体深度+彩色相机+板载 VPU，主机只收目标三维坐标，适合避障/抓取定位。贵档。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "sherpa-onnx 离线语音全栈",
+   "category": "语音助手",
+   "url": "https://github.com/k2-fsa/sherpa-onnx",
+   "license": "Apache-2.0（⚠️预训练模型逐个许可不同）",
+   "difficulty": 3,
+   "parts": [
+    "raspberry-pi-5",
+    "respeaker-2mic-hat",
+    "speaker",
+    "microsd-card",
+    "orange-pi-5"
+   ],
+   "budget": "Pi 5 路线已知件 ¥625–787；已有电脑硬件 ¥0",
+   "note": "全离线 ASR/TTS/VAD/唤醒/说话人分离，支持 Pi/RK3588，中文 Paraformer/SenseVoice 是卖点，可给小智换掉云端 ASR。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "llama.cpp 本地大模型推理",
+   "category": "本地大模型",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "license": "MIT（⚠️GGUF 模型权重各自许可）",
+   "difficulty": 3,
+   "parts": [
+    "raspberry-pi-5",
+    "orange-pi-5",
+    "pi-27w-power-supply",
+    "pi5-active-cooler",
+    "microsd-card"
+   ],
+   "budget": "Pi 5 路线已知件 ¥652–887，NVMe 待核实",
+   "note": "GGUF 量化让小参数 LLM/VLM 在 ARM 本地跑，llama-server 提供 OpenAI 兼容接口，家里小主机当离线大脑。Pi 上只适合小模型。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
   }
  ]
 }
