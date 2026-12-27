@@ -1,4 +1,4 @@
-<!-- PARTDETAIL:START 零件详情抽屉 v1（规格/文档/3D/多家价格对比，2026-12-27 泉令：点卡先进详情，价格来源外链只在详情内） -->
+<!-- PARTDETAIL:START 零件详情抽屉 PARTDETAIL v2（规格/文档/3D/多家价格对比，2026-12-27 泉令：点卡先进详情，价格来源外链只在详情内） -->
 <style>
 .pd-overlay{position:fixed;inset:0;z-index:210;background:rgba(4,18,24,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .22s}
 .pd-overlay.open{opacity:1;pointer-events:auto}
@@ -33,6 +33,11 @@
 .pd-sim b{display:block}
 .pd-sim span{color:var(--accent,#0b7a6d);font-weight:800}
 #parts .card{cursor:pointer}
+/* v2: 3D 弹窗必须在详情抽屉(211)之上，否则从详情点开被盖住看不见 */
+.m3d-overlay{z-index:320!important}
+.pd-btn[aria-busy="true"]{opacity:.65;cursor:wait}
+.pd-btn:focus-visible,.pd-close:focus-visible,.pd-sim button:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+.pd-status{min-height:20px;margin-top:8px;font-size:13px;font-weight:700;color:var(--accent,#0b7a6d);line-height:1.5}
 @media(max-width:640px){.pd-hero{grid-template-columns:1fr}.pd-hero img{max-height:260px}.pd-sim{grid-template-columns:1fr}.pd-table th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.pd-drawer,.pd-overlay{transition:none}}
 </style>
@@ -50,7 +55,29 @@ var overlay=document.createElement("div");overlay.className="pd-overlay";
 var drawer=document.createElement("aside");drawer.className="pd-drawer";drawer.setAttribute("role","dialog");drawer.setAttribute("aria-modal","true");drawer.hidden=true;
 drawer.innerHTML='<div class="pd-head"><div><h3 id="pd-title"></h3><p class="pd-sub" id="pd-sub"></p></div><button type="button" class="pd-close" aria-label="关闭零件详情">✕</button></div><div class="pd-body" id="pd-body"></div>';
 document.body.appendChild(overlay);document.body.appendChild(drawer);
-var opener=null,current=null,prevHash="";
+var opener=null,current=null,prevHash="",pdScroll=0,pdReturnBtn=null;
+function setStatus(t){var el=drawer.querySelector("[data-pd-status]");if(el)el.textContent=t;}
+function m3dOpen(){return !!document.querySelector(".m3d-overlay");}
+function watchM3d(btn){
+ var tries=0;
+ (function poll(){
+  var modal=document.querySelector(".m3d-overlay");
+  if(modal){setStatus("3D 已打开：拖动旋转看，Esc 或 ✕ 关闭后回到本详情。");
+   var closeBtn=modal.querySelector('[data-m3d-act="close"]');
+   if(closeBtn)closeBtn.focus({preventScroll:true});
+   new MutationObserver(function(_,obs){if(!document.contains(modal)){obs.disconnect();
+     btn.removeAttribute("aria-busy");delete btn.dataset.pdBusy;
+     if(drawer.classList.contains("open")){document.body.style.overflow="hidden";
+       drawer.querySelector("#pd-body").scrollTop=pdScroll;
+       if(pdReturnBtn&&document.contains(pdReturnBtn))pdReturnBtn.focus({preventScroll:true});
+       setStatus("已回到零件详情，刚才的位置保留。");}}})
+    .observe(document.body,{childList:true});
+   return;}
+  if(++tries>40){btn.removeAttribute("aria-busy");delete btn.dataset.pdBusy;
+   setStatus("高细节版已在新标签打开，本详情保留在这里。");return;}
+  setTimeout(poll,50);
+ })();
+}
 function imgUrl(p){if(!p.image)return"";return CFG.asset==="site"?"assets/hardware/"+String(p.image).split("/").pop():p.image;}
 function channelOf(url,label){
  var host="";try{host=new URL(url).hostname.replace(/^www\./,"");}catch(e){}
@@ -103,9 +130,9 @@ function render(p){
  '<div class="pd-tags"><span class="pd-tag">'+esc(p.kindLabel||"公开参考价")+'</span><span class="pd-tag">'+esc(p.category||"")+'</span><span class="pd-tag">'+esc(p.group||"")+'</span>'+(p.checkedAt?'<span class="pd-tag">检索 '+esc(p.checkedAt)+"</span>":"")+"</div>"+
  "<p>"+esc(p.spec||"")+"</p>"+(p.note?'<p class="pd-note">'+esc(p.note)+"</p>":"")+
  '<div class="pd-actions">'+
- (model?'<button type="button" class="pd-btn" data-model3d="'+esc(p.slug)+'" data-model3d-name="'+esc(p.name)+'" data-model3d-img="'+esc(imgUrl(p))+'">🧊 3D 查看</button>':"")+
- (lab?'<button type="button" class="pd-btn alt" data-plab="'+esc(p.slug)+'">🔬 小实验</button>':"")+
- '<button type="button" class="pd-btn alt" data-pd-copy>复制详情链接</button></div></div></div>'+
+ (model?'<button type="button" class="pd-btn" data-pd-3d aria-haspopup="dialog" data-model3d="'+esc(p.slug)+'" data-model3d-name="'+esc(p.name)+'" data-model3d-img="'+esc(imgUrl(p))+'">🧊 3D 查看</button>':"")+
+ (lab?'<button type="button" class="pd-btn alt" data-pd-lab data-plab="'+esc(p.slug)+'">🔬 小实验</button>':"")+
+ '<button type="button" class="pd-btn alt" data-pd-copy>复制详情链接</button></div><div class="pd-status" data-pd-status role="status" aria-live="polite">'+(model&&lab?"3D 在详情之上打开，关闭后回到这里；小实验页可一键返回本详情。":model?"3D 在详情之上打开，关闭后回到这里，位置保留。":lab?"小实验页可一键返回本详情。":"")+'</div></div></div>'+
  '<section class="pd-sec"><h4>多家价格对比</h4><table class="pd-table"><thead><tr><th>渠道</th><th>价格</th><th>来源说明</th><th>外链</th></tr></thead><tbody>'+rows+"</tbody></table>"+
  '<p class="pd-note">价格会变动、SKU/套装口径不同，下单前以来源页为准；Amazon 折算汇率 7.15，未含税费运费。</p>'+
  '<div class="pd-search"><span class="pd-note">搜索比价（非已核价）：</span>'+
@@ -135,7 +162,7 @@ function openPart(slug,fromEl){
  try{history.replaceState(null,"","#part-"+slug);}catch(e){}
  return true;
 }
-function closePart(){
+function closePart(){if(m3dOpen())return;
  overlay.classList.remove("open");drawer.classList.remove("open");document.body.style.overflow="";
  setTimeout(function(){if(!drawer.classList.contains("open"))drawer.hidden=true;},280);
  try{history.replaceState(null,"",prevHash&&prevHash.indexOf("#part-")!==0?prevHash:location.pathname+location.search);}catch(e){}
@@ -145,6 +172,20 @@ function closePart(){
 overlay.addEventListener("click",closePart);
 drawer.querySelector(".pd-close").addEventListener("click",closePart);
 drawer.addEventListener("click",function(e){
+ var labBtn=e.target.closest("[data-pd-lab]");
+ if(labBtn){e.preventDefault();e.stopPropagation();
+   if(labBtn.dataset.pdBusy)return;labBtn.dataset.pdBusy="1";labBtn.setAttribute("aria-busy","true");
+   setStatus("正在打开小实验，实验页点「← 返回零件详情」可回到这里。");
+   try{sessionStorage.setItem("pd-return-part",current?current.slug:"");}catch(err){}
+   var params=new URLSearchParams(location.search);
+   if(current)params.set("from-part",current.slug);
+   location.href=(window.__LAB_URL__||"lab.html")+"?"+params.toString()+"#lab-"+labBtn.dataset.plab;
+   return;}
+ var btn3d=e.target.closest("[data-pd-3d]");
+ if(btn3d){if(btn3d.dataset.pdBusy){e.preventDefault();e.stopPropagation();return;}
+   btn3d.dataset.pdBusy="1";btn3d.setAttribute("aria-busy","true");
+   pdScroll=drawer.querySelector("#pd-body").scrollTop;pdReturnBtn=btn3d;
+   setStatus("正在打开 3D…");watchM3d(btn3d);return;}
  var b=e.target.closest("[data-pd-open]");if(b){openPart(b.dataset.pdOpen,b);return;}
  if(e.target.closest("[data-pd-copy]")&&current){
    var url=location.origin+location.pathname+"#part-"+current.slug;
@@ -169,13 +210,15 @@ document.addEventListener("click",function(e){
  openPart(p.slug,card);
 },true);
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"&&drawer.classList.contains("open")){e.preventDefault();closePart();return;}
+ if(e.key==="Escape"&&drawer.classList.contains("open")){if(m3dOpen())return;e.preventDefault();closePart();return;}
  if((e.key==="Enter"||e.key===" ")&&e.target.closest){
    var card=e.target.closest("#parts .card, article.card[data-group]");
    if(card&&e.target===card){var p=partFromCard(card);if(p){e.preventDefault();e.stopPropagation();openPart(p.slug,card);}}
  }
 },true);
-function fromHash(){var m=location.hash.match(/^#part-([a-z0-9-]+)$/);if(m)openPart(m[1],null);}
+function fromHash(){var m=location.hash.match(/^#part-([a-z0-9-]+)$/);if(m&&openPart(m[1],null)){
+   try{if(sessionStorage.getItem("pd-return-part")===m[1]){sessionStorage.removeItem("pd-return-part");
+     setStatus("已从小实验回到零件详情。");}}catch(err){}}}
 window.addEventListener("hashchange",fromHash);fromHash();
 window.OHBOpenPart=openPart;
 })();

@@ -50,6 +50,7 @@
 (function(){
 "use strict";
 var HW_URL=window.__LAB_HW_URL__||"hardware.html";
+var FROM_PART=(function(){try{return new URLSearchParams(location.search).get("from-part")||"";}catch(e){return "";}})();
 var LAB_URL=window.__LAB_URL__||"lab.html";
 var IS_LAB_PAGE=!!document.getElementById("lab-root");
 var LABS={
@@ -2223,6 +2224,7 @@ function open(slug,opts){
   try{history.pushState(null,"","#lab-"+slug);pushedHash=true;}catch(e){location.hash="lab-"+slug;}}
  var backBtn=$(".plab-back");
  if(backBtn&&typeof LAB_I18N!=="undefined")backBtn.textContent=LAB_I18N[labLang()].back;
+ if(backBtn&&FROM_PART)backBtn.textContent="← 返回零件详情";
  $(".plab-title").textContent="🔬 "+L.t;$(".plab-sub").textContent=L.sub;
  $(".plab-lname").textContent=L.label;$(".plab-formula").textContent=L.formula;
  var rg=ov.querySelector("input[type=range]");rg.min=0;rg.max=L.vals.length-1;rg.value=idx;
@@ -2240,6 +2242,8 @@ function open(slug,opts){
  mount3d(slug);
 }
 function close(){
+ if(FROM_PART){var q=new URLSearchParams(location.search);q.delete("from-part");
+  var qs=q.toString();location.href=HW_URL+(qs?"?"+qs:"")+"#part-"+FROM_PART;return;}
  if(!pageOpen)return;
  if(pushedHash){pushedHash=false;history.back();return;}
  try{history.replaceState(null,"","#hands-on-lab");}catch(e){}
