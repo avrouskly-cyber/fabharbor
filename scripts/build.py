@@ -4810,6 +4810,9 @@ def main():
     _pcb = ROOT / "scripts" / "pcb_snippet.html"
     if _pcb.exists() and "PCBCHK:START" not in html:
         html = html.replace("</body>", _pcb.read_text(encoding="utf-8") + "\n</body>", 1)
+    _pd = ROOT / "scripts" / "part_detail_snippet.html"
+    if _pd.exists() and "PARTDETAIL:START" not in html:
+        html = html.replace("</body>", _pd.read_text(encoding="utf-8") + "\n</body>", 1)
     _klang = ROOT / "scripts" / "kaataa_lang_snippet.html"
     if _klang.exists() and "OHB-KAATAA-LANG-v1" not in html:
         html = html.replace("</body>", _klang.read_text(encoding="utf-8") + "\n</body>", 1)
