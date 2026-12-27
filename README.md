@@ -1,6 +1,6 @@
 # 造物工坊 · IdeaForge
 
-635 项零件带图、66 件有文档依据 3D、621 项有参考价、14 项待核实不编价，核心 100 项亚马逊美元价核到 89 项。一句话描述想法，拆出零件清单和整机 BOM 预估，买之前先跑仿真，外壳可以生成 STL 打印。需求拆解支持自带 API Key（BYOK）。
+635 项零件带图、66 件有文档依据 3D、627 项有参考价、8 项待核实不编价，核心 100 项亚马逊美元价核到 89 项。一句话描述想法，拆出零件清单和整机 BOM 预估，买之前先跑仿真，外壳可以生成 STL 打印。需求拆解支持自带 API Key（BYOK）。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Parts](https://img.shields.io/badge/parts-635-blue.svg)](data/parts.json)
@@ -8,11 +8,11 @@
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。635 项零件都有图，66 件有文档依据 3D；621 项价格我查到了，14 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 55 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
+> **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。635 项零件都有图，66 件有文档依据 3D；627 项价格我查到了，8 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 55 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
 ![造物工坊 · IdeaForge：把想法，做成真的——635 项元器件、66 件有文档依据 3D，右侧 ESP-Mosaico 与 ESP32-S3 两块板高精度 3D](assets/cover-v2.png)
 
-*封面右侧两块板：ESP-Mosaico（ESP32-S31，¥425–648，价格册第 600 项）与 ESP32-S3 开发板（¥10.4–18），均为泉用 kaataa3d 制作的高精度 3D 截图；Raspberry Pi 5（价格册第 3 项，¥500–600）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pi5/`](assets/kaataa-pi5/)，点 CPU / 电源 / GPIO / RP1 看特写）；Raspberry Pi Pico 2（价格册第 76 项，¥36–43，RP2350）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pico2/`](assets/kaataa-pico2/)，点器件切换视角、看引脚图）——四块 kaataa3d 高细节板（ESP-Mosaico / ESP32-S3 / Raspberry Pi 5 / Pico 2）；635 项零件带图、66 件有文档依据 3D，621 项有参考价，14 项待核实不编价。*
+*封面右侧两块板：ESP-Mosaico（ESP32-S31，¥425–648，价格册第 600 项）与 ESP32-S3 开发板（¥10.4–18），均为泉用 kaataa3d 制作的高精度 3D 截图；Raspberry Pi 5（价格册第 3 项，¥500–600）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pi5/`](assets/kaataa-pi5/)，点 CPU / 电源 / GPIO / RP1 看特写）；Raspberry Pi Pico 2（价格册第 76 项，¥36–43，RP2350）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pico2/`](assets/kaataa-pico2/)，点器件切换视角、看引脚图）——四块 kaataa3d 高细节板（ESP-Mosaico / ESP32-S3 / Raspberry Pi 5 / Pico 2）；635 项零件带图、66 件有文档依据 3D，627 项有参考价，8 项待核实不编价。*
 
 
 **在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [动手实验室 lab.html](https://momoq.github.io/open-hardware-bom/lab.html) · [tangoai.club 版](https://tangoai.club/tools/hardware.html) · [tangoai 实验室](https://tangoai.club/tools/lab.html)
@@ -194,15 +194,15 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 # IdeaForge · Open Hardware Workshop (English)
 
-635 parts with photos, 66 with document-based 3D, 621 priced, 14 marked unverified (no invented prices), 89 of the core 100 checked on Amazon. Describe an idea in one sentence and get a parts list with a BOM estimate; simulate before you buy, and generate a printable enclosure (STL). Idea breakdown supports bring-your-own API key (BYOK). MIT-licensed.
+635 parts with photos, 66 with document-based 3D, 627 priced, 8 marked unverified (no invented prices), 89 of the core 100 checked on Amazon. Describe an idea in one sentence and get a parts list with a BOM estimate; simulate before you buy, and generate a printable enclosure (STL). Idea breakdown supports bring-your-own API key (BYOK). MIT-licensed.
 
 [中文](#造物工坊--ideaforge) · **English**
 
-> **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 635 parts, all with photos, 66 with document-based 3D; 621 prices I tracked down, 14 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 55 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
+> **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 635 parts, all with photos, 66 with document-based 3D; 627 prices I tracked down, 8 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 55 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
 ![IdeaForge: Ideas, made real — 635 parts, 66 with document-based 3D; ESP-Mosaico and ESP32-S3 high-detail 3D on the right](assets/cover-v2.png)
 
-*The two boards on the cover: ESP-Mosaico (ESP32-S31, ¥425–648, part #600 in the price book) and the ESP32-S3 dev board (¥10.4–18), both high-detail 3D made by Quan with kaataa3d; Raspberry Pi 5 (part #3, ¥500–600) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pi5/`](assets/kaataa-pi5/), tap CPU / power / GPIO / RP1 for close-ups); Raspberry Pi Pico 2 (part #76, ¥36–43, RP2350) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pico2/`](assets/kaataa-pico2/), tap components to switch views, pinout included) — four kaataa3d high-detail boards in all (ESP-Mosaico / ESP32-S3 / Raspberry Pi 5 / Pico 2); 635 parts with photos, 66 with document-based 3D, 621 priced, 14 marked unverified.*
+*The two boards on the cover: ESP-Mosaico (ESP32-S31, ¥425–648, part #600 in the price book) and the ESP32-S3 dev board (¥10.4–18), both high-detail 3D made by Quan with kaataa3d; Raspberry Pi 5 (part #3, ¥500–600) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pi5/`](assets/kaataa-pi5/), tap CPU / power / GPIO / RP1 for close-ups); Raspberry Pi Pico 2 (part #76, ¥36–43, RP2350) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pico2/`](assets/kaataa-pico2/), tap components to switch views, pinout included) — four kaataa3d high-detail boards in all (ESP-Mosaico / ESP32-S3 / Raspberry Pi 5 / Pico 2); 635 parts with photos, 66 with document-based 3D, 627 priced, 8 marked unverified.*
 
 
 **Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [Hands-on Lab](https://momoq.github.io/open-hardware-bom/lab.html) · [tangoai.club version](https://tangoai.club/tools/hardware.html) · [tangoai lab](https://tangoai.club/tools/lab.html)
@@ -243,9 +243,9 @@ After deploying, open "AI hardware pipeline → decomposition → My API Key", p
 
 For CORS-blocked providers, self-host the relay: run [`scripts/decompose_relay.py`](scripts/decompose_relay.py) with server env `AI_API_KEY` (your key), `AI_BASE_URL` (table above), `AI_MODEL`, then point the page's endpoint field at your relay. The relay is rate-limited; keep the key in a server env file (root 600 recommended) — no keys in repo or front-end. Model names are editable on the page.
 
-## Taobao-verified prices (8 parts)
+## Taobao-verified prices (25 parts)
 
-Checked item-by-item while logged in on Taobao, 2026-12-22. Range = typical-listing low to median, excluding bait/accessory SKU prices. Spec traps are noted in the data (e.g. ESP32-S3 must be N16R8, XIAO must be the Sense variant).
+First 8 checked item-by-item while logged in on Taobao, 2026-12-22 (table below). On 2026-12-27 another 17 parts were backfilled from logged-in Taobao/JD search-page mainstream prices (excl. shipping; battery+TP4056 counted as one combined part), each with Taobao + JD (+ Amazon where available) rows in `offers[]` — see data/parts.json. Range = typical-listing low to median, excluding bait/accessory SKU prices. Spec traps are noted in the data (e.g. ESP32-S3 must be N16R8, XIAO must be the Sense variant).
 
 | Part | Spec | Price (CNY) | Note |
 |---|---|---|---|

@@ -30,6 +30,16 @@ def validate(parts, projects):
             errors.append(f"{p['name']}: priceLow > priceHigh")
         if p["verified"] and not p["sourceUrl"]:
             errors.append(f"{p['name']}: verified but no sourceUrl")
+        # 防回退（2026-12-27 淘宝/京东回填后）：offers 区间合法，且主价必须能在
+        # CNY offers 中找到同区间行，防止只改主价/只改 offers 造成比价表与卡片不一致
+        for o in p.get("offers", []):
+            if o.get("priceLow") is not None and o.get("priceHigh") is not None \
+                    and o["priceLow"] > o["priceHigh"]:
+                errors.append(f"{p['name']}: offer {o.get('channel')} priceLow > priceHigh")
+        if p["priceLow"] is not None and p.get("offers") and not any(
+                o.get("currency") == "CNY" and o.get("priceLow") == p["priceLow"]
+                and o.get("priceHigh") == p["priceHigh"] for o in p["offers"]):
+            errors.append(f"{p['name']}: main price not present in CNY offers")
         if p["image"] and not (ROOT / p["image"]).exists():
             errors.append(f"{p['name']}: image missing {p['image']}")
     known = set(slugs)
