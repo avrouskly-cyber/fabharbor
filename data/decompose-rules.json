@@ -5,7 +5,7 @@
   "generatedAt": "2026-12-24",
   "currency": "CNY",
   "purpose": "网站/开源库本地规则拆解：用户输入自然语言想法，本地引擎按 keywords 匹配规则，生成结构化点子草稿；不调用模型、不编价。",
-  "pricePolicy": "parts 价格直接引自 data/parts.json（599 项价格册，2026-12-23）；priceLow=null 标待核实，合计只算已计价非可选件。",
+  "pricePolicy": "parts 价格直接引自 data/parts.json（1215+ 项价格册，持续扩充、不定时更新）；priceLow=null 标待核实，合计只算已计价非可选件。",
   "matching": {
    "method": "小写化输入后做子串匹配，按命中关键词数与关键词长度计分，取最高分规则；同分按 priority 裁决（数值越大越优先），不靠遍历顺序；无命中返回通用拆解骨架（见 Skill）。",
    "priority": "复合场景按安全/失效模式优先：access-security（门禁/安防）最高，其次 wearable-health（贴身电池/健康）、watering-agri（水电同场）从严，再 presence-light（灯带大电流/市电改装）、robot-car（移动执行）、vision-recognition/bird-camera（隐私采集）、local-llm-hub（电源散热），其余纯传感/语音/桌面/音频靠后。同分取 priority 大者；门禁与视觉同分时选 access-security 为主框架，视觉作输入子系统（双主控分工见 Skill）。",

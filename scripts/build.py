@@ -73,10 +73,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>造物工坊 · IdeaForge</title>
-<meta name="description" content="把想法，做成真的。做硬件之前先算账：1215 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。30 个点子、63 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
+<meta name="description" content="把想法，做成真的。做硬件之前先算账：1215+ 项零件的价格（持续扩充、不定时更新），查不到的标待核实、不编价；方案先仿真，过了再买。30 个点子、63 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
 <meta property="og:title" content="造物工坊 · IdeaForge">
-<meta property="og:description" content="把想法，做成真的。Ideas, made real. 1215 项零件价格，待核实不编价，仿真过了再买。">
-<meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover-v2.png">
+<meta property="og:description" content="把想法，做成真的。Ideas, made real. 1215+ 项零件价格，持续扩充，待核实不编价，仿真过了再买。">
+<meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover-1215-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
@@ -406,7 +406,7 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 .btn3d{margin-top:8px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;
   padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:32px}
 .btn3d:hover{background:var(--accent-soft)}
-/* kaataa式统一3D shell（1215项查看器：深青标题栏/药丸按钮/侧边特写/中英切换） */
+/* kaataa式统一3D shell（文档 3D 查看器：深青标题栏/药丸按钮/侧边特写/中英切换） */
 .m3d-overlay{background:rgba(4,18,24,.84);backdrop-filter:blur(8px)}
 .m3d-box{width:min(1080px,100%);border-radius:20px;background:#0a1a22;color:#eaf4f2;border:1px solid #1d3d4a;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .m3d-box .m3d-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 22px;background:rgba(10,26,34,.94);color:#eaf4f2;border-bottom:1px solid #1d3d4a}
@@ -1031,15 +1031,15 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
     <p class="narrative-note mission-note reveal d2">以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。</p>
-    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base-v2.png" alt="造物工坊 IdeaForge 宣传图：ESP-Mosaico 与 ESP32-S3 两块板的高精度 3D（泉用 kaataa3d 制作）" loading="eager"><div class="ohbcv-tx">
+    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base-1215-v3.jpg" alt="造物工坊 IdeaForge 宣传图：1215+ 项零件价格册与零件详情多家比价（淘宝/京东/Amazon/1688），零件库持续扩充" loading="eager"><div class="ohbcv-tx">
 <span class="ohbcv-brand"><i aria-hidden="true"></i><span>造物工坊 · IdeaForge</span></span>
 <p class="ohbcv-title"><span>把想法，</span><span class="ohbcv-t2">做成真的。</span></p>
 <p class="ohbcv-sub">做硬件应该像做软件一样简单</p>
-<div class="ohbcv-cards"><div class="ohbcv-card"><b>1215</b><span>项元器件 · 66 件有文档依据 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
+<div class="ohbcv-cards"><div class="ohbcv-card"><b>1215+</b><span>项元器件 · 66 件文档 3D · 持续扩充</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
 <div class="ohbcv-stages"><ol><li>创意</li><li>仿真</li><li>采购</li><li>组装</li><li>成品</li></ol></div>
 <p class="ohbcv-bottom">一句话拆解创意 → 方案 + BOM 预估单</p>
 <div class="ohbcv-links"><span>tangoai.club/tools/hardware.html</span><span>github.com/momoq/open-hardware-bom</span></div>
-<span class="ohbcv-frame">高精度 3D · 泉用 kaataa3d 制作</span><span class="ohbcv-pct">kaataa3d</span>
+<span class="ohbcv-frame">零件详情 · 多家比价</span><span class="ohbcv-pct">kaataa3d</span>
 <span class="ohbcv-part ohbcv-b1">ESP-Mosaico · ESP32-S31  ¥425–648</span><span class="ohbcv-part ohbcv-b2">ESP32-S3 开发板  ¥10.4–18</span>
 </div></figure>
     <p class="kaataa-mosaico-entry reveal d2" style="margin:10px 0 0"><a href="assets/kaataa-mosaico/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line,#d8e2ea);border-radius:14px;color:inherit;text-decoration:none"><span style="flex:1;min-width:min(260px,100%)"><b>ESP-Mosaico 已入 BOM 价格册（第 600 项 · ¥425–648）</b><span style="opacity:.75"> · 乐鑫 ESP32-S31 模块化套件，2.16 寸 480 AMOLED + 摄像头 + 交互模块；高精度 3D 由泉用 kaataa3d 制作（整机 / 核心板正面 / 背面三视图）</span></span><b>打开 3D →</b></a></p>
@@ -1060,7 +1060,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 </header>
 
 <div class="maintabs" role="tablist" aria-label="主视图切换"><span class="maintabs-pill" aria-hidden="true"></span>
-  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>1215 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
+  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>1215+ 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
   <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false" tabindex="-1">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
   <button type="button" role="tab" data-main-tab="pcb" aria-selected="false" tabindex="-1">PCB 下单前检查卡<small>14 问 · 只回「没问题」的打回</small></button>
 </div>
@@ -2827,7 +2827,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
           '" class="' + (i === 0 ? "sel" : "") + '">' + (i + 1) + " " + esc(r.name) + "</button>";
       }).join("") + "</div>" +
       '<p class="muted" data-ext3d-meta></p>' +
-      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 1215 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
+      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册器件模型（66 件文档 3D）；整机拼装以原项目文档与接线为准。</div></div>';
   }
   function initExtViewer(root, x, bom) {
     var box = root.querySelector("[data-ext-bv]"); if (!box) return;
@@ -3958,7 +3958,7 @@ var EXACT={
 "先算钱，再下单":"Price it before you order",
 "拆一个想法看看 →":"Break down an idea →",
 "我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。":"We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product.","以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。":"Building hardware used to mean pricing parts, picking chips and laying out boards — one wrong step and the money was wasted, so most ideas stayed ideas. Now AI can break the idea down, pick parts, add up the cost and simulate it before you buy. What's left is assembling it with your hands.",
-"1215 项零件带图带价 · 整机 BOM · 零件 3D":"1215 parts with photos & prices · full-build BOMs · part 3D",
+"1215+ 项零件带图带价 · 整机 BOM · 零件 3D":"1215+ parts with photos & prices · full-build BOMs · part 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"Idea → Simulate → Buy → Assemble → Finished",
 "主视图切换":"Main view","一键部署 ▾":"Deploy ▾","买前验证":"Before you buy",
 "项零件都有实拍图，有开源文档依据的才做 3D":"parts with photos; 3D only where documented",
@@ -4297,7 +4297,7 @@ var JA={
 "项零件，都有图和 3D":"点の部品、全部写真＆3D","项，价格我查到了":"点、価格を調べた",
 "我攒的点子 + 别人的项目":"私のアイデア＋他人のプロジェクト","5 段":"5段階",
 "从想法到做完":"アイデアから完成まで",
-"1215 项零件带图带价 · 整机 BOM · 零件 3D":"部品1215点（写真・価格）· 本体BOM · 部品3D",
+"1215+ 项零件带图带价 · 整机 BOM · 零件 3D":"部品1215点以上（写真・価格）· 本体BOM · 部品3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"アイデア → 検証 → 購入 → 組立 → 完成","主视图切换":"メイン表示切替",
 "BOM 价格册":"BOM価格表","PCB 下单前检查卡":"PCB発注前チェックカード","14 问 · 只回「没问题」的打回":"14問 · 「問題なし」は差し戻し","动手实验室":"ハンズオンラボ"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 実験20件、値を変えて数字と3Dを確認（独立ページ）","进实验室 →":"ラボへ →","AI 硬件创意流水线":"AIハードウェア・パイプライン","创意流水线":"アイデア・パイプライン",
 "价格册":"価格表","创意库":"アイデア集","外部项目":"外部プロジェクト","需求拆解":"要件分解","拆解需求":"分解する",
@@ -4338,7 +4338,7 @@ var KO={
 "项零件，都有图和 3D":"개 부품, 모두 사진＆3D","项，价格我查到了":"개, 가격을 찾아냈다",
 "我攒的点子 + 别人的项目":"내 아이디어＋남의 프로젝트","5 段":"5단계",
 "从想法到做完":"아이디어부터 완성까지",
-"1215 项零件带图带价 · 整机 BOM · 零件 3D":"부품 1215개(사진·가격) · 본체 BOM · 부품 3D",
+"1215+ 项零件带图带价 · 整机 BOM · 零件 3D":"부품 1215개 이상(사진·가격) · 본체 BOM · 부품 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"아이디어 → 검증 → 구매 → 조립 → 완성","主视图切换":"메인 화면 전환",
 "BOM 价格册":"BOM 가격표","PCB 下单前检查卡":"PCB 주문 전 체크카드","14 问 · 只回「没问题」的打回":"14문항 · \u201c문제없음\u201d은 반려","动手实验室":"핸즈온 랩"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 실험 20개, 값 하나 바꾸면 숫자와 3D가 함께 (독립 페이지)","进实验室 →":"랩으로 →","AI 硬件创意流水线":"AI 하드웨어 파이프라인","创意流水线":"아이디어 파이프라인",
 "价格册":"가격표","创意库":"아이디어 모음","外部项目":"외부 프로젝트","需求拆解":"요구 분해","拆解需求":"분해하기",
@@ -4826,6 +4826,14 @@ def main():
     _klang = ROOT / "scripts" / "kaataa_lang_snippet.html"
     if _klang.exists() and "OHB-KAATAA-LANG-v1" not in html:
         html = html.replace("</body>", _klang.read_text(encoding="utf-8") + "\n</body>", 1)
+    # 动态计数（2026-12-27）：模板里的 1215+/30/63 按 data 实际条数校正，扩充不写死
+    import re as _re2
+    _np, _ni, _ne = len(parts), len(ideas_doc.get("ideas", [])), len(projects["externalProjects"])
+    html = _re2.sub(r"\d+\+ 项", f"{_np}+ 项", html)
+    html = _re2.sub(r"\d+\+ parts", f"{_np}+ parts", html)
+    html = _re2.sub(r"\d+点以上", f"{_np}点以上", html)
+    html = _re2.sub(r"\d+개 이상", f"{_np}개 이상", html)
+    html = _re2.sub(r"\d+ 个点子、\d+ 个外部项目", f"{_ni} 个点子、{_ne} 个外部项目", html)
     (ROOT / "index.html").write_text(html, encoding="utf-8")
     _plab = ROOT / "scripts" / "plab_snippet.html"
     if _plab.exists():
@@ -4835,7 +4843,7 @@ def main():
             _m.group(1) if _m else "", _plab.read_text(encoding="utf-8"),
             hw_url="index.html",
             canonical="https://momoq.github.io/open-hardware-bom/lab.html",
-            og_image="https://momoq.github.io/open-hardware-bom/assets/cover-v2.png",
+            og_image="https://momoq.github.io/open-hardware-bom/assets/cover-1215-v3.jpg",
             favicon="assets/favicon.svg")
         (ROOT / "lab.html").write_text(_lab_html, encoding="utf-8")
         print("Wrote lab.html (Hands-on Lab standalone page)")
