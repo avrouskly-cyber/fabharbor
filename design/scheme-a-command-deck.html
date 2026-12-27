@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-theme-pref="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FabHarbor 智造港 — 指揮艙 Command Deck</title>
+<script>
+(function(){try{var p=localStorage.getItem("fh-a-theme")||"dark";var dark=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.dataset.themePref=p;}catch(e){}})();
+</script>
+<style>
+/* ============================================================
+   FabHarbor · 智造港 — 方案 A「指揮艙 Command Deck」
+   色板全部沿用原站 index.html 的 CSS 變數（淺色 / 深色）
+   ============================================================ */
+:root{
+  --bg:#f4f6f5; --surface:#fff; --surface2:#eef2f0; --ink:#16211c; --muted:#52625a;
+  --line:#d9e1dc; --accent:#0b7a6e; --accent-ink:#fff; --accent-soft:#e0f2ee;
+  --amber:#9a5b00; --amber-soft:#fdf0d7; --red:#b3261e; --red-soft:#fdecea;
+  --blue:#1d4ed8; --blue-soft:#e3ebfd; --imgbg:#fbfcfb;
+  --shadow:0 1px 2px rgba(20,40,32,.05); --shadow-hover:0 8px 24px rgba(20,40,32,.12);
+  --radius:14px;
+  --glass:rgba(251,251,253,.72); --glass-line:rgba(20,40,32,.08);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0e1316; --surface:#171e23; --surface2:#1f282f; --ink:#edf3f0; --muted:#a9bab1;
+  --line:#2a363e; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123b35;
+  --amber:#fbbf24; --amber-soft:#3a2c07; --red:#f87171; --red-soft:#3d1714;
+  --blue:#93c5fd; --blue-soft:#1b2c4d; --imgbg:#f4f6f5; --shadow:none;
+  --shadow-hover:0 8px 24px rgba(0,0,0,.45);
+  --glass:rgba(14,19,22,.72); --glass-line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 78%);
+  opacity:.8;
+}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+main,footer{position:relative;z-index:1}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:200}
+.skip:focus{left:8px;top:8px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------- Top HUD header ---------------- */
+.hud-top{
+  position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.hud-row{
+  max-width:1880px;margin:0 auto;padding:9px 28px 7px;display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:36px;height:36px;display:block}
+.brand-txt b{display:block;font-size:16px;letter-spacing:.01em;line-height:1.08;font-weight:850}
+.brand-txt i{font-style:normal;font-size:10.5px;color:var(--accent);letter-spacing:.34em;font-weight:700}
+.nav{display:flex;align-items:center;gap:3px;margin-left:auto}
+.nav a{
+  color:var(--muted);text-decoration:none;font-size:13px;padding:7px 10px;border-radius:4px;white-space:nowrap;
+  transition:color .15s,background .15s;
+}
+.nav a:hover{background:var(--surface2);color:var(--ink)}
+.btn-tour{
+  display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);
+  border:0;border-radius:4px;padding:8px 13px;font-size:13px;font-weight:750;white-space:nowrap;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),0 0 22px color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.btn-tour:hover{filter:brightness(1.08)}
+.btn-tour svg{width:9px;height:11px;fill:currentColor}
+.hud-tools{display:flex;align-items:center;gap:8px;flex:none}
+.seg{display:inline-flex;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:2px}
+.seg button{
+  border:0;background:transparent;color:var(--muted);font-size:11px;padding:5px 8px;border-radius:3px;white-space:nowrap;
+  font-family:var(--sans);
+}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.lang-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;
+  padding:6px 10px;font:700 11px var(--mono);letter-spacing:.06em;min-width:46px;
+}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.statusbar{
+  max-width:1880px;margin:0 auto;padding:4px 28px 5px;display:flex;align-items:center;gap:10px;
+  font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);animation:pulseDot 1.8s ease-out infinite;flex:none}
+.live-dot.amber{background:var(--amber);animation-name:pulseDotAmber}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 65%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes pulseDotAmber{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 65%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.statusbar .sep{opacity:.4}
+.statusbar .spacer{flex:1}
+.ticker{overflow:hidden;color:var(--accent);max-width:420px;text-overflow:ellipsis;white-space:nowrap}
+.hud-clock{color:var(--ink);font-weight:700;letter-spacing:.06em}
+
+/* ---------------- Panels ---------------- */
+.panel{
+  position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 95%,var(--accent) 5%),var(--surface));
+  border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);min-width:0;
+}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;z-index:2}
+.panel::before{top:-1px;left:-1px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}
+.panel::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
+.panel-h{
+  display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);
+  font:10.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+}
+.panel-h b{color:var(--ink);font-weight:700}
+.panel-h .tag{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:700}
+.panel-b{padding:12px 14px}
+
+/* ---------------- Hero ---------------- */
+.hero{max-width:1880px;margin:0 auto;padding:18px 28px 24px;display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 84px)}
+.hero-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(26px,2.5vw,42px);line-height:1.12;letter-spacing:-.015em;margin:6px 0 5px;font-weight:850}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{color:var(--muted);font-size:13.5px;margin:0;max-width:760px}
+.hero-cta{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:4px;padding:10px 15px;font-size:13px;font-weight:700;text-decoration:none;
+  transition:border-color .15s,transform .15s,background .15s;
+}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn .k{font:10px var(--mono);opacity:.65;border:1px solid currentColor;border-radius:3px;padding:0 4px}
+.deck{display:grid;grid-template-columns:320px minmax(0,1fr) 340px;gap:14px;flex:1;min-height:0;align-items:stretch}
+
+/* left KPI column */
+.kpi-list{display:flex;flex-direction:column}
+.kpi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kpi:last-child{border-bottom:0}
+.kpi .num{font:700 clamp(24px,2vw,31px)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi .num small{font-size:12px;color:var(--accent);font-weight:700;margin-left:2px}
+.kpi .lab{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.35}
+.kpi .lab b{display:block;color:var(--ink);font-size:12.5px;font-weight:700}
+.coverage{margin-top:10px;padding:10px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface2)}
+.coverage-top{display:flex;justify-content:space-between;align-items:baseline;font:10.5px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.coverage-top b{color:var(--accent);font-size:17px}
+.bar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:7px}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:99px;transition:width .8s var(--ease, cubic-bezier(.22,1,.36,1))}
+.alert-feed{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.alert{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.4;padding:7px 9px;border-left:2px solid var(--accent);background:var(--surface2);border-radius:0 4px 4px 0;color:var(--muted)}
+.alert b{color:var(--ink);font-weight:700}
+.alert.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.alert.warn b{color:var(--amber)}
+.alert.bad{border-left-color:var(--red);background:var(--red-soft)}
+.alert.bad b{color:var(--red)}
+.alert .ts{font:10px var(--mono);color:var(--muted);opacity:.8;flex:none;margin-left:auto}
+.mini-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.fact{border:1px solid var(--line);border-radius:4px;padding:6px 8px;background:var(--surface2)}
+.fact b{display:block;font:700 15px/1.15 var(--mono);color:var(--ink)}
+.fact span{font-size:10px;color:var(--muted)}
+.sync-list{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted)}
+.sync-list .row{display:flex;justify-content:space-between;gap:8px}
+.sync-list .row b{color:var(--ink);font:10.5px var(--mono);white-space:nowrap}
+.sync-list .row b.ok{color:var(--accent)}
+.sync-head{font:9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* center line panel */
+.line-panel{display:flex;flex-direction:column;overflow:hidden}
+.stage-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 14px 4px}
+.stage-btn{
+  position:relative;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--muted);border-radius:4px;padding:7px 8px;font-size:12px;font-weight:650;text-align:left;min-width:0;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.stage-btn .sn{font:700 10px var(--mono);color:var(--accent);opacity:.85;flex:none}
+.stage-btn .st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-btn:hover{border-color:var(--accent);color:var(--ink)}
+.stage-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.stage-btn[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:-5px;height:2px;background:var(--accent)}
+.line-stage{position:relative;flex:1;min-height:230px;padding:4px 10px 0}
+.line-stage svg{width:100%;height:100%;display:block}
+.belt-dash{stroke-dasharray:12 12;animation:beltDash 1.1s linear infinite}
+@keyframes beltDash{to{stroke-dashoffset:-24}}
+.svg-stage .node-box{fill:var(--surface2);stroke:var(--line);transition:fill .2s,stroke .2s}
+.svg-stage .node-num{fill:var(--muted);font-family:var(--mono);font-weight:700}
+.svg-stage .node-line{stroke:var(--line);stroke-dasharray:3 4;transition:stroke .2s}
+.svg-stage .node-beacon{fill:var(--muted);opacity:.55;transition:fill .2s,opacity .2s}
+.svg-stage.is-active .node-box{fill:var(--accent-soft);stroke:var(--accent)}
+.svg-stage.is-active .node-num{fill:var(--accent)}
+.svg-stage.is-active .node-line{stroke:var(--accent);stroke-dasharray:none}
+.svg-stage.is-active .node-beacon{fill:var(--accent);opacity:1;animation:beaconPulse 1.5s ease-in-out infinite}
+@keyframes beaconPulse{0%,100%{r:5;opacity:1}50%{r:9;opacity:.45}}
+.arm-swing{transform-origin:372px 244px;animation:armSwing 5.2s ease-in-out infinite alternate}
+@keyframes armSwing{0%{transform:rotate(-5deg)}50%{transform:rotate(2deg)}100%{transform:rotate(5deg)}}
+.scan-beam{animation:scanBeam 6s ease-in-out infinite}
+@keyframes scanBeam{0%,100%{opacity:.18}50%{opacity:.5}}
+.stage-detail{border-top:1px solid var(--line);padding:11px 14px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.stage-detail h3{margin:0 0 3px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.stage-detail h3 .badge{font:700 9.5px var(--mono);letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:2px 6px;border-radius:3px}
+.stage-detail p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.stage-meta{display:flex;flex-direction:column;gap:7px;font-size:12px}
+.stage-meta .row{display:flex;gap:8px;align-items:baseline}
+.stage-meta .k{font:10px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;flex:none;width:52px}
+.stage-meta .v{color:var(--ink)}
+.stage-meta .v.gate{color:var(--amber)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:26px}
+.bars i{flex:1;background:var(--accent);opacity:.35;border-radius:1px;animation:barPulse 2.4s ease-in-out infinite}
+.bars i:nth-child(3n){background:var(--blue)}
+.bars i:nth-child(4n){background:var(--amber)}
+@keyframes barPulse{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.bars i{transform-origin:bottom}
+
+/* right telemetry */
+.telemetry{display:flex;flex-direction:column}
+.clock-block{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.clock-time{font:700 clamp(28px,2.3vw,38px)/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock-date{font:10.5px var(--mono);color:var(--muted);text-align:right;line-height:1.5;text-transform:uppercase;letter-spacing:.06em}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gauge{border:1px solid var(--line);border-radius:4px;background:var(--surface2);padding:8px 7px;text-align:center}
+.gauge b{display:block;font:700 18px var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.gauge b.good{color:var(--accent)}
+.gauge b.warn{color:var(--amber)}
+.gauge > span{font-size:10px;color:var(--muted);letter-spacing:.03em}
+.ring-row{display:flex;align-items:center;gap:12px;margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface2)}
+.ring{width:64px;height:64px;flex:none}
+.ring text{font-family:var(--mono);font-weight:700;fill:var(--accent)}
+.ring-track{stroke:var(--line)}
+.ring-val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-info{font-size:11.5px;color:var(--muted);line-height:1.45}
+.ring-info b{display:block;color:var(--ink);font-size:13px}
+.mini-stations{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.mini-st{display:flex;align-items:center;gap:7px;width:100%;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:4px;padding:5px 7px;font-size:11.5px;text-align:left}
+.mini-st:hover{background:var(--surface2)}
+.mini-st.is-active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.mini-st .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.mini-st .dot.warn{background:var(--amber)}
+.mini-st .dot.idle{background:var(--muted)}
+.mini-st .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-st .val{font:10.5px var(--mono);color:var(--muted)}
+.event-log{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted)}
+.event-log .ev{display:flex;gap:7px;align-items:baseline}
+.event-log .ev time{font:10px var(--mono);color:var(--accent);flex:none}
+.event-log .ev span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------------- Sections ---------------- */
+.section{max-width:1880px;margin:0 auto;padding:42px 28px 6px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.sec-kicker{font:10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.sec-title{font-size:clamp(23px,2vw,32px);margin:4px 0 5px;font-weight:850;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:0;max-width:78ch}
+.sec-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* digital twin */
+.twin-grid{display:grid;grid-template-columns:256px minmax(0,1fr) 360px;gap:14px;align-items:stretch}
+.station-list{display:flex;flex-direction:column;gap:7px}
+.station-btn{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-radius:4px;padding:10px 11px;color:var(--ink);transition:border-color .15s,background .15s;
+}
+.station-btn:hover{border-color:var(--accent)}
+.station-btn.is-active{border-color:var(--accent);background:var(--accent-soft)}
+.station-btn .idx{font:700 10px var(--mono);color:var(--muted);width:20px;flex:none}
+.station-btn.is-active .idx{color:var(--accent)}
+.station-btn .sname{font-size:12.5px;font-weight:700;line-height:1.3;min-width:0}
+.station-btn .sname small{display:block;font:10px var(--mono);color:var(--muted);font-weight:400;letter-spacing:.04em}
+.station-btn .st-dot{width:8px;height:8px;border-radius:50%;flex:none;margin-left:auto;background:var(--accent)}
+.station-btn .st-dot.warn{background:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 25%,transparent)}
+.station-btn .st-dot.idle{background:var(--muted)}
+.twin-map-wrap{padding:6px 8px 8px;min-height:430px;display:flex;flex-direction:column}
+.twin-map{position:relative;flex:1;min-height:360px}
+.twin-map svg{width:100%;height:100%;display:block}
+.map-zone{fill:color-mix(in srgb,var(--ink) 4%,transparent);stroke:var(--line);stroke-dasharray:4 5}
+.map-zone-label{fill:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.12em}
+.map-track{fill:none;stroke:var(--line);stroke-width:20;stroke-linecap:round}
+.map-track-inner{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:8 10;opacity:.55;animation:beltDash 1.4s linear infinite}
+.map-belt-base{fill:none;stroke:var(--surface2);stroke-width:20;stroke-linecap:round}
+.st-node{cursor:pointer}
+.st-node .st-ring-bg{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.st-node .st-core{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.st-node .st-num{fill:var(--ink);font-family:var(--mono);font-size:14px;font-weight:700}
+.st-node .st-label{fill:var(--muted);font-family:var(--sans);font-size:11px;font-weight:600}
+.st-node .st-status{fill:var(--accent)}
+.st-node .st-status.warn{fill:var(--amber)}
+.st-node .st-status.idle{fill:var(--muted)}
+.st-node:hover .st-ring-bg{stroke:var(--accent)}
+.st-node.is-active .st-ring-bg{stroke:var(--accent);stroke-width:3}
+.st-node.is-active .st-core{fill:var(--accent-soft)}
+.st-node.is-active .st-num{fill:var(--accent)}
+.st-node .st-pulse{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0}
+.st-node.is-active .st-pulse{animation:ringPulse 2s ease-out infinite}
+@keyframes ringPulse{0%{r:26;opacity:.7}100%{r:42;opacity:0}}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:6px 8px 0;border-top:1px solid var(--line);margin-top:6px}
+.map-legend span{display:inline-flex;align-items:center;gap:5px}
+.map-legend i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.map-legend i.warn{background:var(--amber)}
+.map-legend i.idle{background:var(--muted)}
+.station-detail{display:flex;flex-direction:column}
+.sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.sd-head h3{margin:0;font-size:19px;font-weight:850;line-height:1.2}
+.sd-head .en{font:10px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.pill.taobao,.pill.run{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.pill.public{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 25%,transparent)}
+.pill.vendor,.pill.warn{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 28%,transparent)}
+.pill.unverified{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 28%,transparent)}
+.pill.idle{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.sd-desc{font-size:12.5px;color:var(--muted);margin:10px 0;line-height:1.55}
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.metric{border:1px solid var(--line);border-radius:4px;background:var(--surface2);padding:8px 10px}
+.metric > span{display:block;font:9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.metric b{font:700 19px var(--mono);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.metric b small{font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
+.sd-workorder{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;padding:8px 10px;border:1px dashed var(--line);border-radius:4px;color:var(--muted);margin-bottom:10px}
+.sd-workorder b{color:var(--ink);font-family:var(--mono);font-size:11px}
+.spark-wrap{border:1px solid var(--line);border-radius:4px;padding:8px 10px 6px;background:var(--surface2);margin-bottom:10px}
+.spark-head{display:flex;justify-content:space-between;font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.spark-head b{color:var(--accent)}
+.spark{width:100%;height:52px;display:block}
+.sd-nav{display:flex;gap:8px;margin-top:auto}
+.sd-nav button{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:7px;font-size:12px;color:var(--muted)}
+.sd-nav button:hover{border-color:var(--accent);color:var(--ink)}
+
+/* catalog */
+.catalog-shell{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;box-shadow:var(--shadow)}
+.cat-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.chip-groups{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.chip-group{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.glabel{font:9.5px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-right:2px}
+.chip{
+  border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:99px;
+  padding:5px 10px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;transition:border-color .15s,color .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.chip .cnt{font:9.5px var(--mono);opacity:.78}
+.view-toggle{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.view-toggle button{background:var(--surface2);border:0;padding:7px 12px;font-size:11.5px;color:var(--muted)}
+.view-toggle button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.result-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);letter-spacing:.05em;color:var(--muted);margin-bottom:10px}
+.result-line b{color:var(--ink)}
+.parts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.part-card{
+  border:1px solid var(--line);border-radius:5px;background:linear-gradient(180deg,var(--surface2),var(--surface));
+  padding:11px 12px;display:flex;flex-direction:column;gap:9px;min-width:0;transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.part-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.part-head{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.part-ico{width:42px;height:42px;border-radius:5px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.part-ico svg{width:24px;height:24px}
+.part-id{min-width:0}
+.part-name{font-size:13.5px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.part-spec{font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px}
+.part-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.part-cat{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 6px;background:var(--surface)}
+.part-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:7px;border-top:1px dashed var(--line)}
+.part-price{font:700 19px/1.1 var(--mono);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.part-price.tbd{color:var(--red);font-size:16px}
+.part-amz{font:9.5px var(--mono);color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.part-amz b{color:var(--blue);font-weight:700}
+.part-verified{font-size:10.5px;color:var(--accent);font-weight:700;white-space:nowrap}
+.part-verified.no{color:var(--muted);font-weight:500}
+.parts-grid.is-list{display:flex;flex-direction:column;gap:7px}
+.parts-grid.is-list .part-card{display:grid;grid-template-columns:minmax(0,1.7fr) 230px minmax(230px,1fr);align-items:center;gap:14px;transform:none}
+.parts-grid.is-list .part-card:hover{transform:none}
+.parts-grid.is-list .part-meta{flex-direction:row;justify-content:flex-start}
+.parts-grid.is-list .part-foot{border-top:0;padding-top:0;margin-top:0;justify-content:flex-end;align-items:center;gap:14px}
+.empty-state{grid-column:1/-1;text-align:center;padding:34px 16px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:13px}
+.empty-state button{margin-top:10px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:7px 13px;font-size:12px;font-weight:700}
+.cat-note{margin:11px 0 0;font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+.cat-note::before{content:"i";font:700 9px var(--mono);border:1px solid var(--muted);border-radius:50%;width:15px;height:15px;display:inline-grid;place-items:center;flex:none;margin-top:1px}
+
+/* BOM */
+.bom-shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+.proj-list{display:flex;flex-direction:column;gap:7px}
+.proj-tab{
+  text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 11px;
+  color:var(--ink);transition:border-color .15s,background .15s;
+}
+.proj-tab:hover{border-color:var(--accent)}
+.proj-tab.is-active{border-color:var(--accent);background:var(--accent-soft)}
+.proj-tab .pt-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.proj-tab .pt-title{font-size:12.5px;font-weight:750;line-height:1.35}
+.proj-tab .pt-total{font:700 11px var(--mono);color:var(--accent);white-space:nowrap}
+.proj-tab .pt-meta{font:10px var(--mono);color:var(--muted);margin-top:4px;letter-spacing:.03em;text-transform:uppercase}
+.proj-panel .proj-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.proj-panel h3{margin:0 0 4px;font-size:21px;font-weight:850;letter-spacing:-.01em}
+.proj-panel .pitch{margin:0;color:var(--muted);font-size:13px;max-width:74ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag-sm{font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:var(--surface2);white-space:nowrap;font-family:var(--mono)}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.sum-box{border:1px solid var(--line);border-radius:4px;background:var(--surface2);padding:10px 12px}
+.sum-box span{display:block;font:9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.sum-box b{font:700 22px var(--mono);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sum-box b.accent{color:var(--accent)}
+.sum-box b.amber{color:var(--amber)}
+.sum-box b.red{color:var(--red)}
+.sum-box small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table.bom{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+table.bom th{
+  text-align:left;font:9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  padding:8px 11px;border-bottom:1px solid var(--line);background:var(--surface2);font-weight:700;white-space:nowrap;
+}
+table.bom td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.bom tr:last-child td{border-bottom:0}
+table.bom td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.bom td.r{text-align:right}
+table.bom td.c{text-align:center}
+table.bom .tbd{color:var(--red);font-weight:700}
+.bom-foot{margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+
+/* ideas + lab */
+.duo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.idea-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.idea-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface2)}
+.idea-row .it{min-width:0}
+.idea-row .it b{display:block;font-size:12.5px;font-weight:750}
+.idea-row .it span{font-size:11px;color:var(--muted)}
+.idea-row .ip{font:700 11.5px var(--mono);color:var(--accent);white-space:nowrap}
+.lab-wrap{display:flex;flex-direction:column;gap:10px}
+.lab-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.lab-stat{border:1px solid var(--line);border-radius:4px;background:var(--surface2);padding:9px 11px}
+.lab-stat b{display:block;font:700 24px var(--mono);color:var(--ink);line-height:1}
+.lab-stat span{font-size:11px;color:var(--muted)}
+.lab-chips{display:flex;flex-wrap:wrap;gap:5px}
+.lab-chip{font-size:11px;border:1px solid var(--line);background:var(--surface2);border-radius:4px;padding:4px 8px;color:var(--muted)}
+.lab-stages{display:flex;gap:4px;margin-top:2px}
+.lab-stages i{flex:1;height:5px;border-radius:99px;background:var(--accent);opacity:.22}
+.lab-stages i.on{opacity:1}
+.lab-stages i:nth-child(2){opacity:.4}.lab-stages i:nth-child(3){opacity:.55}.lab-stages i:nth-child(4){opacity:.7}.lab-stages i:nth-child(5){opacity:.85}
+
+/* footer */
+.foot{max-width:1880px;margin:26px auto 0;padding:22px 28px 36px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot b{color:var(--ink)}
+.foot .disclaimer{max-width:80ch;line-height:1.65}
+
+/* ---------------- Tour overlay ---------------- */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.is-open{display:block}
+.tour-spot{
+  position:absolute;border:2px solid var(--accent);border-radius:6px;pointer-events:none;
+  box-shadow:0 0 0 9999px rgba(4,9,11,.78),0 0 26px color-mix(in srgb,var(--accent) 55%,transparent);
+  transition:box-shadow .3s;
+}
+html[data-theme="light"] .tour-spot{box-shadow:0 0 0 9999px rgba(16,28,24,.66),0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.tour-top{
+  position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:16px;padding:12px 26px;
+  background:linear-gradient(180deg,rgba(4,9,11,.92),rgba(4,9,11,.55));color:#edf3f0;
+  border-bottom:1px solid rgba(255,255,255,.09);font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+}
+.tour-badge{display:inline-flex;align-items:center;gap:8px;color:#2dd4bf;font-weight:700;white-space:nowrap}
+.tour-badge i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;animation:pulseDot 1.6s ease-out infinite}
+.tour-top .tour-title-sm{color:rgba(237,243,240,.65);white-space:nowrap}
+.tour-progress{flex:1;height:4px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden;min-width:60px}
+.tour-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#93c5fd);border-radius:99px;transition:width .25s linear}
+.tour-timer{color:#edf3f0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tour-panel{
+  position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(940px,94vw);
+  background:rgba(14,19,22,.94);border:1px solid rgba(45,212,191,.4);border-radius:8px;color:#edf3f0;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);padding:16px 20px 14px;backdrop-filter:blur(12px);
+}
+.tour-panel::before{content:"";position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-top:2px solid #2dd4bf;border-left:2px solid #2dd4bf}
+.tour-panel::after{content:"";position:absolute;bottom:-1px;right:-1px;width:18px;height:18px;border-bottom:2px solid #2dd4bf;border-right:2px solid #2dd4bf}
+.tour-meta{display:flex;justify-content:space-between;font:10.5px var(--mono);letter-spacing:.1em;color:#2dd4bf;text-transform:uppercase;margin-bottom:4px}
+.tour-panel h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tour-panel p{margin:0;font-size:13.5px;line-height:1.62;color:rgba(237,243,240,.82);min-height:2.9em}
+.tour-controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tour-controls button{
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#edf3f0;border-radius:4px;
+  padding:7px 12px;font-size:12px;font-weight:650;white-space:nowrap;
+}
+.tour-controls button:hover{border-color:#2dd4bf;color:#2dd4bf}
+.tour-controls button.primary{background:#2dd4bf;color:#06231f;border-color:#2dd4bf}
+.tour-controls button:disabled{opacity:.35;cursor:not-allowed}
+.tour-controls .spacer{flex:1}
+.tour-dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tour-dots button{width:22px;height:5px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.2)}
+.tour-dots button.is-done{background:rgba(45,212,191,.5)}
+.tour-dots button.is-now{background:#2dd4bf;width:34px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:120;opacity:0;pointer-events:none;
+  background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:6px;padding:11px 18px;
+  font-size:13px;font-weight:700;box-shadow:var(--shadow-hover);transition:opacity .25s,transform .25s;max-width:90vw;text-align:center;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:1500px){
+  .deck{grid-template-columns:280px minmax(0,1fr) 300px}
+  .twin-grid{grid-template-columns:228px minmax(0,1fr) 320px}
+  .parts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1500px) and (min-width:1221px){
+  .hero{padding:12px 22px 16px;gap:10px}
+  .hero h1{font-size:34px}
+  .hero-sub{font-size:12.5px;max-width:820px}
+  .hero .btn{padding:8px 12px;font-size:12px}
+  .panel-b{padding:9px 12px}
+  .kpi{padding:6px 0}
+  .kpi .num{font-size:25px}
+  .alert{padding:5px 8px;font-size:11px}
+  .coverage{padding:8px 10px;margin-top:8px}
+  .alert-feed{gap:5px;margin-top:9px}
+  .mini-facts{margin-top:8px;padding-top:8px;gap:6px}
+  .fact{padding:4px 7px}
+  .fact b{font-size:13px}
+  .fact span{font-size:9.5px}
+  .line-stage{min-height:200px}
+  .stage-detail{padding:9px 12px}
+  .stage-detail p{font-size:12px}
+  .gauges{margin-top:8px}
+  .ring-row{margin-top:8px;padding:7px 9px}
+  .ring{width:56px;height:56px}
+  .mini-stations{margin-top:7px}
+  .mini-st{padding:4px 6px}
+  .event-log{margin-top:7px;padding-top:6px;font-size:10.5px}
+  .sync-list{margin-top:7px;padding-top:6px;gap:3px;font-size:10.5px}
+  .hero-intro{gap:14px}
+}
+@media (max-width:1220px){
+  .hud-row{flex-wrap:wrap;gap:8px 12px;padding:8px 18px 6px}
+  .nav{margin-left:0;flex-wrap:wrap}
+  .hud-tools{margin-left:auto}
+  .statusbar{padding:4px 18px 5px}
+  .hero,.section,.foot{padding-left:18px;padding-right:18px}
+  .deck{grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:none}
+  .line-panel{grid-column:1/-1;order:-1}
+  .line-stage{min-height:250px;max-height:330px}
+  .twin-grid{grid-template-columns:220px minmax(0,1fr)}
+  .station-detail{grid-column:1/-1}
+  .parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parts-grid.is-list .part-card{grid-template-columns:minmax(0,1.4fr) 190px minmax(190px,1fr)}
+  .bom-shell{grid-template-columns:1fr}
+  .proj-list{flex-direction:row;overflow-x:auto;padding-bottom:2px}
+  .proj-tab{min-width:210px}
+  .duo-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hud-row{padding:7px 12px 5px}
+  .brand-txt b{font-size:14px}
+  .nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .nav a,.btn-tour{padding:6px 8px;font-size:12px}
+  .hud-tools{gap:5px}
+  .seg button{padding:5px 6px}
+  .statusbar{padding:4px 12px 5px;font-size:9.5px;gap:7px}
+  .statusbar .hide-m{display:none}
+  .ticker{max-width:150px}
+  .hero,.section,.foot{padding-left:12px;padding-right:12px}
+  .hero{min-height:auto;padding-top:14px}
+  .hero h1{font-size:27px}
+  .deck{grid-template-columns:1fr}
+  .line-stage{min-height:190px;max-height:230px}
+  .stage-track{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 10px 2px}
+  .stage-btn{padding:6px 4px;gap:3px;font-size:10.5px;justify-content:center}
+  .stage-btn .st{display:none}
+  .stage-btn .sn{font-size:11px}
+  .stage-detail{grid-template-columns:1fr;gap:9px;padding:10px 12px}
+  .twin-grid{grid-template-columns:1fr}
+  .twin-map-wrap{min-height:300px;order:1}
+  .station-list{order:2;flex-direction:row;overflow-x:auto}
+  .station-btn{min-width:150px}
+  .station-detail{order:3}
+  .parts-grid{grid-template-columns:1fr}
+  .parts-grid.is-list .part-card{grid-template-columns:1fr;gap:8px}
+  .parts-grid.is-list .part-foot{justify-content:space-between}
+  .summary-grid{grid-template-columns:1fr}
+  .proj-panel h3{font-size:18px}
+  .idea-row{flex-direction:column;align-items:flex-start;gap:4px}
+  .tour-top{padding:9px 12px;gap:9px;flex-wrap:wrap}
+  .tour-top .tour-title-sm{display:none}
+  .tour-panel{bottom:10px;padding:12px 13px 11px}
+  .tour-panel h3{font-size:16px}
+  .tour-panel p{font-size:12.5px;min-height:3.6em}
+  .tour-controls button{padding:7px 9px;font-size:11.5px}
+  .toast{bottom:14px}
+}
+@media (max-width:900px) and (min-width:761px){
+  .twin-grid{grid-template-columns:1fr}
+  .station-list{flex-direction:row;overflow-x:auto}
+  .station-btn{min-width:170px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+
+<header class="hud-top">
+  <div class="hud-row">
+    <a class="brand" href="#top" aria-label="FabHarbor 智造港">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".3"/>
+        <path d="M8 26c4-5 7 3 11-1s7 3 13-2" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M8 32c4-4 7 2 11-1s7 2 13-2" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+        <rect x="14" y="8" width="12" height="10" rx="2.5" fill="var(--accent)"/>
+        <path d="M17 8V5M20 8V5M23 8V5M17 18v3M20 18v3M23 18v3" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-txt"><b>FabHarbor</b><i>智造港</i></span>
+    </a>
+    <nav class="nav" aria-label="主導航" data-i18n-aria="nav.aria">
+      <a href="#catalog" data-i18n="nav.catalog">價格冊</a>
+      <a href="#bom" data-i18n="nav.bom">整機 BOM</a>
+      <a href="#ideas" data-i18n="nav.ideas">創意庫</a>
+      <a href="#lab" data-i18n="nav.lab">實驗室</a>
+      <button class="btn-tour" type="button" data-tour-start>
+        <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>
+        <span data-i18n="nav.tour">參觀模式</span>
+      </button>
+    </nav>
+    <div class="hud-tools">
+      <div class="seg" role="group" data-i18n-aria="theme.aria" aria-label="主題">
+        <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="theme.light">淺色</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="true" data-i18n="theme.dark">深色</button>
+        <button type="button" data-theme-btn="system" aria-pressed="false" data-i18n="theme.system">跟隨系統</button>
+      </div>
+      <button class="lang-btn" type="button" id="langBtn" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+  <div class="statusbar" aria-hidden="true">
+    <span class="live-dot"></span><span data-i18n="status.online">系統運行中</span>
+    <span class="sep">/</span><span class="hide-m" data-i18n="status.demo">示範原型 · 數據校準自 data/*.json</span>
+    <span class="sep hide-m">/</span><span class="ticker" id="hudTicker">LINE-A · TAKT 42s · YIELD 98.6%</span>
+    <span class="spacer"></span>
+    <span class="hide-m" id="hudShift">SHIFT A</span>
+    <span class="hud-clock" id="hudClock">--:--:--</span>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO / COMMAND DECK ============ -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero-intro">
+      <div>
+        <div class="eyebrow"><span data-i18n="hero.eyebrow">FABHARBOR COMMAND DECK · 智造港指揮艙</span></div>
+        <h1 id="heroTitle"><span data-i18n="hero.title1">由一粒元器件，</span><em data-i18n="hero.title2">到一座智慧工廠。</em></h1>
+        <p class="hero-sub" data-i18n="hero.sub">開源硬體從創意到成品的一體化數據艙：1215 項真實零件、1195 項已計價、五段流水線與可參觀的數位孿生產線，全部在一個屏幕裡。</p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary" type="button" data-tour-start><span data-i18n="hero.ctaTour">啟動 5 分鐘導覽</span><span class="k">T</span></button>
+        <a class="btn" href="#twin"><span data-i18n="hero.ctaTwin">進入數位孿生</span><span class="k">↓</span></a>
+      </div>
+    </div>
+
+    <div class="deck">
+      <!-- LEFT : KPI stack -->
+      <aside class="panel" id="heroKpis" aria-label="關鍵指標">
+        <div class="panel-h"><b data-i18n="panel.metrics">系統儀表</b><span>METRICS</span><span class="tag"><span class="live-dot" style="width:6px;height:6px"></span>LIVE</span></div>
+        <div class="panel-b">
+          <div class="kpi-list">
+            <div class="kpi"><span class="num" data-count="1215">0</span><span class="lab"><b data-i18n="kpi.parts">項零件</b><span data-i18n="kpi.partsSub">全部帶實拍圖</span></span></div>
+            <div class="kpi"><span class="num" data-count="1195">0</span><span class="lab"><b data-i18n="kpi.priced">項已計價</b><span data-i18n="kpi.pricedSub">98.4% 有價格區間</span></span></div>
+            <div class="kpi"><span class="num" data-count="89">0</span><span class="lab"><b data-i18n="kpi.amazon">項 Amazon 已核</b><span data-i18n="kpi.amazonSub">核心 100 項美元價</span></span></div>
+            <div class="kpi"><span class="num" data-count="66">0</span><span class="lab"><b data-i18n="kpi.threeD">件文檔級 3D</b><span data-i18n="kpi.threeDSub">602 個模型索引</span></span></div>
+            <div class="kpi"><span class="num" data-count="20">0</span><span class="lab"><b data-i18n="kpi.labs">個動手實驗</b><span data-i18n="kpi.labsSub">6 個學習階段</span></span></div>
+          </div>
+          <div class="coverage">
+            <div class="coverage-top"><span data-i18n="cov.label">價格覆蓋率 PRICE COVERAGE</span><b>98.4%</b></div>
+            <div class="bar"><i style="width:98.4%"></i></div>
+            <div class="coverage-top" style="margin-top:6px"><span data-i18n="cov.unpriced">20 項待核實 · 不編價</span><span>1195 / 1215</span></div>
+          </div>
+          <div class="alert-feed" id="alertFeed"></div>
+          <div class="mini-facts">
+            <div class="fact"><b>25</b><span data-i18n="fact.taobao">項淘寶登入實核價</span></div>
+            <div class="fact"><b>30</b><span data-i18n="fact.ideas">個原創硬體點子</span></div>
+            <div class="fact"><b>63</b><span data-i18n="fact.ext">個外部開源專案</span></div>
+            <div class="fact"><b>25</b><span data-i18n="fact.builds">個整機 BOM 範例</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER : production line -->
+      <section class="panel line-panel" id="heroLine" aria-label="智慧產線">
+        <div class="panel-h"><b data-i18n="panel.line">智能產線</b><span>LINE-A / SMART LINE</span><span class="tag"><span class="live-dot" style="width:6px;height:6px"></span><span data-i18n="panel.sim">模擬即時數據</span></span></div>
+        <div class="stage-track" id="stageTrack" role="group" aria-label="五段流水線"></div>
+        <div class="line-stage" aria-hidden="true">
+          <svg viewBox="0 0 900 344" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="gridA" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M30 0H0V30" fill="none" stroke="var(--line)" stroke-width=".6" opacity=".45"/>
+              </pattern>
+              <linearGradient id="beltGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="var(--surface2)"/><stop offset=".5" stop-color="var(--line)"/><stop offset="1" stop-color="var(--surface2)"/>
+              </linearGradient>
+              <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--accent)" stop-opacity=".55"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="900" height="344" fill="url(#gridA)"/>
+            <!-- gantry frame -->
+            <path d="M28 34H872M28 34V280M872 34V280" fill="none" stroke="var(--line)" stroke-width="2" opacity=".8"/>
+            <path d="M28 44H872" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+            <text x="44" y="26" fill="var(--muted)" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="2">LINE-A · FABHARBOR SMART FACTORY · STATIONS 01–05</text>
+            <text x="856" y="26" text-anchor="end" fill="var(--accent)" font-family="ui-monospace,Menlo,monospace" font-size="10" letter-spacing="2">SIMULATED</text>
+            <!-- scanner beam -->
+            <rect class="scan-beam" x="652" y="44" width="34" height="196" fill="url(#beamGrad)"/>
+            <!-- stations -->
+            <g class="svg-stage" data-svg-stage="0">
+              <line class="node-line" x1="120" y1="140" x2="120" y2="238"/>
+              <rect class="node-box" x="78" y="92" width="84" height="48" rx="6"/>
+              <text class="node-num" x="120" y="114" text-anchor="middle" font-size="15">01</text>
+              <text class="node-num" x="120" y="130" text-anchor="middle" font-size="8.5" letter-spacing="1.6" fill="var(--muted)">IDEA</text>
+              <circle class="node-beacon" cx="120" cy="238" r="5"/>
+            </g>
+            <g class="svg-stage" data-svg-stage="1">
+              <line class="node-line" x1="284" y1="140" x2="284" y2="238"/>
+              <rect class="node-box" x="242" y="92" width="84" height="48" rx="6"/>
+              <text class="node-num" x="284" y="114" text-anchor="middle" font-size="15">02</text>
+              <text class="node-num" x="284" y="130" text-anchor="middle" font-size="8.5" letter-spacing="1.6" fill="var(--muted)">SIMULATE</text>
+              <circle class="node-beacon" cx="284" cy="238" r="5"/>
+            </g>
+            <g class="svg-stage" data-svg-stage="2">
+              <line class="node-line" x1="448" y1="140" x2="448" y2="238"/>
+              <rect class="node-box" x="406" y="92" width="84" height="48" rx="6"/>
+              <text class="node-num" x="448" y="114" text-anchor="middle" font-size="15">03</text>
+              <text class="node-num" x="448" y="130" text-anchor="middle" font-size="8.5" letter-spacing="1.6" fill="var(--muted)">SOURCE</text>
+              <circle class="node-beacon" cx="448" cy="238" r="5"/>
+            </g>
+            <g class="svg-stage" data-svg-stage="3">
+              <line class="node-line" x1="612" y1="140" x2="612" y2="238"/>
+              <rect class="node-box" x="570" y="92" width="84" height="48" rx="6"/>
+              <text class="node-num" x="612" y="114" text-anchor="middle" font-size="15">04</text>
+              <text class="node-num" x="612" y="130" text-anchor="middle" font-size="8.5" letter-spacing="1.6" fill="var(--muted)">BUILD</text>
+              <circle class="node-beacon" cx="612" cy="238" r="5"/>
+            </g>
+            <g class="svg-stage" data-svg-stage="4">
+              <line class="node-line" x1="778" y1="140" x2="778" y2="238"/>
+              <rect class="node-box" x="736" y="92" width="84" height="48" rx="6"/>
+              <text class="node-num" x="778" y="114" text-anchor="middle" font-size="15">05</text>
+              <text class="node-num" x="778" y="130" text-anchor="middle" font-size="8.5" letter-spacing="1.6" fill="var(--muted)">SHIP</text>
+              <circle class="node-beacon" cx="778" cy="238" r="5"/>
+            </g>
+            <!-- robot arm -->
+            <g class="arm-swing">
+              <rect x="356" y="236" width="32" height="16" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+              <line x1="372" y1="240" x2="414" y2="182" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="414" y1="182" x2="466" y2="196" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="372" cy="240" r="6" fill="var(--accent)"/>
+              <circle cx="414" cy="182" r="5.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>
+              <path d="M466 190l9-6M466 202l9 6" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <!-- conveyor -->
+            <rect x="46" y="246" width="808" height="40" rx="20" fill="url(#beltGrad)" stroke="var(--line)" stroke-width="1.5"/>
+            <line class="belt-dash" x1="68" y1="266" x2="832" y2="266" stroke="var(--accent)" stroke-width="2" opacity=".55"/>
+            <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.2">
+              <circle cx="80" cy="266" r="7"/><circle cx="190" cy="266" r="7"/><circle cx="300" cy="266" r="7"/><circle cx="410" cy="266" r="7"/>
+              <circle cx="520" cy="266" r="7"/><circle cx="630" cy="266" r="7"/><circle cx="740" cy="266" r="7"/><circle cx="820" cy="266" r="7"/>
+            </g>
+            <g id="puckLayer"></g>
+            <!-- gauges bottom -->
+            <g transform="translate(56,300)">
+              <text x="0" y="12" fill="var(--muted)" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="1.4">TAKT</text>
+              <text id="svgTakt" x="44" y="12" fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">42s</text>
+              <text x="120" y="12" fill="var(--muted)" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="1.4">OUTPUT</text>
+              <text x="176" y="12" fill="var(--accent)" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">86 / h</text>
+              <text x="290" y="12" fill="var(--muted)" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="1.4">YIELD</text>
+              <text id="svgYield" x="338" y="12" fill="var(--accent)" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">98.6%</text>
+              <text x="450" y="12" fill="var(--muted)" font-family="ui-monospace,Menlo,monospace" font-size="9.5" letter-spacing="1.4">UPTIME</text>
+              <text x="512" y="12" fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">14d 06h</text>
+            </g>
+            <g transform="translate(760,300)">
+              <rect x="0" y="-2" width="72" height="18" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity=".3"/>
+              <circle cx="12" cy="7" r="3" fill="var(--accent)"/>
+              <text x="22" y="11" fill="var(--accent)" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" letter-spacing="1">RUNNING</text>
+            </g>
+          </svg>
+        </div>
+        <div class="stage-detail" id="stageDetail" aria-live="polite"></div>
+        <div class="panel-b" style="padding:8px 14px 10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px">
+          <span class="glabel" data-i18n="line.bars">即時節拍 HISTOGRAM</span>
+          <div class="bars" id="heroBars" aria-hidden="true" style="flex:1"></div>
+          <span class="mono" style="font-size:10px;color:var(--muted)" id="barReadout">86 u/h</span>
+        </div>
+      </section>
+
+      <!-- RIGHT : telemetry -->
+      <aside class="panel telemetry" aria-label="即時遙測">
+        <div class="panel-h"><b data-i18n="panel.telemetry">即時遙測</b><span>TELEMETRY</span></div>
+        <div class="panel-b" style="display:flex;flex-direction:column;flex:1">
+          <div class="clock-block">
+            <div class="clock-time" id="clockBig">--:--:--</div>
+            <div class="clock-date" id="dateBig">---<br>---</div>
+          </div>
+          <div class="gauges">
+            <div class="gauge"><b class="good" id="gOee">86.4%</b><span data-i18n="tele.oee">OEE 綜合效率</span></div>
+            <div class="gauge"><b id="gYield">98.6%</b><span data-i18n="tele.yield">良率</span></div>
+            <div class="gauge"><b class="warn" id="gLoad">91%</b><span data-i18n="tele.load">稼動率</span></div>
+          </div>
+          <div class="ring-row">
+            <svg class="ring" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-track" cx="32" cy="32" r="26" fill="none" stroke-width="5"/>
+              <circle class="ring-val" id="ringVal" cx="32" cy="32" r="26" fill="none" stroke-width="5" stroke-dasharray="163.36" stroke-dashoffset="18" transform="rotate(-90 32 32)"/>
+              <text id="ringText" x="32" y="36" text-anchor="middle" font-size="13">89%</text>
+            </svg>
+            <div class="ring-info"><b data-i18n="ring.title">核心 100 項 Amazon 核價進度</b><span data-i18n="ring.sub">89 項已核美元價 · 2026-12-23 截止 · 匯率 7.15</span></div>
+          </div>
+          <div class="mini-stations" id="miniStations"></div>
+          <div class="event-log" id="eventLog"></div>
+          <div class="sync-list">
+            <div class="sync-head" data-i18n="sync.title">資料源同步 DATA SOURCES</div>
+            <div class="row"><span>data/parts.json</span><b class="ok">1215 · ✓</b></div>
+            <div class="row"><span>data/projects.json</span><b>25 / 63</b></div>
+            <div class="row"><span>data/ideas.json</span><b>30</b></div>
+            <div class="row"><span>data/models.json</span><b>66 / 602</b></div>
+            <div class="row"><span>lab.html</span><b>20</b></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ DIGITAL TWIN ============ -->
+  <section class="section" id="twin" aria-labelledby="twinTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · <span data-i18n="twin.kicker">DIGITAL TWIN</span></div>
+        <h2 class="sec-title" id="twinTitle" data-i18n="twin.title">數字孿生 · 產線看板</h2>
+        <p class="sec-sub" data-i18n="twin.sub">點擊任一工位或平面圖節點，查看狀態、即時指標、工單與負載曲線。所有即時數值為原型模擬，業務數據校準自 data/*.json。</p>
+      </div>
+      <div class="sec-tools">
+        <span class="pill run"><span class="live-dot" style="width:6px;height:6px"></span><span data-i18n="twin.live">6 個工位 · 模擬即時</span></span>
+      </div>
+    </div>
+    <div class="twin-grid">
+      <div class="station-list" id="stationList" role="tablist" aria-label="工位列表"></div>
+      <div class="panel twin-map-wrap">
+        <div class="panel-h" style="margin:-6px -8px 4px"><b data-i18n="twin.map">廠區平面圖</b><span>FLOOR A · TOP VIEW</span></div>
+        <div class="twin-map">
+          <svg viewBox="0 0 880 430" preserveAspectRatio="xMidYMid meet" id="twinMap" role="img" aria-label="智慧工廠平面圖">
+            <defs>
+              <pattern id="gridB" width="26" height="26" patternUnits="userSpaceOnUse">
+                <path d="M26 0H0V26" fill="none" stroke="var(--line)" stroke-width=".55" opacity=".5"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="880" height="430" fill="url(#gridB)"/>
+            <rect class="map-zone" x="28" y="28" width="300" height="160" rx="10"/>
+            <rect class="map-zone" x="344" y="28" width="508" height="160" rx="10"/>
+            <rect class="map-zone" x="28" y="222" width="824" height="176" rx="10"/>
+            <text class="map-zone-label" x="42" y="48">ZONE A · DESIGN / INCOMING</text>
+            <text class="map-zone-label" x="358" y="48">ZONE B · SMT / ASSEMBLY</text>
+            <text class="map-zone-label" x="42" y="242">ZONE C · BURN-IN / DISPATCH</text>
+            <!-- racks -->
+            <g fill="var(--surface2)" stroke="var(--line)" stroke-width="1.2">
+              <rect x="62" y="336" width="86" height="34" rx="4"/><rect x="160" y="336" width="86" height="34" rx="4"/>
+              <rect x="678" y="62" width="140" height="26" rx="4"/><rect x="678" y="94" width="140" height="26" rx="4"/>
+            </g>
+            <g fill="var(--muted)" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="1.2">
+              <text x="72" y="357">PARTS RACK</text><text x="170" y="357">PACKING</text>
+              <text x="690" y="79">SMT FEEDER 01</text><text x="690" y="111">REFLOW OVEN 02</text>
+            </g>
+            <!-- conveyor -->
+            <path class="map-belt-base" d="M 70 165 H 742 C 812 165 812 325 742 325 H 120"/>
+            <path class="map-track" d="M 70 165 H 742 C 812 165 812 325 742 325 H 120" opacity=".25"/>
+            <path class="map-track-inner" d="M 70 165 H 742 C 812 165 812 325 742 325 H 120"/>
+            <g id="mapPucks"></g>
+            <g id="mapNodes"></g>
+          </svg>
+        </div>
+        <div class="map-legend">
+          <span><i></i><span data-i18n="twin.legRun">運行中</span></span>
+          <span><i class="warn"></i><span data-i18n="twin.legWarn">注意</span></span>
+          <span><i class="idle"></i><span data-i18n="twin.legIdle">待機</span></span>
+          <span style="margin-left:auto">SIMULATED · INTERACTIVE</span>
+        </div>
+      </div>
+      <div class="panel station-detail" id="stationDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ CATALOG ============ -->
+  <section class="section" id="catalog" aria-labelledby="catTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · <span data-i18n="cat.kicker">PARTS PRICE BOOK</span></div>
+        <h2 class="sec-title" id="catTitle" data-i18n="cat.title">零件價格冊 · 真實樣本</h2>
+        <p class="sec-sub" data-i18n="cat.sub">由 data/parts.json 抽取 12 件真實零件（全庫 1215 項）：名稱、分類、價格區間、核價狀態一目了然。可用分類與價格狀態雙重篩選，切換卡片／列表視圖。</p>
+      </div>
+    </div>
+    <div class="catalog-shell">
+      <div class="cat-toolbar">
+        <div class="chip-groups">
+          <div class="chip-group" id="catChips" role="group" aria-label="分類篩選"></div>
+          <div class="chip-group" id="statusChips" role="group" aria-label="價格狀態篩選"></div>
+        </div>
+        <div class="view-toggle" role="group" aria-label="視圖切換">
+          <button type="button" data-view="card" aria-pressed="true" data-i18n="cat.cardView">卡片</button>
+          <button type="button" data-view="list" aria-pressed="false" data-i18n="cat.listView">列表</button>
+        </div>
+      </div>
+      <div class="result-line">
+        <span id="resultCount"></span>
+        <span data-i18n="cat.sourceNote">來源：data/parts.json · 核價日期 2026-12-22 / 2026-12-23</span>
+      </div>
+      <div class="parts-grid" id="partsGrid" aria-live="polite"></div>
+      <p class="cat-note" data-i18n="cat.note">待核實不編價：priceLow=null 的零件只標「待核實」，不猜測價格；其餘為公開參考價或實核價，價格會變動，以購買時為準。</p>
+    </div>
+  </section>
+
+  <!-- ============ BOM ============ -->
+  <section class="section" id="bom" aria-labelledby="bomTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · <span data-i18n="bom.kicker">WHOLE-MACHINE BOM</span></div>
+        <h2 class="sec-title" id="bomTitle" data-i18n="bom.title">整機 BOM 預覽</h2>
+        <p class="sec-sub" data-i18n="bom.sub">由 data/projects.json 抽取 4 個真實整機範例，逐項列出 BOM：合計只算已計價項，待核實項不計入、不編價。</p>
+      </div>
+    </div>
+    <div class="bom-shell">
+      <div class="proj-list" id="projList" role="tablist" aria-label="整機專案"></div>
+      <div class="panel proj-panel" id="projPanel" style="padding:16px 18px" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ IDEAS + LAB ============ -->
+  <section class="section" id="ideas" aria-labelledby="ideasTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">05 · <span data-i18n="duo.kicker">IDEAS &amp; HANDS-ON LAB</span></div>
+        <h2 class="sec-title" id="ideasTitle" data-i18n="duo.title">創意庫與動手實驗室</h2>
+        <p class="sec-sub" data-i18n="duo.sub">30 個原創硬體點子、60+ 個外部開源專案脈絡、20 個可以「在這裡弄壞不花錢」的電子小實驗。</p>
+      </div>
+    </div>
+    <div class="duo-grid">
+      <div class="panel" id="ideasPanel">
+        <div class="panel-h"><b data-i18n="ideas.panel">創意庫</b><span>IDEAS</span><span class="tag"><span class="mono">30</span> <span data-i18n="ideas.unit">個點子</span></span></div>
+        <div class="panel-b">
+          <div class="idea-list" id="ideaList"></div>
+          <p class="cat-note" data-i18n="ideas.note">每個點子自帶五段工序、BOM 估算、風險清單與評分；由 data/ideas.json 校準。</p>
+        </div>
+      </div>
+      <div class="panel" id="lab">
+        <div class="panel-h"><b data-i18n="lab.panel">動手實驗室</b><span>HANDS-ON LAB</span><span class="tag"><span class="mono">20</span> <span data-i18n="lab.unit">個實驗</span></span></div>
+        <div class="panel-b lab-wrap">
+          <div class="lab-stats">
+            <div class="lab-stat"><b>20</b><span data-i18n="lab.stat1">個互動電子小實驗</span></div>
+            <div class="lab-stat"><b>6</b><span data-i18n="lab.stat2">個學習階段 · 改變量即時看結果</span></div>
+          </div>
+          <div class="lab-stages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="lab-chips" id="labChips"></div>
+          <p class="cat-note" data-i18n="lab.note">LED 限流、舵機脈寬、上拉下拉、去抖、PWM、MOSFET 續流、H 橋、聖誕樹點燈——在模擬器裡弄壞，不花錢。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <b>FabHarbor · 智造港</b> — <span data-i18n="foot.tagline">由一粒元器件，到一座智慧工廠。</span><br>
+    <span data-i18n="foot.proto">方案 A「指揮艙 Command Deck」互動原型 · 單文件離線可跑 · 色板沿用原站 CSS 變數</span>
+  </div>
+  <div class="disclaimer" data-i18n="foot.disclaimer">數據校準自本倉 data/parts.json（1215 項 · 1195 已計價 · 25 淘寶實核 · 89 核心 Amazon 已核）、data/projects.json（25 整機範例 / 63 外部專案）、data/ideas.json（30 點子）、data/models.json（66 件文檔級 3D / 602 索引）與 lab.html（20 實驗）。產線即時數值、工位狀態與時鐘為原型模擬演示數據，不代表真實工廠運行。</div>
+</footer>
+
+<!-- ============ TOUR OVERLAY ============ -->
+<div class="tour" id="tour" aria-hidden="true">
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-top">
+    <span class="tour-badge"><i></i><span data-i18n="tour.badge">指揮艙導覽 · TOUR MODE</span></span>
+    <span class="tour-title-sm" data-i18n="tour.sub">5 分鐘自動導覽 · 可隨時暫停或跳站</span>
+    <div class="tour-progress"><i id="tourBar"></i></div>
+    <span class="tour-timer" id="tourTime">00:00 / 05:00</span>
+  </div>
+  <div class="tour-panel" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-meta"><span id="tourStepNo">01 / 09</span><span id="tourStepDur">30s</span></div>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-controls">
+      <button type="button" id="tourPrev" data-i18n="tour.prev">上一站</button>
+      <button type="button" id="tourPlay" data-i18n="tour.pause">暫停</button>
+      <button type="button" id="tourNext" class="primary" data-i18n="tour.next">下一站</button>
+      <span class="spacer"></span>
+      <div class="tour-dots" id="tourDots"></div>
+      <button type="button" id="tourExit" data-i18n="tour.exit">結束導覽</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================
+   1. DATA（全部取自本倉真實資料並校準）
+   ============================================================ */
+var PARTS = [
+  {id:"esp32-s3",name:{zh:"ESP32-S3 開發板",en:"ESP32-S3 Dev Board"},cat:"dev",spec:{zh:"N16R8（16MB Flash + 8MB PSRAM）裸板",en:"N16R8 (16MB Flash + 8MB PSRAM), bare board"},low:10.4,high:18,kind:"taobao",verified:true,amazon:{low:6.33,high:8.0}},
+  {id:"esp32-cam",name:{zh:"ESP32-CAM",en:"ESP32-CAM"},cat:"dev",spec:{zh:"AI-Thinker，含 OV2640 攝像頭",en:"AI-Thinker with OV2640 camera"},low:22.3,high:28,kind:"taobao",verified:true,amazon:{low:5.0,high:9.0}},
+  {id:"raspberry-pi-5",name:{zh:"樹莓派 Raspberry Pi 5",en:"Raspberry Pi 5"},cat:"dev",spec:{zh:"4GB 版，單板電腦",en:"4GB model, single-board computer"},low:500,high:600,kind:"public",verified:false,amazon:{low:137.99,high:156.99}},
+  {id:"xiao-esp32s3-sense",name:{zh:"Seeed XIAO ESP32S3 Sense",en:"Seeed XIAO ESP32S3 Sense"},cat:"dev",spec:{zh:"帶攝像頭＋麥克風的拇指開發板",en:"Thumb-sized board with camera + mic"},low:48.99,high:62,kind:"taobao",verified:true,amazon:{low:19.95,high:25.99}},
+  {id:"m5stack-cores3",name:{zh:"M5Stack CoreS3",en:"M5Stack CoreS3"},cat:"dev",spec:{zh:"ESP32-S3，帶屏／攝像頭／麥克風",en:"ESP32-S3 with screen / camera / mic"},low:259,high:430,kind:"public",verified:false,amazon:{low:77.9,high:77.9}},
+  {id:"arduino-uno-r4",name:{zh:"Arduino Uno R4 WiFi",en:"Arduino Uno R4 WiFi"},cat:"dev",spec:{zh:"原裝，WiFi 版",en:"Official WiFi edition"},low:171,high:171,kind:"vendor",verified:false,amazon:{low:20.63,high:27.5}},
+  {id:"ld2410",name:{zh:"LD2410 毫米波雷達",en:"LD2410 mmWave Radar"},cat:"sensor",spec:{zh:"人體存在感應，靜止亦可偵測",en:"Human presence sensing, even when still"},low:7.5,high:11.7,kind:"taobao",verified:true,amazon:{low:6.33,high:11.99}},
+  {id:"inmp441",name:{zh:"INMP441 麥克風模組",en:"INMP441 Microphone Module"},cat:"sensor",spec:{zh:"I2S 數字麥克風",en:"I2S digital microphone"},low:2.98,high:6.6,kind:"taobao",verified:true,amazon:{low:2.4,high:3.0}},
+  {id:"sg90",name:{zh:"SG90 舵機",en:"SG90 Servo"},cat:"actuator",spec:{zh:"9g 微型舵機，模型與機械臂常用",en:"9g micro servo for models and arms"},low:3.3,high:5.6,kind:"taobao",verified:true,amazon:{low:1.75,high:2.4}},
+  {id:"mg90s",name:{zh:"MG90S 舵機",en:"MG90S Servo"},cat:"actuator",spec:{zh:"金屬齒微型舵機，雲台常用",en:"Metal-gear micro servo for gimbals"},low:null,high:null,kind:"unverified",verified:false,amazon:{low:8.88,high:28.99}},
+  {id:"oled-096",name:{zh:"0.96 寸 OLED 顯示屏",en:"0.96\" OLED Display"},cat:"display",spec:{zh:"SSD1306，I2C 介面",en:"SSD1306 over I2C"},low:5.5,high:9.5,kind:"taobao",verified:true,amazon:{low:3.0,high:3.33}},
+  {id:"battery-18650-tp4056",name:{zh:"18650 鋰電池＋TP4056 充電模組",en:"18650 Li-ion + TP4056 Charger"},cat:"power",spec:{zh:"電芯＋電池盒＋帶保護充電板",en:"Cell + holder + protected charger"},low:5.35,high:12.87,kind:"taobao",verified:true,amazon:{low:7.3,high:8.0}}
+];
+
+var PROJECTS = [
+  {id:"birdnet",title:{zh:"BirdNETMic 陽台聽鳥站",en:"BirdNETMic Balcony Bird Station"},platform:{zh:"ESP32",en:"ESP32"},scene:{zh:"陽台／戶外",en:"Balcony / Outdoor"},ai:{zh:"鳥叫識別",en:"Bird call ID"},
+   pitch:{zh:"ESP32 麥克風 24 小時聽陽台，服務端 BirdNET 識別 6500+ 鳥種，自動生成到訪清單和錄音。",en:"An ESP32 mic listens 24/7 on the balcony while BirdNET identifies 6,500+ species and logs every visitor."},
+   bom:[{name:{zh:"ESP32-S3 開發板",en:"ESP32-S3 Dev Board"},qty:1,low:10.4,high:18,kind:"taobao"},{name:{zh:"INMP441 麥克風模組",en:"INMP441 Microphone Module"},qty:1,low:2.98,high:6.6,kind:"taobao"},{name:{zh:"防水外殼／項目盒",en:"Waterproof Enclosure / Project Box"},qty:1,low:null,high:null,kind:"unverified"}],
+   totalLow:13.38,totalHigh:24.6},
+  {id:"deskbuddy",title:{zh:"桌面 AI 小助手（會聽會說帶表情）",en:"Desktop AI Sidekick (Voice + OLED Face)"},platform:{zh:"ESP32",en:"ESP32"},scene:{zh:"桌面",en:"Desktop"},ai:{zh:"大模型對話",en:"LLM conversation"},
+   pitch:{zh:"ESP32-S3 接大模型 API，語音對話 + OLED 表情，放在工位上當搭子。BOM 合計 ¥58.7–97。",en:"ESP32-S3 + LLM API: voice chat and an OLED face on your workbench. BOM totals ¥58.7–97."},
+   bom:[{name:{zh:"ESP32-S3 開發板",en:"ESP32-S3 Dev Board"},qty:1,low:25,high:36,kind:"taobao"},{name:{zh:"INMP441 麥克風模組",en:"INMP441 Microphone Module"},qty:1,low:10,high:15,kind:"taobao"},{name:{zh:"MAX98357 功放模組",en:"MAX98357 Amp Module"},qty:1,low:5,high:8,kind:"public"},{name:{zh:"0.96 寸 OLED 顯示屏",en:"0.96\" OLED Display"},qty:1,low:6.7,high:15,kind:"taobao"},{name:{zh:"18650 鋰電池＋TP4056 充電模組",en:"18650 Li-ion + TP4056 Charger"},qty:1,low:12,high:23,kind:"taobao"}],
+   totalLow:58.7,totalHigh:97},
+  {id:"pi5hub",title:{zh:"樹莓派 5 本地 AI 家庭中樞",en:"Raspberry Pi 5 Local AI Home Hub"},platform:{zh:"樹莓派",en:"Raspberry Pi"},scene:{zh:"家居",en:"Home"},ai:{zh:"本地大模型",en:"Local LLM"},
+   pitch:{zh:"Pi 5 跑本地小模型，做全家設備的離線語音與視覺中樞，數據不出家門。",en:"Pi 5 runs a local small model as the home's offline voice & vision hub — data never leaves home."},
+   bom:[{name:{zh:"樹莓派 Raspberry Pi 5（4GB）",en:"Raspberry Pi 5 (4GB)"},qty:1,low:500,high:600,kind:"public"},{name:{zh:"樹莓派攝像頭 Camera Module 3",en:"Raspberry Pi Camera Module 3"},qty:1,low:180,high:260,kind:"vendor"}],
+   totalLow:680,totalHigh:860},
+  {id:"glasses",title:{zh:"AI 翻譯／提詞智能眼鏡",en:"AI Translation & Teleprompter Glasses"},platform:{zh:"智能眼鏡",en:"Smart Glasses"},scene:{zh:"可穿戴",en:"Wearable"},ai:{zh:"多模態理解",en:"Multimodal"},
+   pitch:{zh:"眼鏡攝像頭看菜單／路牌，AI 即時翻譯投到鏡片顯示，出國旅行神器。核心套件價格待核實，整機合計不編價。",en:"The camera reads menus and street signs; AI projects live translation onto the lens. Kit price is TBD — totals are not invented."},
+   bom:[{name:{zh:"智能眼鏡開發套件",en:"Smart Glasses Dev Kit"},qty:1,low:null,high:null,kind:"unverified"}],
+   totalLow:null,totalHigh:null}
+];
+
+var IDEAS = [
+  {title:{zh:"桌面 AI 小助手（會聽會說帶表情）",en:"Desktop AI Sidekick (voice + face)"},meta:{zh:"ESP32 · 大模型對話",en:"ESP32 · LLM chat"},low:81.38,high:140.5},
+  {title:{zh:"陽台 AI 認鳥相機",en:"Balcony AI Bird Camera"},meta:{zh:"ESP32-CAM · 視覺識別",en:"ESP32-CAM · Vision"},low:78.6,high:120.9},
+  {title:{zh:"樹莓派 5 本地 AI 家庭中樞",en:"Raspberry Pi 5 Local AI Hub"},meta:{zh:"樹莓派 · 本地大模型",en:"Raspberry Pi · Local LLM"},low:724.3,high:929.9},
+  {title:{zh:"M5Stack 桌面寵物機器人",en:"M5Stack Desktop Pet Robot"},meta:{zh:"M5Stack · 大模型對話",en:"M5Stack · LLM chat"},low:313.3,high:519.9}
+];
+
+var LAB_ITEMS = [
+  {zh:"LED 限流",en:"LED current limiting"},{zh:"舵機脈寬",en:"Servo pulse width"},{zh:"上拉下拉",en:"Pull-up / pull-down"},{zh:"按鍵去抖",en:"Button debounce"},
+  {zh:"PWM 調光",en:"PWM dimming"},{zh:"MOSFET 續流",en:"MOSFET flyback"},{zh:"H 橋驅動",en:"H-bridge drive"},{zh:"聖誕樹點燈",en:"Christmas tree lights"}
+];
+
+var STAGES = [
+  {zh:"創意",en:"Idea",code:"IDEA",title:{zh:"立項與拆解",en:"Scope & Decompose"},desc:{zh:"把一句話想法拆成功能需求（輸入／輸出／聯網／端側或雲端／供電／外殼），組 BOM 並算已計價合計與待核實項。",en:"Turn a one-line idea into functional requirements (I/O, connectivity, on-device or cloud, power, enclosure), assemble a BOM and total priced items separately from TBD items."},gate:{zh:"預算與 MVP 邊界確認後才進仿真",en:"Budget and MVP boundary confirmed before simulation"},out:{zh:"30 個原創點子 · 25 個整機 BOM 範例",en:"30 original ideas · 25 example builds"}},
+  {zh:"仿真",en:"Simulate",code:"SIMULATE",title:{zh:"買前先驗證",en:"Validate Before Buying"},desc:{zh:"iterx check/build/sim 跑通針腳與狀態機；Linux 板改用桌面端乾跑官方示例並明確標註未仿真。",en:"iterx check/build/sim validates pins and state machines; Linux boards are dry-run on desktop with examples and clearly marked as unsimulated."},gate:{zh:"仿真通過才進採購",en:"Simulation passes before sourcing"},out:{zh:"66 件文檔級 3D 模型 · 20 個動手實驗",en:"66 doc-backed 3D models · 20 lab experiments"}},
+  {zh:"採購",en:"Source",code:"SOURCE",title:{zh:"採購閘門",en:"Procurement Gate"},desc:{zh:"對照 1215 項價格冊組 BOM；認準規格陷阱，未仿真通過不下單，下單前覆核實時價格。",en:"Build the BOM against the 1,215-part price book; watch spec traps, never order before validation passes, and re-check live prices."},gate:{zh:"未仿真通過不下單 · 下單前覆核價格",en:"No order before validation · re-check prices at checkout"},out:{zh:"1195 項已計價 · 25 項淘寶實核 · 89 項 Amazon 美元價",en:"1,195 priced · 25 Taobao-verified · 89 Amazon USD prices"}},
+  {zh:"組裝",en:"Build",code:"BUILD",title:{zh:"組裝焊接",en:"Assembly & Soldering"},desc:{zh:"先測通斷與極性再上電；大電流、電機、水泵與主控分開供電並共地，外殼可 3D 列印。",en:"Check continuity and polarity before power-on; power motors, pumps and MCU separately with common ground; enclosures can be 3D printed."},gate:{zh:"極性與通斷確認後才上電",en:"Power on only after continuity and polarity checks"},out:{zh:"防呆檢查 · 接線與供電分離指引",en:"Fool-proof checks · wiring and power separation guide"}},
+  {zh:"成品",en:"Ship",code:"SHIP",title:{zh:"成品驗收",en:"Acceptance"},desc:{zh:"逐項驗收並記錄實測數據、照片與失敗項；未過項回填風險清單，再決定是否量產。",en:"Accept item by item with measured data, photos and failures; log misses back into the risk list before deciding on production."},gate:{zh:"逐項驗收記錄後才算成品",en:"Finished only after item-by-item records"},out:{zh:"驗收紀錄 · 風險回填 · 出貨拍照存檔",en:"Acceptance log · risk feedback · dispatch photo archive"}}
+];
+
+var STATIONS = [
+  {id:"design",zh:"設計工作站",en:"Design Studio",code:"ST-01",status:"run",order:"WO-1227-A",orderItem:{zh:"桌面 AI 小助手",en:"Desktop AI Sidekick"},base:{temp:24.5,rate:12,yield:99.2,load:78},desc:{zh:"工程師與 AI 協作拆解創意、核對 BOM 與五段工序。",en:"Engineers and AI decompose ideas, cross-check BOMs and the five-stage workflow."},pt:[150,165]},
+  {id:"iqc",zh:"來料檢驗",en:"Incoming Inspection",code:"ST-02",status:"run",order:"WO-1227-B",orderItem:{zh:"ESP32-S3 N16R8",en:"ESP32-S3 N16R8"},base:{temp:26.8,rate:86,yield:98.9,load:84},desc:{zh:"掃碼核對料號、抽檢外觀與尺寸；待核實零件只標記不編價。",en:"Scan part numbers and sample-check dimensions; unpriced parts are flagged, never guessed."},pt:[340,165]},
+  {id:"smt",zh:"SMT 貼片",en:"SMT Placement",code:"ST-03",status:"warn",order:"WO-1227-C",orderItem:{zh:"XIAO Sense 主板",en:"XIAO Sense mainboard"},base:{temp:41.2,rate:120,yield:97.6,load:91},desc:{zh:"高速貼片與回流焊；示範警報：供料器張力波動，已自動降速 8%。",en:"High-speed placement and reflow; demo alert: feeder tension drift, auto-throttled 8%."},pt:[530,165]},
+  {id:"assembly",zh:"組裝島",en:"Assembly Island",code:"ST-04",status:"run",order:"WO-1227-D",orderItem:{zh:"BirdNETMic 聽鳥站",en:"BirdNETMic"},base:{temp:27.4,rate:64,yield:98.4,load:82},desc:{zh:"手工焊接與外殼裝配，防靜電工位與扭矩紀錄。",en:"Manual soldering and enclosure assembly with ESD-safe stations and torque logs."},pt:[720,165]},
+  {id:"burnin",zh:"老化測試",en:"Burn-in Test",code:"ST-05",status:"warn",order:"WO-1227-E",orderItem:{zh:"小智桌面助手",en:"Xiaozhi Desktop Buddy"},base:{temp:38.6,rate:48,yield:96.8,load:73},desc:{zh:"連續通電與溫升測試；示範警報：3 號架溫度接近閾值。",en:"Continuous power and thermal soak; demo alert: rack 3 temperature near threshold."},pt:[560,325]},
+  {id:"dispatch",zh:"成品出貨",en:"Packing & Dispatch",code:"ST-06",status:"idle",order:"WO-1227-F",orderItem:{zh:"樹莓派 5 家庭中樞",en:"Pi 5 Home Hub"},base:{temp:23.1,rate:40,yield:99.5,load:46},desc:{zh:"包裝、貼標與出貨拍照存檔，等待下一批入庫。",en:"Packing, labelling and dispatch photo archive; waiting for the next batch."},pt:[330,325]}
+];
+
+var ALERTS = [
+  {lvl:"warn",zh:"SMT 供料器波動，自動降速 8%",en:"SMT feeder drift — throttled 8%",ts:"09:41"},
+  {lvl:"warn",zh:"老化 3 號架溫度接近閾值",en:"Burn-in rack 3 near temp limit",ts:"09:38"},
+  {lvl:"",zh:"20 項待核實零件已標記，不編價",en:"20 unpriced parts flagged — never invented",ts:"09:30"},
+  {lvl:"",zh:"本週新增 17 項淘寶實核價",en:"17 Taobao-verified prices added this week",ts:"09:12"}
+];
+
+var EVENTS = [
+  {t:"09:41",zh:"SMT 線自動降速至 92%",en:"SMT line auto-throttled to 92%"},
+  {t:"09:36",zh:"WO-1227-D 進入組裝島",en:"WO-1227-D entered Assembly Island"},
+  {t:"09:28",zh:"價格冊同步：1215 項零件",en:"Price book synced: 1,215 parts"},
+  {t:"09:15",zh:"核心 100 Amazon 核價：89 項",en:"Core-100 Amazon prices: 89 checked"}
+];
+
+/* ============================================================
+   2. I18N
+   ============================================================ */
+var I18N = {
+  zh:{
+    "skip":"跳到主要內容","nav.aria":"主導航","nav.catalog":"價格冊","nav.bom":"整機 BOM","nav.ideas":"創意庫","nav.lab":"實驗室","nav.tour":"參觀模式",
+    "theme.aria":"主題","theme.light":"淺色","theme.dark":"深色","theme.system":"跟隨系統",
+    "status.online":"系統運行中","status.demo":"示範原型 · 數據校準自 data/*.json",
+    "hero.eyebrow":"FABHARBOR COMMAND DECK · 智造港指揮艙","hero.title1":"由一粒元器件，","hero.title2":"到一座智慧工廠。",
+    "hero.sub":"開源硬體從創意到成品的一體化數據艙：1215 項真實零件、1195 項已計價、五段流水線與可參觀的數位孿生產線，全部在一個屏幕裡。",
+    "hero.ctaTour":"啟動 5 分鐘導覽","hero.ctaTwin":"進入數位孿生",
+    "panel.metrics":"系統儀表","panel.line":"智能產線","panel.sim":"模擬即時數據","panel.telemetry":"即時遙測",
+    "kpi.parts":"項零件","kpi.partsSub":"全部帶實拍圖","kpi.priced":"項已計價","kpi.pricedSub":"98.4% 有價格區間",
+    "kpi.amazon":"項 Amazon 已核","kpi.amazonSub":"核心 100 項美元價","kpi.threeD":"件文檔級 3D","kpi.threeDSub":"602 個模型索引","kpi.labs":"個動手實驗","kpi.labsSub":"6 個學習階段",
+    "fact.taobao":"項淘寶登入實核價","fact.ideas":"個原創硬體點子","fact.ext":"個外部開源專案","fact.builds":"個整機 BOM 範例","sync.title":"資料源同步 DATA SOURCES",
+    "cov.label":"價格覆蓋率 PRICE COVERAGE","cov.unpriced":"20 項待核實 · 不編價",
+    "line.bars":"即時節拍 HISTOGRAM",
+    "tele.oee":"OEE 綜合效率","tele.yield":"良率","tele.load":"稼動率",
+    "ring.title":"核心 100 項 Amazon 核價進度","ring.sub":"89 項已核美元價 · 2026-12-23 截止 · 匯率 7.15",
+    "twin.kicker":"DIGITAL TWIN","twin.title":"數字孿生 · 產線看板",
+    "twin.sub":"點擊任一工位或平面圖節點，查看狀態、即時指標、工單與負載曲線。所有即時數值為原型模擬，業務數據校準自 data/*.json。",
+    "twin.live":"6 個工位 · 模擬即時","twin.map":"廠區平面圖","twin.legRun":"運行中","twin.legWarn":"注意","twin.legIdle":"待機",
+    "status.run":"運行中","status.warn":"注意","status.idle":"待機",
+    "m.temp":"溫度 TEMP","m.rate":"產出 RATE","m.yield":"良率 YIELD","m.load":"稼動率 LOAD","m.unitTemp":"°C","m.unitRate":"件/時","m.unitPct":"%",
+    "sd.workorder":"當前工單","sd.loadTrend":"稼動率趨勢 · 近 30 分鐘","sd.prev":"上一工位","sd.next":"下一工位","sd.live":"模擬即時數據",
+    "cat.kicker":"PARTS PRICE BOOK","cat.title":"零件價格冊 · 真實樣本",
+    "cat.sub":"由 data/parts.json 抽取 12 件真實零件（全庫 1215 項）：名稱、分類、價格區間、核價狀態一目了然。可用分類與價格狀態雙重篩選，切換卡片／列表視圖。",
+    "cat.cardView":"卡片","cat.listView":"列表","cat.sourceNote":"來源：data/parts.json · 核價日期 2026-12-22 / 2026-12-23",
+    "cat.note":"待核實不編價：priceLow=null 的零件只標「待核實」，不猜測價格；其餘為公開參考價或實核價，價格會變動，以購買時為準。",
+    "cat.all":"全部","cat.fCat":"分類","cat.fStatus":"價格狀態",
+    "cat.dev":"開發板","cat.sensor":"傳感","cat.actuator":"驅動執行","cat.display":"顯示","cat.power":"電源",
+    "kind.taobao":"淘寶實核價","kind.public":"公開參考價","kind.vendor":"廠商標價","kind.unverified":"價格待核實",
+    "cat.statusAll":"全部狀態","part.verified":"已實核","part.ref":"參考價","part.tbd":"待核實","part.amazon":"Amazon 核心 100",
+    "cat.result":"顯示 {n} / 12 件樣本 · 全庫 1215 項零件（1195 項已計價）","cat.empty":"沒有符合篩選條件的零件。","cat.reset":"重設篩選",
+    "bom.kicker":"WHOLE-MACHINE BOM","bom.title":"整機 BOM 預覽",
+    "bom.sub":"由 data/projects.json 抽取 4 個真實整機範例，逐項列出 BOM：合計只算已計價項，待核實項不計入、不編價。",
+    "bom.total":"BOM 合計（已計價項）","bom.priced":"已計價零件","bom.unpriced":"待核實項","bom.currency":"幣別 CNY · 未計運費",
+    "bom.tbd":"待核實","bom.items":"項","bom.pcs":"數量","bom.part":"零件","bom.price":"單價區間","bom.status":"狀態",
+    "bom.note":"合計只算已計價項，待核實項未計入、不編價。",
+    "bom.unitItem":"項零件","bom.unitPriced":"項已計價","bom.unitTbd":"項待核實",
+    "duo.kicker":"IDEAS & HANDS-ON LAB","duo.title":"創意庫與動手實驗室",
+    "duo.sub":"30 個原創硬體點子、63 個外部開源專案脈絡、20 個可以「在這裡弄壞不花錢」的電子小實驗。",
+    "ideas.panel":"創意庫","ideas.unit":"個點子","ideas.note":"每個點子自帶五段工序、BOM 估算、風險清單與評分；由 data/ideas.json 校準。",
+    "lab.panel":"動手實驗室","lab.unit":"個實驗","lab.stat1":"個互動電子小實驗","lab.stat2":"個學習階段 · 改變量即時看結果",
+    "lab.note":"LED 限流、舵機脈寬、上拉下拉、去抖、PWM、MOSFET 續流、H 橋、聖誕樹點燈——在模擬器裡弄壞，不花錢。",
+    "foot.tagline":"由一粒元器件，到一座智慧工廠。","foot.proto":"方案 A「指揮艙 Command Deck」互動原型 · 單文件離線可跑 · 色板沿用原站 CSS 變數",
+    "foot.disclaimer":"數據校準自本倉 data/parts.json（1215 項 · 1195 已計價 · 25 淘寶實核 · 89 核心 Amazon 已核）、data/projects.json（25 整機範例 / 63 外部專案）、data/ideas.json（30 點子）、data/models.json（66 件文檔級 3D / 602 索引）與 lab.html（20 實驗）。產線即時數值、工位狀態與時鐘為原型模擬演示數據，不代表真實工廠運行。",
+    "tour.badge":"指揮艙導覽 · TOUR MODE","tour.sub":"5 分鐘自動導覽 · 可隨時暫停或跳站","tour.prev":"上一站","tour.next":"下一站","tour.pause":"暫停","tour.play":"繼續","tour.exit":"結束導覽","tour.done":"完成導覽","tour.doneToast":"導覽完成 · 感謝參觀 FabHarbor 智造港","tour.step":"第 {n} / {total} 站"
+  },
+  en:{
+    "skip":"Skip to main content","nav.aria":"Main navigation","nav.catalog":"Price Book","nav.bom":"Machine BOM","nav.ideas":"Ideas","nav.lab":"Lab","nav.tour":"Tour Mode",
+    "theme.aria":"Theme","theme.light":"Light","theme.dark":"Dark","theme.system":"System",
+    "status.online":"SYSTEM ONLINE","status.demo":"PROTOTYPE · DATA CALIBRATED FROM data/*.json",
+    "hero.eyebrow":"FABHARBOR COMMAND DECK · SMART FACTORY CONSOLE","hero.title1":"From a single component ","hero.title2":"to a smart factory.",
+    "hero.sub":"One unified data deck from idea to finished hardware: 1,215 real parts, 1,195 priced, a five-stage pipeline and a visitable digital-twin line — all on one screen.",
+    "hero.ctaTour":"Start 5-min tour","hero.ctaTwin":"Enter Digital Twin",
+    "panel.metrics":"SYSTEM METRICS","panel.line":"SMART PRODUCTION LINE","panel.sim":"SIMULATED LIVE DATA","panel.telemetry":"TELEMETRY",
+    "kpi.parts":"parts","kpi.partsSub":"all with real photos","kpi.priced":"priced","kpi.pricedSub":"98.4% with price ranges",
+    "kpi.amazon":"Amazon checked","kpi.amazonSub":"core 100 in USD","kpi.threeD":"doc-backed 3D","kpi.threeDSub":"602 models indexed","kpi.labs":"hands-on labs","kpi.labsSub":"6 learning stages",
+    "fact.taobao":"Taobao logged-in price checks","fact.ideas":"original hardware ideas","fact.ext":"external open-source projects","fact.builds":"example whole-machine BOMs","sync.title":"DATA SOURCES SYNC",
+    "cov.label":"PRICE COVERAGE","cov.unpriced":"20 items TBD · never invented",
+    "line.bars":"LIVE TAKT HISTOGRAM",
+    "tele.oee":"OEE","tele.yield":"YIELD","tele.load":"UTILISATION",
+    "ring.title":"Core-100 Amazon price check","ring.sub":"89 USD prices verified · as of 2026-12-23 · FX 7.15",
+    "twin.kicker":"DIGITAL TWIN","twin.title":"Digital Twin · Line Dashboard",
+    "twin.sub":"Click any station or floor-plan node to inspect status, live metrics, work order and load trend. All live values are simulated for this prototype; business data is calibrated from data/*.json.",
+    "twin.live":"6 stations · simulated live","twin.map":"Factory floor plan","twin.legRun":"Running","twin.legWarn":"Watch","twin.legIdle":"Idle",
+    "status.run":"Running","status.warn":"Watch","status.idle":"Idle",
+    "m.temp":"TEMPERATURE","m.rate":"THROUGHPUT","m.yield":"YIELD","m.load":"UTILISATION","m.unitTemp":"°C","m.unitRate":"units/h","m.unitPct":"%",
+    "sd.workorder":"Current work order","sd.loadTrend":"Utilisation trend · last 30 min","sd.prev":"Previous station","sd.next":"Next station","sd.live":"SIMULATED LIVE DATA",
+    "cat.kicker":"PARTS PRICE BOOK","cat.title":"Parts Price Book · Real Sample",
+    "cat.sub":"12 real parts sampled from data/parts.json (1,215 in total): name, category, price range and verification status at a glance. Combine category and price-status filters, or switch card / list view.",
+    "cat.cardView":"Cards","cat.listView":"List","cat.sourceNote":"Source: data/parts.json · price check dates 2026-12-22 / 2026-12-23",
+    "cat.note":"Unpriced means unpriced: parts with priceLow=null are marked TBD and never guessed. Others are public references or verified prices; prices change — confirm before purchase.",
+    "cat.all":"All","cat.fCat":"Category","cat.fStatus":"Price status",
+    "cat.dev":"Dev boards","cat.sensor":"Sensors","cat.actuator":"Actuators","cat.display":"Displays","cat.power":"Power",
+    "kind.taobao":"Taobao verified","kind.public":"Public reference","kind.vendor":"Vendor list price","kind.unverified":"Price TBD",
+    "cat.statusAll":"All statuses","part.verified":"Verified","part.ref":"Reference","part.tbd":"TBD","part.amazon":"Amazon core 100",
+    "cat.result":"Showing {n} / 12 sampled parts · 1,215 parts in the full library (1,195 priced)","cat.empty":"No parts match the current filters.","cat.reset":"Reset filters",
+    "bom.kicker":"WHOLE-MACHINE BOM","bom.title":"Whole-Machine BOM Preview",
+    "bom.sub":"4 real example builds from data/projects.json with itemised BOMs: totals count priced items only; TBD items are excluded and never invented.",
+    "bom.total":"BOM total (priced items)","bom.priced":"Priced parts","bom.unpriced":"TBD items","bom.currency":"Currency CNY · shipping excluded",
+    "bom.tbd":"TBD","bom.items":"items","bom.pcs":"Qty","bom.part":"Part","bom.price":"Unit price range","bom.status":"Status",
+    "bom.note":"Totals count priced items only; TBD items are excluded and never priced.",
+    "bom.unitItem":"parts","bom.unitPriced":"priced","bom.unitTbd":"TBD",
+    "duo.kicker":"IDEAS & HANDS-ON LAB","duo.title":"Idea Library & Hands-on Lab",
+    "duo.sub":"30 original hardware ideas, 63 external open-source projects for context, and 20 electronics mini-labs where breaking things costs nothing.",
+    "ideas.panel":"IDEA LIBRARY","ideas.unit":"ideas","ideas.note":"Every idea comes with five stages, a BOM estimate, risks and scores — calibrated from data/ideas.json.",
+    "lab.panel":"HANDS-ON LAB","lab.unit":"labs","lab.stat1":"interactive electronics mini-labs","lab.stat2":"learning stages · change a variable, see the result",
+    "lab.note":"LED current limiting, servo pulse width, pull-up/down, debounce, PWM, MOSFET flyback, H-bridge, Christmas tree lights — break them in the simulator for free.",
+    "foot.tagline":"From a single component to a smart factory.","foot.proto":"Scheme A “Command Deck” interactive prototype · single-file, offline · palette inherited from the original site's CSS variables",
+    "foot.disclaimer":"Data calibrated from this repo: data/parts.json (1,215 parts · 1,195 priced · 25 Taobao-verified · 89 core Amazon checked), data/projects.json (25 example builds / 63 external projects), data/ideas.json (30 ideas), data/models.json (66 doc-backed 3D / 602 indexed) and lab.html (20 labs). Live line metrics, station status and clocks are simulated for this prototype and do not represent a real factory.",
+    "tour.badge":"COMMAND DECK TOUR · TOUR MODE","tour.sub":"5-minute auto tour · pause or jump anytime","tour.prev":"Previous","tour.next":"Next","tour.pause":"Pause","tour.play":"Resume","tour.exit":"Exit tour","tour.done":"Finish","tour.doneToast":"Tour complete · Thank you for visiting FabHarbor","tour.step":"Stop {n} / {total}"
+  }
+};
+var lang = "zh";
+try{ lang = localStorage.getItem("fh-a-lang") || "zh"; if(lang!=="zh" && lang!=="en") lang="zh"; }catch(e){}
+function t(k,vars){
+  var s = (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
+  if(vars){ for(var v in vars){ s = s.replace("{"+v+"}", vars[v]); } }
+  return s;
+}
+function L(obj){ return obj ? (obj[lang] || obj.zh || obj.en || "") : ""; }
+
+/* ============================================================
+   3. DOM helpers & state
+   ============================================================ */
+function $(s,root){ return (root||document).querySelector(s); }
+function $$(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+function fmt(n){
+  if(n===null || n===undefined) return "—";
+  var r = Math.round(n*100)/100;
+  return r.toLocaleString("en-US",{maximumFractionDigits:2});
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];}); }
+var state = { cat:"all", status:"all", view:"card", project:"birdnet", stage:0, station:0 };
+
+var ICONS = {
+  dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>',
+  sensor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg>',
+  actuator:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="8"/></svg>',
+  display:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M6.5 9h5M6.5 12h9"/></svg>',
+  power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4M14.5 10v4"/></svg>'
+};
+
+/* ============================================================
+   4. THEME
+   ============================================================ */
+var mq = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(pref){
+  if(pref!=="light" && pref!=="dark" && pref!=="system") pref="dark";
+  var dark = pref==="dark" || (pref==="system" && mq.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themePref = pref;
+  $$("[data-theme-btn]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.themeBtn===pref)); });
+  try{ localStorage.setItem("fh-a-theme", pref); }catch(e){}
+}
+$$("[data-theme-btn]").forEach(function(b){
+  b.addEventListener("click", function(){ applyTheme(b.dataset.themeBtn); });
+});
+if(mq.addEventListener){ mq.addEventListener("change", function(){ if(document.documentElement.dataset.themePref==="system") applyTheme("system"); }); }
+applyTheme(document.documentElement.dataset.themePref || "dark");
+
+/* ============================================================
+   5. LANGUAGE
+   ============================================================ */
+var langBtn = $("#langBtn");
+function applyLang(){
+  document.documentElement.lang = lang==="zh" ? "zh-Hant" : "en";
+  $$("[data-i18n]").forEach(function(el){ el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  langBtn.textContent = lang==="zh" ? "EN" : "繁中";
+  langBtn.setAttribute("aria-label", lang==="zh" ? "Switch to English" : "切換為繁體中文");
+  renderAll();
+  if(tour.active) renderTourStep();
+}
+langBtn.addEventListener("click", function(){
+  lang = lang==="zh" ? "en" : "zh";
+  try{ localStorage.setItem("fh-a-lang", lang); }catch(e){}
+  applyLang();
+});
+
+/* ============================================================
+   6. CLOCK / HERO BARS / COUNTERS
+   ============================================================ */
+function pad2(n){ return n<10 ? "0"+n : ""+n; }
+function tickClock(){
+  var d = new Date();
+  var hh = pad2(d.getHours()), mm = pad2(d.getMinutes()), ss = pad2(d.getSeconds());
+  var c = hh+":"+mm+":"+ss;
+  $("#hudClock").textContent = c;
+  $("#clockBig").textContent = hh+":"+mm;
+  $("#clockBig").setAttribute("aria-label", c);
+  var dateStr = lang==="zh"
+    ? (d.getFullYear()+"."+pad2(d.getMonth()+1)+"."+pad2(d.getDate())+"<br>星期"+"日一二三四五六".charAt(d.getDay())+" · 香港")
+    : (d.getFullYear()+"."+pad2(d.getMonth()+1)+"."+pad2(d.getDate())+"<br>"+["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()]+" · HONG KONG");
+  $("#dateBig").innerHTML = dateStr;
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+// hero histogram bars
+(function(){
+  var wrap = $("#heroBars");
+  for(var i=0;i<28;i++){
+    var b = document.createElement("i");
+    b.style.height = (14 + Math.round(10*Math.abs(Math.sin(i*0.7)))) + "px";
+    b.style.animationDelay = (i*0.09).toFixed(2)+"s";
+    wrap.appendChild(b);
+  }
+})();
+
+// KPI count-up
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]noanim=1/.test(location.search);
+function animateCount(el){
+  var target = parseInt(el.dataset.count,10) || 0;
+  if(reduceMotion || navigator.webdriver){ el.textContent = target.toLocaleString("en-US"); return; }
+  var start = null, dur = 1300;
+  function step(ts){
+    if(!start) start = ts;
+    var p = Math.min(1,(ts-start)/dur);
+    var e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*e).toLocaleString("en-US");
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var countersDone = false;
+function runCounters(){
+  if(countersDone) return; countersDone = true;
+  $$("[data-count]").forEach(function(el,i){ setTimeout(function(){ animateCount(el); }, i*90); });
+}
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ runCounters(); io.disconnect(); } });
+  },{threshold:.2});
+  io.observe($("#heroKpis"));
+} else { runCounters(); }
+setTimeout(runCounters, 500);
+
+/* ============================================================
+   7. HERO ALERTS / EVENTS / MINI STATIONS
+   ============================================================ */
+function renderAlerts(){
+  var wrap = $("#alertFeed");
+  wrap.innerHTML = ALERTS.map(function(a){
+    return '<div class="alert '+(a.lvl||"")+'"><span>'+esc(L(a))+'</span><span class="ts">'+a.ts+'</span></div>';
+  }).join("");
+}
+function renderEvents(){
+  $("#eventLog").innerHTML = EVENTS.map(function(e){
+    return '<div class="ev"><time>'+e.t+'</time><span>'+esc(L(e))+'</span></div>';
+  }).join("");
+}
+function renderMiniStations(){
+  var wrap = $("#miniStations");
+  wrap.innerHTML = STATIONS.map(function(s,i){
+    return '<button type="button" class="mini-st'+(i===state.station?" is-active":"")+'" data-mini-station="'+i+'">'+
+      '<span class="dot '+(s.status==="idle"?"idle":s.status==="warn"?"warn":"")+'"></span>'+
+      '<span class="nm">'+esc(L(s.zh?{zh:s.zh,en:s.en}:s))+'</span>'+
+      '<span class="val" data-mini-rate="'+i+'">'+Math.round(live[i].rate)+' u/h</span></button>';
+  }).join("");
+  $$("[data-mini-station]").forEach(function(b){
+    b.addEventListener("click", function(){
+      selectStation(parseInt(b.dataset.miniStation,10), true);
+    });
+  });
+}
+
+/* ============================================================
+   8. STAGE PIPELINE
+   ============================================================ */
+function renderStageTrack(){
+  var track = $("#stageTrack");
+  track.innerHTML = STAGES.map(function(s,i){
+    return '<button type="button" class="stage-btn" data-stage="'+i+'" aria-pressed="'+(i===state.stage)+'">'+
+      '<span class="sn">0'+(i+1)+'</span><span class="st">'+esc(L({zh:s.zh,en:s.en}))+'</span></button>';
+  }).join("");
+  $$("[data-stage]",track).forEach(function(b){
+    b.addEventListener("click", function(){ setStage(parseInt(b.dataset.stage,10)); });
+  });
+}
+function setStage(i){
+  state.stage = i;
+  $$(".stage-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(parseInt(b.dataset.stage,10)===i)); });
+  $$(".svg-stage").forEach(function(g){ g.classList.toggle("is-active", parseInt(g.dataset.svgStage,10)===i); });
+  var s = STAGES[i];
+  $("#stageDetail").innerHTML =
+    '<div><h3><span class="badge">0'+(i+1)+' · '+s.code+'</span>'+esc(L(s.zh?{zh:s.title.zh,en:s.title.en}:s.title))+'</h3>'+
+    '<p>'+esc(L(s.desc))+'</p></div>'+
+    '<div class="stage-meta">'+
+      '<div class="row"><span class="k">'+(lang==="zh"?"閘門":"GATE")+'</span><span class="v gate">'+esc(L(s.gate))+'</span></div>'+
+      '<div class="row"><span class="k">'+(lang==="zh"?"產出":"OUTPUT")+'</span><span class="v">'+esc(L(s.out))+'</span></div>'+
+    '</div>';
+  renderStageTrackState();
+}
+function renderStageTrackState(){
+  // rebuild labels only when language changes, preserve active
+  renderStageTrack();
+  $$(".stage-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(parseInt(b.dataset.stage,10)===state.stage)); });
+}
+
+/* ============================================================
+   9. BELT PUCKS (hero + twin map) via RAF
+   ============================================================ */
+var pucks = [];
+(function(){
+  var layer = $("#puckLayer");
+  var colors = ["var(--accent)","var(--amber)","var(--blue)","var(--accent)","var(--blue)","var(--amber)","var(--accent)"];
+  for(var i=0;i<7;i++){
+    var r = document.createElementNS("http://www.w3.org/2000/svg","rect");
+    r.setAttribute("width", i%3===0 ? 22 : 16);
+    r.setAttribute("height", 16);
+    r.setAttribute("rx", 4);
+    r.setAttribute("fill", colors[i]);
+    r.setAttribute("opacity", .9);
+    r.setAttribute("stroke", "var(--surface)");
+    r.setAttribute("stroke-width", 1);
+    layer.appendChild(r);
+    pucks.push({el:r, off:i/7, y:258, w: i%3===0?22:16});
+  }
+})();
+var mapPucks = [];
+var mapPathEl = null;
+(function(){
+  var layer = $("#mapPucks");
+  for(var i=0;i<5;i++){
+    var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("r", 4.5);
+    c.setAttribute("fill", i%2 ? "var(--amber)" : "var(--accent)");
+    c.setAttribute("stroke", "var(--surface)");
+    c.setAttribute("stroke-width", 1.5);
+    layer.appendChild(c);
+    mapPucks.push({el:c, off:i/5});
+  }
+})();
+function rafLoop(ts){
+  var time = ts/1000;
+  // hero belt
+  for(var i=0;i<pucks.length;i++){
+    var p = pucks[i];
+    var u = ((time*0.055 + p.off) % 1);
+    var x = 62 + u*776;
+    var bob = 3*Math.abs(Math.sin(time*2.4 + i*1.2)) - 2;
+    p.el.setAttribute("x", x.toFixed(1));
+    p.el.setAttribute("y", (p.y+bob).toFixed(1));
+  }
+  // twin map pucks
+  if(mapPathEl){
+    var len = mapPathEl.getTotalLength();
+    for(var j=0;j<mapPucks.length;j++){
+      var mp = mapPucks[j];
+      var uu = ((time*0.06 + mp.off) % 1);
+      var pt = mapPathEl.getPointAtLength(uu*len);
+      mp.el.setAttribute("cx", pt.x.toFixed(1));
+      mp.el.setAttribute("cy", pt.y.toFixed(1));
+    }
+  }
+  requestAnimationFrame(rafLoop);
+}
+requestAnimationFrame(rafLoop);
+
+/* ============================================================
+   10. DIGITAL TWIN STATIONS + live metrics
+   ============================================================ */
+var live = STATIONS.map(function(s){ return {temp:s.base.temp, rate:s.base.rate, yield:s.base.yield, load:s.base.load, hist:[]}; });
+live.forEach(function(l){
+  for(var i=0;i<30;i++){ l.hist.push(l.load + Math.sin(i*0.6)*4 + (Math.random()*3-1.5)); }
+});
+
+function renderMapNodes(){
+  var g = $("#mapNodes");
+  g.innerHTML = STATIONS.map(function(s,i){
+    var x = s.pt[0], y = s.pt[1];
+    var label = L({zh:s.zh,en:s.en});
+    var lines = lang==="zh" ? label : (label.length>13 ? label.split(" ").slice(0,2).join(" ") : label);
+    return '<g class="st-node'+(i===state.station?' is-active':'')+'" data-map-station="'+i+'" tabindex="0" role="button" aria-label="'+esc(label)+'">'+
+      '<circle class="st-pulse" cx="'+x+'" cy="'+y+'" r="26"/>'+
+      '<circle class="st-ring-bg" cx="'+x+'" cy="'+y+'" r="27"/>'+
+      '<circle class="st-core" cx="'+x+'" cy="'+y+'" r="20"/>'+
+      '<text class="st-num" x="'+x+'" y="'+(y+5)+'" text-anchor="middle">0'+(i+1)+'</text>'+
+      '<circle class="st-status '+(s.status==="idle"?"idle":s.status==="warn"?"warn":"")+'" cx="'+(x+20)+'" cy="'+(y-18)+'" r="5.5" stroke="var(--surface)" stroke-width="2"/>'+
+      '<text class="st-label" x="'+x+'" y="'+(y+45)+'" text-anchor="middle">'+esc(lines)+'</text>'+
+      '</g>';
+  }).join("");
+  $$("[data-map-station]",g).forEach(function(n){
+    n.addEventListener("click", function(){ selectStation(parseInt(n.dataset.mapStation,10)); });
+    n.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); selectStation(parseInt(n.dataset.mapStation,10)); } });
+  });
+}
+function renderStationList(){
+  var wrap = $("#stationList");
+  wrap.innerHTML = STATIONS.map(function(s,i){
+    return '<button type="button" class="station-btn'+(i===state.station?' is-active':'')+'" data-station="'+i+'" role="tab" aria-selected="'+(i===state.station)+'">'+
+      '<span class="idx">'+s.code.slice(3)+'</span>'+
+      '<span class="sname">'+esc(L({zh:s.zh,en:s.en}))+'<small>'+esc(s.code)+' · '+esc(L(s.orderItem))+'</small></span>'+
+      '<span class="st-dot '+(s.status==="idle"?"idle":s.status==="warn"?"warn":"")+'"></span></button>';
+  }).join("");
+  $$("[data-station]",wrap).forEach(function(b){
+    b.addEventListener("click", function(){ selectStation(parseInt(b.dataset.station,10)); });
+  });
+}
+function sparkPath(hist){
+  var w = 300, h = 46, min = 40, max = 100;
+  var pts = hist.map(function(v,i){
+    var x = (i/(hist.length-1))*w;
+    var y = h - ((Math.max(min,Math.min(max,v))-min)/(max-min))*h;
+    return x.toFixed(1)+","+y.toFixed(1);
+  });
+  return "M"+pts.join(" L");
+}
+function renderStationDetail(){
+  var i = state.station, s = STATIONS[i], l = live[i];
+  var stLabel = s.status==="warn" ? t("status.warn") : s.status==="idle" ? t("status.idle") : t("status.run");
+  var en = STATIONS[i].en, zh = STATIONS[i].zh;
+  var p = sparkPath(l.hist);
+  var ringC = 2*Math.PI*26;
+  var ringOff = ringC * (1 - Math.min(100,l.load)/100);
+  $("#stationDetail").innerHTML =
+    '<div class="panel-h" style="margin:-1px -1px 12px"><b>'+esc(s.code)+' · '+esc(lang==="zh"?"工位明細":"STATION DETAIL")+'</b><span class="tag"><span class="live-dot" style="width:6px;height:6px"></span>'+esc(t("sd.live"))+'</span></div>'+
+    '<div class="sd-head"><div><h3>'+esc(L({zh:s.zh,en:s.en}))+'</h3><div class="en">'+esc(lang==="zh"?s.en:s.zh)+'</div></div>'+
+      '<span class="pill '+s.status+'">'+esc(stLabel)+'</span></div>'+
+    '<p class="sd-desc">'+esc(L(s.desc))+'</p>'+
+    '<div class="metric-grid">'+
+      '<div class="metric"><span>'+esc(t("m.temp"))+'</span><b><span data-live="temp">'+l.temp.toFixed(1)+'</span><small>°C</small></b></div>'+
+      '<div class="metric"><span>'+esc(t("m.rate"))+'</span><b><span data-live="rate">'+Math.round(l.rate)+'</span><small>'+esc(t("m.unitRate"))+'</small></b></div>'+
+      '<div class="metric"><span>'+esc(t("m.yield"))+'</span><b><span data-live="yield">'+l.yield.toFixed(1)+'</span><small>%</small></b></div>'+
+      '<div class="metric"><span>'+esc(t("m.load"))+'</span><b><span data-live="load">'+Math.round(l.load)+'</span><small>%</small></b></div>'+
+    '</div>'+
+    '<div class="sd-workorder"><span>'+esc(t("sd.workorder"))+'</span><b>'+esc(s.order)+' · '+esc(L(s.orderItem))+'</b></div>'+
+    '<div class="spark-wrap"><div class="spark-head"><span>'+esc(t("sd.loadTrend"))+'</span><b><span data-live="load2">'+Math.round(l.load)+'</span>%</b></div>'+
+      '<svg class="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">'+
+        '<path d="'+p+' L300,46 L0,46 Z" fill="var(--accent)" opacity=".12"/>'+
+        '<path d="'+p+'" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
+      '</svg></div>'+
+    '<div class="sd-nav"><button type="button" id="stPrev">← '+esc(t("sd.prev"))+'</button><button type="button" id="stNext">'+esc(t("sd.next"))+' →</button></div>';
+  $("#stPrev").addEventListener("click", function(){ selectStation((state.station+STATIONS.length-1)%STATIONS.length); });
+  $("#stNext").addEventListener("click", function(){ selectStation((state.station+1)%STATIONS.length); });
+}
+function selectStation(i, scrollToTwin){
+  state.station = ((i%STATIONS.length)+STATIONS.length)%STATIONS.length;
+  $$(".station-btn").forEach(function(b){ var on = parseInt(b.dataset.station,10)===state.station; b.classList.toggle("is-active",on); b.setAttribute("aria-selected",String(on)); });
+  $$(".mini-st").forEach(function(b){ b.classList.toggle("is-active", parseInt(b.dataset.miniStation,10)===state.station); });
+  $$(".st-node").forEach(function(n){ n.classList.toggle("is-active", parseInt(n.dataset.mapStation,10)===state.station); });
+  renderStationDetail();
+  if(scrollToTwin){ var el = $("#twin"); if(el) el.scrollIntoView({behavior: reduceMotion?"auto":"smooth", block:"start"}); }
+}
+function updateLive(){
+  var now = new Date();
+  for(var i=0;i<STATIONS.length;i++){
+    var l = live[i], b = STATIONS[i].base;
+    l.temp = clamp(l.temp + (Math.random()-0.5)*0.9, b.temp-2.2, b.temp+2.2);
+    l.rate = clamp(l.rate + (Math.random()-0.5)*7, b.rate*0.86, b.rate*1.14);
+    l.yield = clamp(l.yield + (Math.random()-0.5)*0.35, b.yield-0.9, Math.min(99.9,b.yield+0.6));
+    l.load = clamp(l.load + (Math.random()-0.5)*4.5, b.load-9, Math.min(98,b.load+7));
+    l.hist.push(l.load); if(l.hist.length>30) l.hist.shift();
+    var mr = document.querySelector('[data-mini-rate="'+i+'"]'); if(mr) mr.textContent = Math.round(l.rate)+" u/h";
+  }
+  var cur = live[state.station];
+  $$("[data-live]").forEach(function(el){
+    var k = el.dataset.live;
+    if(k==="temp") el.textContent = cur.temp.toFixed(1);
+    else if(k==="rate") el.textContent = Math.round(cur.rate);
+    else if(k==="yield") el.textContent = cur.yield.toFixed(1);
+    else if(k==="load" || k==="load2") el.textContent = Math.round(cur.load);
+  });
+  var sp = $(".spark"); if(sp){ var paths = sp.querySelectorAll("path"); var p = sparkPath(cur.hist); paths[0].setAttribute("d", p+" L300,46 L0,46 Z"); paths[1].setAttribute("d", p); }
+  // telemetry right panel
+  var avgYield = live.reduce(function(a,x){return a+x.yield;},0)/live.length;
+  var avgLoad = live.reduce(function(a,x){return a+x.load;},0)/live.length;
+  var oee = (avgYield/100) * 0.93 * 0.97 * 100;
+  $("#gOee").textContent = oee.toFixed(1)+"%";
+  $("#gYield").textContent = avgYield.toFixed(1)+"%";
+  $("#gLoad").textContent = Math.round(avgLoad)+"%";
+  $("#svgYield").textContent = avgYield.toFixed(1)+"%";
+  $("#svgTakt").textContent = Math.round(36 + avgLoad*0.08)+"s";
+  $("#barReadout").textContent = Math.round(86 + (avgLoad-84)*2.2) + " u/h";
+}
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+setInterval(updateLive, 1800);
+
+/* ============================================================
+   11. CATALOG
+   ============================================================ */
+var CATS = ["all","dev","sensor","actuator","display","power"];
+var STATUSES = ["all","taobao","public","vendor","unverified"];
+function partPriceHTML(p){
+  if(p.low===null) return '<div class="part-price tbd">'+esc(t("kind.unverified"))+'</div>';
+  var same = p.low===p.high;
+  return '<div class="part-price">¥'+(same ? fmt(p.low) : fmt(p.low)+"–"+fmt(p.high))+'</div>';
+}
+function partAmz(p){
+  if(!p.amazon) return "";
+  var same = p.amazon.low===p.amazon.high;
+  return '<div class="part-amz"><b>'+esc(t("part.amazon"))+'</b> · US$'+(same ? fmt(p.amazon.low) : fmt(p.amazon.low)+"–"+fmt(p.amazon.high))+'</div>';
+}
+function renderCatalog(){
+  // chips
+  var catCounts = {}, stCounts = {};
+  PARTS.forEach(function(p){ catCounts[p.cat]=(catCounts[p.cat]||0)+1; stCounts[p.kind]=(stCounts[p.kind]||0)+1; });
+  $("#catChips").innerHTML = '<span class="glabel">'+esc(t("cat.fCat"))+'</span>' + CATS.map(function(c){
+    var label = c==="all" ? t("cat.all") : t("cat."+c);
+    var cnt = c==="all" ? PARTS.length : (catCounts[c]||0);
+    return '<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(state.cat===c)+'">'+esc(label)+'<span class="cnt">'+cnt+'</span></button>';
+  }).join("");
+  $("#statusChips").innerHTML = '<span class="glabel">'+esc(t("cat.fStatus"))+'</span>' + STATUSES.map(function(s){
+    var label = s==="all" ? t("cat.statusAll") : t("kind."+s);
+    var cnt = s==="all" ? PARTS.length : (stCounts[s]||0);
+    return '<button type="button" class="chip" data-status="'+s+'" aria-pressed="'+(state.status===s)+'">'+esc(label)+'<span class="cnt">'+cnt+'</span></button>';
+  }).join("");
+  $$("#catChips [data-cat]").forEach(function(b){ b.addEventListener("click", function(){ state.cat=b.dataset.cat; renderCatalog(); }); });
+  $$("#statusChips [data-status]").forEach(function(b){ b.addEventListener("click", function(){ state.status=b.dataset.status; renderCatalog(); }); });
+  // view toggle
+  $$("[data-view]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.view===state.view)); });
+  // filtered
+  var list = PARTS.filter(function(p){
+    return (state.cat==="all" || p.cat===state.cat) && (state.status==="all" || p.kind===state.status);
+  });
+  $("#resultCount").innerHTML = t("cat.result",{n: list.length});
+  var grid = $("#partsGrid");
+  grid.classList.toggle("is-list", state.view==="list");
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><div>'+esc(t("cat.empty"))+'</div><button type="button" id="resetFilters">'+esc(t("cat.reset"))+'</button></div>';
+    $("#resetFilters").addEventListener("click", function(){ state.cat="all"; state.status="all"; renderCatalog(); });
+    return;
+  }
+  grid.innerHTML = list.map(function(p){
+    var kindLabel = t("kind."+p.kind);
+    var ver = p.kind==="unverified" ? '<span class="part-verified no">'+esc(t("part.tbd"))+'</span>' : p.verified ? '<span class="part-verified">✓ '+esc(t("part.verified"))+'</span>' : '<span class="part-verified no">'+esc(t("part.ref"))+'</span>';
+    return '<article class="part-card" data-part="'+p.id+'" tabindex="0">'+
+      '<div class="part-head">'+
+        '<div class="part-ico" aria-hidden="true">'+ICONS[p.cat]+'</div>'+
+        '<div class="part-id"><div class="part-name">'+esc(L(p.name))+'</div><div class="part-spec">'+esc(L(p.spec))+'</div></div>'+
+      '</div>'+
+      '<div class="part-meta"><span class="part-cat">'+esc(t("cat."+p.cat))+'</span><span class="pill '+p.kind+'">'+esc(kindLabel)+'</span></div>'+
+      '<div class="part-foot"><div>'+partPriceHTML(p)+partAmz(p)+'</div>'+ver+'</div>'+
+    '</article>';
+  }).join("");
+}
+$$("[data-view]").forEach(function(b){
+  b.addEventListener("click", function(){ state.view = b.dataset.view; renderCatalog(); });
+});
+
+/* ============================================================
+   12. BOM
+   ============================================================ */
+function renderBOM(){
+  var list = $("#projList");
+  list.innerHTML = PROJECTS.map(function(p){
+    var total = p.totalLow===null ? t("bom.tbd") : "¥"+fmt(p.totalLow)+"–"+fmt(p.totalHigh);
+    return '<button type="button" class="proj-tab'+(p.id===state.project?' is-active':'')+'" data-project="'+p.id+'" role="tab" aria-selected="'+(p.id===state.project)+'">'+
+      '<div class="pt-top"><span class="pt-title">'+esc(L(p.title))+'</span><span class="pt-total">'+esc(total)+'</span></div>'+
+      '<div class="pt-meta">'+esc(L(p.platform))+' · '+esc(L(p.scene))+' · '+p.bom.length+' '+esc(t("bom.items"))+'</div></button>';
+  }).join("");
+  $$("[data-project]",list).forEach(function(b){ b.addEventListener("click", function(){ state.project = b.dataset.project; renderBOM(); }); });
+  var p = PROJECTS.filter(function(x){ return x.id===state.project; })[0] || PROJECTS[0];
+  var pricedCount = p.bom.filter(function(x){ return x.low!==null; }).length;
+  var unpricedCount = p.bom.length - pricedCount;
+  var totalLabel = p.totalLow===null ? t("bom.tbd") : "¥"+fmt(p.totalLow)+"–"+fmt(p.totalHigh);
+  var rows = p.bom.map(function(b){
+    var price = b.low===null ? '<span class="tbd">'+esc(t("bom.tbd"))+'</span>' : "¥"+(b.low===b.high ? fmt(b.low) : fmt(b.low)+"–"+fmt(b.high));
+    return '<tr>'+
+      '<td>'+esc(L(b.name))+'</td>'+
+      '<td class="c num">'+b.qty+'</td>'+
+      '<td class="r num">'+price+'</td>'+
+      '<td class="r"><span class="pill '+b.kind+'">'+esc(t("kind."+b.kind))+'</span></td>'+
+    '</tr>';
+  }).join("");
+  $("#projPanel").innerHTML =
+    '<div class="proj-head"><div><h3>'+esc(L(p.title))+'</h3><p class="pitch">'+esc(L(p.pitch))+'</p></div>'+
+      '<div class="tags"><span class="tag-sm">'+esc(L(p.platform))+'</span><span class="tag-sm">'+esc(L(p.scene))+'</span><span class="tag-sm">'+esc(L(p.ai))+'</span></div></div>'+
+    '<div class="summary-grid">'+
+      '<div class="sum-box"><span>'+esc(t("bom.total"))+'</span><b class="'+(p.totalLow===null?"red":"accent")+'">'+esc(totalLabel)+'</b><small>'+esc(t("bom.currency"))+'</small></div>'+
+      '<div class="sum-box"><span>'+esc(t("bom.priced"))+'</span><b>'+pricedCount+' / '+p.bom.length+'</b><small>'+esc(t("bom.unitPriced"))+'</small></div>'+
+      '<div class="sum-box"><span>'+esc(t("bom.unpriced"))+'</span><b class="'+(unpricedCount?"amber":"")+'">'+unpricedCount+'</b><small>'+esc(t("bom.unitTbd"))+'</small></div>'+
+    '</div>'+
+    '<div class="table-wrap"><table class="bom"><thead><tr><th>'+esc(t("bom.part"))+'</th><th style="text-align:center">'+esc(t("bom.pcs"))+'</th><th style="text-align:right">'+esc(t("bom.price"))+'</th><th style="text-align:right">'+esc(t("bom.status"))+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="bom-foot"><span>'+esc(t("bom.note"))+'</span><span class="mono">data/projects.json · examples · '+p.bom.length+' '+esc(t("bom.items"))+'</span></div>';
+}
+
+/* ============================================================
+   13. IDEAS + LAB
+   ============================================================ */
+function renderIdeas(){
+  $("#ideaList").innerHTML = IDEAS.map(function(it){
+    return '<div class="idea-row"><div class="it"><b>'+esc(L(it.title))+'</b><span>'+esc(L(it.meta))+'</span></div><span class="ip">¥'+fmt(it.low)+'–'+fmt(it.high)+'</span></div>';
+  }).join("");
+}
+function renderLab(){
+  $("#labChips").innerHTML = LAB_ITEMS.map(function(x){ return '<span class="lab-chip">'+esc(L({zh:x.zh,en:x.en}))+'</span>'; }).join("");
+}
+
+/* ============================================================
+   14. TOUR MODE (5 min auto tour)
+   ============================================================ */
+var TOUR_STEPS = [
+  {target:"#hero .hero-intro",dur:30,title:{zh:"歡迎來到 FabHarbor 指揮艙",en:"Welcome to the FabHarbor Command Deck"},text:{zh:"這裡是 FabHarbor 智造港的智慧工廠控制台。接下來 5 分鐘，我們會帶你由一粒元器件走到一座智慧工廠——中途可隨時暫停、跳站或結束。",en:"This is the FabHarbor smart-factory console. Over the next five minutes we'll walk from a single component to a smart factory — pause, jump or exit at any time."},action:function(){ window.scrollTo({top:0,behavior:"auto"}); }},
+  {target:"#heroKpis",dur:35,title:{zh:"五個核心數字",en:"Five core numbers"},text:{zh:"1215 項零件全部帶實拍圖，1195 項已計價，20 項待核實只標記、不編價；核心 100 項有 89 項 Amazon 美元價已核；66 件有文檔依據的 3D 模型；20 個動手實驗。",en:"1,215 parts all with real photos; 1,195 priced, while 20 TBD items are flagged and never invented; 89 of the core 100 have checked Amazon USD prices; 66 doc-backed 3D models; 20 hands-on labs."},action:function(){}},
+  {target:"#heroLine",dur:35,title:{zh:"五段流水線：創意到成品",en:"Five-stage pipeline: idea to finished"},text:{zh:"創意、仿真、採購、組裝、成品——每一步都有明確閘門：預算邊界、仿真通過才採購、通斷極性確認才上電、逐項驗收才算成品。點擊上方五個階段可切換說明。",en:"Idea, simulate, source, build, ship — each stage has an explicit gate: budget scope, simulation before procurement, continuity and polarity before power-on, item-by-item acceptance before shipping. Click any stage above to switch details."},action:function(){ setStage(0); }},
+  {target:"#twin .twin-map-wrap",dur:40,title:{zh:"數字孿生：產線平面圖",en:"Digital twin: live floor plan"},text:{zh:"六個工位排成 U 型產線：設計工作站、來料檢驗、SMT 貼片、組裝島、老化測試、成品出貨。光點沿輸送帶流動，點擊任一節點即可在右側查看即時數據。",en:"Six stations form a U-shaped line: Design Studio, IQC, SMT Placement, Assembly Island, Burn-in and Dispatch. Pucks flow along the belt; click any node to inspect live metrics on the right."},action:function(){ selectStation(2); }},
+  {target:"#stationDetail",dur:30,title:{zh:"工位明細與示範警報",en:"Station detail & demo alert"},text:{zh:"以 SMT 貼片為例：溫度、產出、良率、稼動率每 1.8 秒模擬更新，附 30 分鐘負載曲線與當前工單。注意 SMT 供料器張力波動的示範警報——這些都是原型演示數據。",en:"Take SMT Placement: temperature, throughput, yield and utilisation refresh every 1.8 seconds with a 30-minute load trend and current work order. Note the demo feeder alert — all values are simulated for this prototype."},action:function(){ selectStation(2); }},
+  {target:"#catalog .catalog-shell",dur:40,title:{zh:"零件價格冊：真實樣本",en:"Parts price book: real sample"},text:{zh:"由 1215 項零件抽取 12 件真實樣本。分類與價格狀態可疊加篩選，卡片與列表一鍵切換；每件標明淘寶實核、公開參考、廠商標價或待核實，並附 Amazon 美元價。",en:"Twelve real parts sampled from 1,215. Combine category and price-status filters and switch between card and list views; each shows Taobao-verified, public reference, vendor or TBD status plus Amazon USD prices."},action:function(){ state.cat="dev"; state.status="all"; renderCatalog(); }},
+  {target:"#bom .bom-shell",dur:35,title:{zh:"整機 BOM：合計只算已計價項",en:"Whole-machine BOM: priced items only"},text:{zh:"四個真實整機專案。左側切換專案，右側逐項列出 BOM；合計只算已計價項，待核實項明確標示且不計入——智能眼鏡範例整機待核實，就顯示待核實。",en:"Four real example builds. Switch projects on the left and inspect itemised BOM rows on the right; totals include priced items only and exclude TBD items explicitly — the smart glasses example shows TBD."},action:function(){ state.project="pi5hub"; renderBOM(); }},
+  {target:"#ideas .duo-grid",dur:25,title:{zh:"創意庫與實驗室",en:"Ideas & hands-on lab"},text:{zh:"30 個原創硬體點子，每個自帶五段工序與 BOM 估算；另有 20 個互動電子小實驗，分 6 個階段，改一個變量就能看到數字與 3D 一起變。",en:"30 original hardware ideas, each with five stages and a BOM estimate; plus 20 interactive electronics mini-labs across 6 stages where changing a variable updates numbers and 3D together."},action:function(){}},
+  {target:"#hero .hero-intro",dur:30,title:{zh:"導覽完成 · 感謝參觀",en:"Tour complete · Thank you"},text:{zh:"FabHarbor 智造港的目標很簡單：由一粒元器件，到一座智慧工廠，全部透明、可核價、可驗證。你現在可以自由操作原型，或按「參觀模式」重新播放。",en:"FabHarbor's goal is simple: from a single component to a smart factory — transparent, priced and verifiable. Explore the prototype freely, or press Tour Mode to replay."},action:function(){ window.scrollTo({top:0,behavior:"auto"}); }}
+];
+var tour = {active:false, step:0, elapsed:0, paused:false, timer:null, raf:null, lastTs:0};
+var tourEl, tourSpot, tourTitle, tourText, tourStepNo, tourStepDur, tourTime, tourBar, tourDots, tourPlay, tourPrev, tourNext, tourExit, toastEl;
+function tourTotal(){ return TOUR_STEPS.reduce(function(a,s){ return a+s.dur; },0); }
+function tourCumulative(idx){ var s=0; for(var i=0;i<idx;i++) s+=TOUR_STEPS[i].dur; return s; }
+function mmss(sec){ sec=Math.max(0,Math.floor(sec)); return pad2(Math.floor(sec/60))+":"+pad2(sec%60); }
+function renderDots(){
+  tourDots.innerHTML = TOUR_STEPS.map(function(s,i){
+    var cls = i===tour.step ? "is-now" : (i<tour.step ? "is-done" : "");
+    return '<button type="button" class="'+cls+'" data-dot="'+i+'" aria-label="'+esc(t("tour.step",{n:i+1,total:TOUR_STEPS.length}))+'"></button>';
+  }).join("");
+  $$("[data-dot]",tourDots).forEach(function(b){
+    b.addEventListener("click", function(){ goStep(parseInt(b.dataset.dot,10)); });
+  });
+}
+function renderTourStep(){
+  var s = TOUR_STEPS[tour.step];
+  tourStepNo.textContent = pad2(tour.step+1)+" / "+pad2(TOUR_STEPS.length);
+  tourStepDur.textContent = s.dur+"s";
+  tourTitle.textContent = L(s.title);
+  tourText.textContent = L(s.text);
+  tourPrev.disabled = tour.step===0;
+  tourPlay.textContent = t(tour.paused ? "tour.play" : "tour.pause");
+  tourNext.textContent = tour.step===TOUR_STEPS.length-1 ? t("tour.done") : t("tour.next");
+  renderDots();
+}
+function scrollToTarget(sel){
+  var el = document.querySelector(sel); if(!el) return;
+  var r = el.getBoundingClientRect();
+  var absTop = window.scrollY + r.top;
+  var vh = window.innerHeight;
+  var desired;
+  if(r.height > vh-220){
+    desired = absTop - 110;
+  } else {
+    desired = absTop - (vh - r.height)/2 - 30;
+  }
+  window.scrollTo({top: Math.max(0, desired), behavior: reduceMotion ? "auto" : "smooth"});
+}
+function goStep(i){
+  if(i<0) i=0;
+  if(i>=TOUR_STEPS.length){ endTour(true); return; }
+  tour.step = i; tour.elapsed = 0; tour.paused = false;
+  var s = TOUR_STEPS[i];
+  if(s.action){ try{ s.action(); }catch(e){} }
+  scrollToTarget(s.target);
+  renderTourStep();
+  updateTourChrome();
+  setTimeout(function(){ if(tour.active) updateTourChrome(); }, 480);
+}
+function positionSpotlight(){
+  if(!tour.active) return;
+  var s = TOUR_STEPS[tour.step];
+  var el = document.querySelector(s.target);
+  if(!el){ tourSpot.style.opacity = 0; return; }
+  var r = el.getBoundingClientRect();
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var pad = 8;
+  var left = Math.max(8, r.left - pad);
+  var top = Math.max(82, r.top - pad);
+  var right = Math.min(vw-8, r.right + pad);
+  var bottom = Math.min(vh-8, r.bottom + pad);
+  var maxH = vh - top - 190;
+  if(bottom - top > maxH) bottom = top + Math.max(120, maxH);
+  if(right - left < 80) right = Math.min(vw-8, left+80);
+  if(bottom - top < 50) bottom = Math.min(vh-8, top+50);
+  tourSpot.style.opacity = 1;
+  tourSpot.style.left = left.toFixed(0)+"px";
+  tourSpot.style.top = top.toFixed(0)+"px";
+  tourSpot.style.width = Math.max(0,(right-left)).toFixed(0)+"px";
+  tourSpot.style.height = Math.max(0,(bottom-top)).toFixed(0)+"px";
+}
+function updateTourChrome(){
+  var total = tourTotal();
+  var cur = tourCumulative(tour.step) + tour.elapsed;
+  tourTime.textContent = mmss(Math.min(total,cur))+" / "+mmss(total);
+  tourBar.style.width = Math.min(100,(cur/total)*100).toFixed(2)+"%";
+  positionSpotlight();
+}
+function tourTick(){
+  if(!tour.active) return;
+  var now = performance.now();
+  var dt = (now - tour.lastTs)/1000;
+  tour.lastTs = now;
+  if(!tour.paused){
+    tour.elapsed += dt;
+    var s = TOUR_STEPS[tour.step];
+    if(tour.elapsed >= s.dur){
+      if(tour.step >= TOUR_STEPS.length-1){ endTour(true); return; }
+      goStep(tour.step+1);
+      return;
+    }
+  }
+  updateTourChrome();
+  tour.raf = requestAnimationFrame(tourTick);
+}
+function startTour(){
+  tourEl = $("#tour"); tourSpot=$("#tourSpot"); tourTitle=$("#tourTitle"); tourText=$("#tourText");
+  tourStepNo=$("#tourStepNo"); tourStepDur=$("#tourStepDur"); tourTime=$("#tourTime"); tourBar=$("#tourBar");
+  tourDots=$("#tourDots"); tourPlay=$("#tourPlay"); tourPrev=$("#tourPrev"); tourNext=$("#tourNext"); tourExit=$("#tourExit");
+  tour.active = true; tour.paused = false;
+  tourEl.classList.add("is-open"); tourEl.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  tour.lastTs = performance.now();
+  goStep(0);
+  if(tour.raf) cancelAnimationFrame(tour.raf);
+  tour.raf = requestAnimationFrame(tourTick);
+}
+function endTour(finished){
+  tour.active = false;
+  if(tour.raf){ cancelAnimationFrame(tour.raf); tour.raf = null; }
+  if(tourEl){ tourEl.classList.remove("is-open"); tourEl.setAttribute("aria-hidden","true"); }
+  document.body.style.overflow = "";
+  if(finished) showToast(t("tour.doneToast"));
+}
+function showToast(msg){
+  toastEl = toastEl || $("#toast");
+  toastEl.textContent = msg; toastEl.classList.add("is-on");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ toastEl.classList.remove("is-on"); }, 3600);
+}
+function initTourControls(){
+  tourEl=$("#tour"); tourSpot=$("#tourSpot"); tourTitle=$("#tourTitle"); tourText=$("#tourText");
+  tourStepNo=$("#tourStepNo"); tourStepDur=$("#tourStepDur"); tourTime=$("#tourTime"); tourBar=$("#tourBar");
+  tourDots=$("#tourDots"); tourPlay=$("#tourPlay"); tourPrev=$("#tourPrev"); tourNext=$("#tourNext"); tourExit=$("#tourExit");
+  $$("[data-tour-start]").forEach(function(b){ b.addEventListener("click", startTour); });
+  tourPrev.addEventListener("click", function(){ if(tour.active) goStep(tour.step-1); });
+  tourNext.addEventListener("click", function(){ if(tour.active) goStep(tour.step+1); });
+  tourExit.addEventListener("click", function(){ endTour(false); });
+  tourPlay.addEventListener("click", function(){ if(!tour.active) return; tour.paused = !tour.paused; tourPlay.textContent = t(tour.paused ? "tour.play" : "tour.pause"); });
+  window.addEventListener("keydown", function(e){
+    if(!tour.active) return;
+    if(e.key==="Escape"){ endTour(false); }
+    else if(e.key==="ArrowRight"){ goStep(tour.step+1); }
+    else if(e.key==="ArrowLeft"){ goStep(tour.step-1); }
+    else if(e.key===" " && !/^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||""))){ e.preventDefault(); tour.paused=!tour.paused; tourPlay.textContent=t(tour.paused?"tour.play":"tour.pause"); }
+  });
+  window.addEventListener("wheel", function(e){ if(tour.active) e.preventDefault(); }, {passive:false});
+  window.addEventListener("touchmove", function(e){ if(tour.active) e.preventDefault(); }, {passive:false});
+  window.addEventListener("resize", function(){ if(tour.active) positionSpotlight(); });
+}
+
+/* ============================================================
+   15. RENDER ALL / INIT
+   ============================================================ */
+function renderAll(){
+  renderAlerts();
+  renderEvents();
+  renderMiniStations();
+  renderStageTrackState();
+  setStage(state.stage);
+  renderMapNodes();
+  renderStationList();
+  renderStationDetail();
+  renderCatalog();
+  renderBOM();
+  renderIdeas();
+  renderLab();
+  tickClock();
+}
+// initialize map path & data before render
+(function(){
+  var svg = $("#twinMap");
+  var ns = document.createElementNS("http://www.w3.org/2000/svg","path");
+  ns.setAttribute("d","M 70 165 H 742 C 812 165 812 325 742 325 H 120");
+  ns.setAttribute("fill","none"); ns.setAttribute("stroke","none");
+  svg.appendChild(ns);
+  mapPathEl = ns;
+})();
+// click SVG stage nodes in hero
+$$(".svg-stage").forEach(function(g){
+  g.style.cursor = "pointer";
+  g.addEventListener("click", function(){ setStage(parseInt(g.dataset.svgStage,10)); });
+});
+initTourControls();
+applyLang();
+updateLive();
+
+// expose tiny hook for testing
+window.__fh = { setStage:setStage, selectStation:selectStation, startTour:startTour, endTour:endTour, goStep:goStep, state:state, renderCatalog:renderCatalog, renderBOM:renderBOM, applyTheme:applyTheme };
+})();
+</script>
+</body>
+</html>
