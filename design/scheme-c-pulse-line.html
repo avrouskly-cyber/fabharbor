@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-theme-pref="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FabHarbor 智造港 — 脈動產線 Pulse Line</title>
+<script>
+(function(){try{var p=localStorage.getItem("fh-c-theme")||"dark";var dark=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.dataset.themePref=p;}catch(e){}})();
+</script>
+<style>
+/* ============================================================
+   FabHarbor · 智造港 — 方案 C「脈動產線 Pulse Line」
+   敘事式滾動 scrollytelling + 黏性元素 + 粒子 / SVG 產線
+   色板全部沿用原站 index.html 的 CSS 變數
+   ============================================================ */
+:root{
+  --bg:#f4f6f5; --surface:#fff; --surface2:#eef2f0; --ink:#16211c; --muted:#52625a;
+  --line:#d9e1dc; --accent:#0b7a6e; --accent-ink:#fff; --accent-soft:#e0f2ee;
+  --amber:#9a5b00; --amber-soft:#fdf0d7; --red:#b3261e; --red-soft:#fdecea;
+  --blue:#1d4ed8; --blue-soft:#e3ebfd; --imgbg:#fbfcfb;
+  --shadow:0 1px 2px rgba(20,40,32,.05); --shadow-hover:0 8px 24px rgba(20,40,32,.12);
+  --glass:rgba(251,251,253,.72); --glass-line:rgba(20,40,32,.08);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --tour-accent:#2dd4bf;
+}
+html[data-theme="dark"]{
+  --bg:#0e1316; --surface:#171e23; --surface2:#1f282f; --ink:#edf3f0; --muted:#a9bab1;
+  --line:#2a363e; --accent:#2dd4bf; --accent-ink:#06231f; --accent-soft:#123b35;
+  --amber:#fbbf24; --amber-soft:#3a2c07; --red:#f87171; --red-soft:#3d1714;
+  --blue:#93c5fd; --blue-soft:#1b2c4d; --imgbg:#f4f6f5; --shadow:none;
+  --shadow-hover:0 8px 24px rgba(0,0,0,.45);
+  --glass:rgba(14,19,22,.68); --glass-line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:200}
+.skip:focus{left:8px;top:8px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.glass{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px}
+
+/* ---------------- Header ---------------- */
+.site-top{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1680px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:34px;height:34px;display:block}
+.brand-txt b{display:block;font-size:15px;font-weight:850;line-height:1.08;letter-spacing:.01em}
+.brand-txt i{font-style:normal;font-size:9.5px;letter-spacing:.34em;color:var(--accent);font-weight:700}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:12.5px;padding:7px 10px;border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.nav a:hover{color:var(--ink);background:var(--surface2)}
+.top-tools{display:flex;align-items:center;gap:8px;flex:none}
+.tour-btn{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:8px 14px;font-size:12.5px;font-weight:750;white-space:nowrap;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
+.tour-btn:hover{filter:brightness(1.07)}
+.tour-btn svg{width:8px;height:10px;fill:currentColor}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:5px 7px;border-radius:99px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line);font-weight:700}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.lang-btn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 10px;font:700 10.5px var(--mono);letter-spacing:.05em;min-width:44px}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------------- Side chapter rail ---------------- */
+.side-rail{position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px;align-items:center}
+.side-rail::before{content:"";position:absolute;top:8px;bottom:8px;left:50%;width:1px;background:var(--line);transform:translateX(-50%)}
+.side-rail button{position:relative;z-index:1;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);padding:0;transition:all .25s}
+.side-rail button:hover{border-color:var(--accent)}
+.side-rail button.is-active{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+.side-rail button span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:10px var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;background:var(--surface);border:1px solid var(--line);padding:3px 7px;border-radius:4px}
+.side-rail button:hover span,.side-rail button:focus-visible span,.side-rail button.is-active span{opacity:1}
+
+/* ---------------- Hero ---------------- */
+.hero{position:relative;min-height:calc(100vh - 62px);max-width:1680px;margin:0 auto;padding:40px 64px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow:hidden}
+#pulseCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.9}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.86fr);gap:44px;align-items:center}
+.hero-copy .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.hero-copy .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(42px,5.6vw,94px);line-height:1.02;letter-spacing:-.04em;font-weight:850;margin:18px 0 20px}
+.hero h1 .l1{display:block}
+.hero h1 .l2{display:block;background:linear-gradient(95deg,var(--accent),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lede{font-size:16.5px;line-height:1.75;color:var(--muted);max-width:48ch;margin:0 0 26px}
+.hero-lede b{color:var(--ink);font-weight:700}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:11px 18px;font-size:13.5px;font-weight:700;text-decoration:none;transition:transform .15s,border-color .15s,color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 26%,transparent)}
+.btn.primary:hover{color:var(--accent-ink);filter:brightness(1.06)}
+.btn .arr{font-family:var(--mono);font-size:12px}
+
+/* hero pipeline card */
+.hero-pipe{position:relative;z-index:1;padding:18px 18px 16px;border-radius:24px}
+.hp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 10px;border-bottom:1px solid var(--line)}
+.hp-head b{font-size:13px;font-weight:800;letter-spacing:.01em}
+.hp-head span{font:9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hp-track{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.stage-node{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:1px solid transparent;
+  border-radius:12px;padding:8px 9px;color:var(--muted);transition:background .18s,border-color .18s,color .18s;
+}
+.stage-node:hover{background:var(--surface2);color:var(--ink)}
+.stage-node .no{font:700 10px var(--mono);width:22px;flex:none;color:var(--muted);letter-spacing:.04em}
+.stage-node .nm{font-size:13.5px;font-weight:750;color:var(--ink)}
+.stage-node .en{margin-left:auto;font:9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stage-node .bar{width:26px;height:2px;border-radius:99px;background:var(--line);flex:none;transition:width .25s,background .25s}
+.stage-node[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 38%,transparent)}
+.stage-node[aria-pressed="true"] .no{color:var(--accent)}
+.stage-node[aria-pressed="true"] .nm{color:var(--accent)}
+.stage-node[aria-pressed="true"] .bar{width:44px;background:var(--accent)}
+.hp-detail{margin-top:10px;padding:13px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);min-height:124px}
+.hp-detail .hd-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.hp-detail h3{margin:0;font-size:15px;font-weight:800}
+.hp-detail .code{font:700 9px var(--mono);letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);padding:2px 6px;border-radius:4px}
+.hp-detail p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.hp-detail .hd-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:11px;line-height:1.45}
+.hp-detail .hd-meta b{font:700 9px var(--mono);letter-spacing:.08em;color:var(--muted);margin-right:5px}
+.hp-detail .hd-meta .gate{color:var(--amber)}
+.hp-detail .hd-meta .out{color:var(--ink)}
+
+/* KPI strip */
+.kpi-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;overflow:hidden}
+.kpi-cell{padding:15px 22px 14px;border-left:1px solid var(--line);min-width:0}
+.kpi-cell:first-child{border-left:0}
+.kpi-cell .num{display:block;font:700 clamp(28px,2.6vw,40px)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi-cell.accent .num{color:var(--accent)}
+.kpi-cell .lab{display:block;margin-top:5px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.3}
+.kpi-cell .sub{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.scroll-cue{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{display:block;width:1px;height:26px;background:linear-gradient(var(--accent),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.45);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* ---------------- Story chapter (01) ---------------- */
+.story{max-width:1560px;margin:0 auto;padding:88px 64px 20px;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:56px;align-items:start;position:relative}
+.story-head{grid-column:1/-1;margin-bottom:6px}
+.chapter-tag{display:inline-flex;align-items:center;gap:9px;font:700 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.chapter-tag .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);letter-spacing:0;font-size:10px}
+.sec-title{font-size:clamp(32px,3.4vw,54px);line-height:1.08;letter-spacing:-.03em;margin:12px 0 10px;font-weight:850}
+.sec-title .grad{background:linear-gradient(95deg,var(--accent),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{font-size:14.5px;line-height:1.72;color:var(--muted);margin:0;max-width:70ch}
+.story-sticky{position:sticky;top:88px}
+.story-viz{margin-top:22px;padding:16px 16px 14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.story-viz svg{width:100%;height:auto;display:block}
+.story-viz .s-line{stroke:var(--line);stroke-width:2;fill:none}
+.story-viz .s-line-dash{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:5 8;opacity:.35;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.story-viz .snode{cursor:pointer}
+.story-viz .snode circle{fill:var(--surface);stroke:var(--line);stroke-width:2;transition:all .2s}
+.story-viz .snode text{fill:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.06em}
+.story-viz .snode .snum{fill:var(--ink);font-size:11px;font-weight:700;letter-spacing:0}
+.story-viz .snode:hover circle{stroke:var(--accent)}
+.story-viz .snode.is-active circle{fill:var(--accent);stroke:var(--accent)}
+.story-viz .snode.is-active .snum{fill:var(--accent-ink)}
+.story-viz .snode.is-active text{fill:var(--accent)}
+.story-viz .snode.is-active .snum{fill:var(--accent-ink)}
+.story-now{margin-top:14px;padding:20px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);min-height:220px;position:relative;overflow:hidden}
+.story-now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--blue))}
+.story-now .sn-no{font:700 10px var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.story-now h3{font-size:26px;font-weight:850;letter-spacing:-.02em;margin:6px 0 6px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.story-now h3 small{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.story-now p{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.story-now .row{display:flex;gap:10px;font-size:12px;line-height:1.55;margin-top:5px}
+.story-now .row .k{flex:none;width:46px;font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.story-now .row .v{color:var(--ink)}
+.story-now .row .v.gate{color:var(--amber)}
+.story-steps{display:flex;flex-direction:column;gap:0;padding-bottom:10vh}
+.story-step{min-height:58vh;padding:34px 0 34px 26px;border-left:1px solid var(--line);position:relative;opacity:.42;transition:opacity .35s,border-color .35s;display:flex;flex-direction:column;justify-content:center}
+.story-step::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,box-shadow .3s}
+.story-step.is-active{opacity:1;border-left-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.story-step.is-active::before{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
+.story-step .st-no{font:700 10px var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.story-step h3{font-size:clamp(26px,2.4vw,38px);line-height:1.1;letter-spacing:-.025em;margin:7px 0 10px;font-weight:850}
+.story-step h3 em{font-style:normal;color:var(--muted);font:400 11px var(--mono);letter-spacing:.12em;margin-left:9px;text-transform:uppercase}
+.story-step p{font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 12px;max-width:46ch}
+.story-step .meta{display:flex;flex-direction:column;gap:5px;font-size:12px;max-width:46ch}
+.story-step .meta b{font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:7px}
+.story-step .meta .gate{color:var(--amber)}
+.story-step .meta .out{color:var(--ink)}
+
+/* ---------------- Twin chapter (02) ---------------- */
+.twin-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 55%,var(--bg)),var(--bg));margin-top:70px}
+.twin-inner{max-width:1560px;margin:0 auto;padding:84px 64px 30px}
+.twin-head{margin-bottom:22px}
+.twin-story{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:48px;align-items:start}
+.twin-steps{padding-bottom:8vh}
+.twin-step{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:26px 0 26px 26px;border-left:1px solid var(--line);position:relative;opacity:.42;transition:opacity .35s,border-color .35s}
+.twin-step::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,box-shadow .3s}
+.twin-step.is-active{opacity:1;border-left-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.twin-step.is-active::before{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
+.twin-step .ts-code{font:700 10px var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.twin-step .ts-top{display:flex;align-items:center;gap:9px;margin-top:7px;flex-wrap:wrap}
+.twin-step h3{font-size:clamp(24px,2.2vw,34px);font-weight:850;letter-spacing:-.025em;margin:0;line-height:1.12}
+.twin-step .en{font:10px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:4px}
+.twin-step p{font-size:13.5px;line-height:1.72;color:var(--muted);margin:10px 0 12px;max-width:42ch}
+.twin-step .go{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:11px;color:var(--muted);align-self:flex-start}
+.twin-step .go:hover{border-color:var(--accent);color:var(--accent)}
+.twin-sticky{position:sticky;top:84px;display:flex;flex-direction:column;gap:14px}
+.twin-viz{padding:14px 16px 10px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.twin-viz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 6px;font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.twin-viz-head b{color:var(--ink)}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font:700 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:4px 9px}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.twin-viz svg{width:100%;height:auto;display:block;max-height:360px}
+.twin-base{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+.twin-prog{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 55%,transparent))}
+.twin-node{cursor:pointer}
+.twin-node .ring-bg{fill:var(--surface);stroke:var(--line);stroke-width:2;transition:all .2s}
+.twin-node .core{fill:var(--surface2);transition:fill .2s}
+.twin-node .nnum{fill:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700}
+.twin-node .nlabel{fill:var(--ink);font-family:var(--sans);font-size:11.5px;font-weight:700}
+.twin-node .nsub{fill:var(--muted);font-family:var(--mono);font-size:8px;letter-spacing:.06em}
+.twin-node .npulse{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0}
+.twin-node:hover .ring-bg{stroke:var(--accent)}
+.twin-node.is-active .ring-bg{stroke:var(--accent);stroke-width:2.5}
+.twin-node.is-active .core{fill:var(--accent)}
+.twin-node.is-active .nnum{fill:var(--accent-ink)}
+.twin-node.is-active .nlabel{fill:var(--accent)}
+.twin-node.is-active .npulse{animation:ringPulse 2.2s ease-out infinite}
+@keyframes ringPulse{0%{r:23;opacity:.65}100%{r:40;opacity:0}}
+
+/* station detail */
+.station-detail{padding:16px 18px 15px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.sd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sd-head .code{font:700 9.5px var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.sd-head h3{margin:3px 0 1px;font-size:22px;font-weight:850;letter-spacing:-.02em;line-height:1.15}
+.sd-head .en{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.pill.taobao,.pill.run{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.pill.public{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 24%,transparent)}
+.pill.vendor,.pill.warn{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 26%,transparent)}
+.pill.unverified,.pill.bad{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 26%,transparent)}
+.pill.idle{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.sd-desc{font-size:12px;line-height:1.6;color:var(--muted);margin:7px 0 10px}
+.sd-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
+.sd-metric{border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:7px 9px;min-width:0}
+.sd-metric > span{display:block;font:8.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-metric b{font:700 18px var(--mono);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15;display:block}
+.sd-metric b small{font-size:9px;color:var(--muted);font-weight:400;margin-left:1px}
+.sd-bottom{display:flex;align-items:center;gap:10px;padding-top:8px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.sd-spark{width:92px;height:30px;flex:none}
+.sd-order{flex:1;min-width:130px;font-size:10.5px;color:var(--muted);line-height:1.35}
+.sd-order b{display:block;font:700 10px var(--mono);color:var(--ink)}
+.sd-nav{display:flex;gap:6px}
+.sd-nav button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 9px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.sd-nav button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------------- Catalog (03) ---------------- */
+.catalog{max-width:1560px;margin:0 auto;padding:92px 64px 10px}
+.cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.cat-shell{border-radius:26px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px}
+.cat-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.cat-filters{display:flex;flex-direction:column;gap:8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.glabel{font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:5px 10px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.chip .cnt{font:9px var(--mono);opacity:.72}
+.view-toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:var(--surface);flex:none}
+.view-toggle button{border:0;background:transparent;padding:6px 11px;font-size:11px;color:var(--muted);border-radius:99px}
+.view-toggle button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.result-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10px var(--mono);letter-spacing:.04em;color:var(--muted);margin-bottom:11px}
+.result-line b{color:var(--ink)}
+.parts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.part-card{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.part-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--blue));opacity:0;transition:opacity .22s}
+.part-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-hover)}
+.part-card:hover::before{opacity:1}
+.part-top{display:flex;align-items:center;gap:9px}
+.part-ico{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.part-ico svg{width:21px;height:21px}
+.part-name{font-size:13.5px;font-weight:800;line-height:1.32;letter-spacing:-.005em}
+.part-spec{font-size:11px;color:var(--muted);line-height:1.45;min-height:2.5em}
+.part-tags{display:flex;gap:5px;flex-wrap:wrap}
+.part-cat{font:9.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 7px;background:var(--surface2)}
+.part-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.part-price{font:700 21px/1.05 var(--mono);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.part-price.tbd{font-family:var(--sans);font-size:14px;color:var(--red);font-weight:750;letter-spacing:0}
+.part-amz{font:9px var(--mono);color:var(--muted);margin-top:4px}
+.part-amz b{color:var(--blue);font-weight:700}
+.part-verified{font-size:10px;color:var(--accent);font-weight:750;white-space:nowrap}
+.part-verified.no{color:var(--muted);font-weight:500}
+.parts-grid.is-list{display:flex;flex-direction:column;gap:7px}
+.parts-grid.is-list .part-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,1fr);align-items:center;gap:16px;padding:11px 16px;transform:none}
+.parts-grid.is-list .part-spec{min-height:0}
+.parts-grid.is-list .part-price-row{border-top:0;padding-top:0;margin-top:0;justify-content:flex-end;gap:14px}
+.parts-grid.is-list .part-price{font-size:19px}
+.parts-grid.is-list .part-ico{width:32px;height:32px}
+.parts-grid.is-list .part-ico svg{width:18px;height:18px}
+.empty-state{grid-column:1/-1;text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px;background:var(--surface)}
+.empty-state button{margin-top:10px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:8px 15px;font-size:12px;font-weight:700}
+.cat-note{margin:12px 4px 0;font-size:11px;color:var(--muted);line-height:1.65}
+
+/* ---------------- BOM (04) ---------------- */
+.bom{max-width:1560px;margin:0 auto;padding:92px 64px 10px}
+.bom-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.bom-tab{
+  text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;color:var(--ink);
+  display:flex;flex-direction:column;gap:4px;transition:all .2s;min-width:0;
+}
+.bom-tab:hover{border-color:var(--accent);transform:translateY(-2px)}
+.bom-tab .bt-no{font:700 9.5px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.bom-tab .bt-title{font-size:13px;font-weight:800;line-height:1.35}
+.bom-tab .bt-total{font:700 11px var(--mono);color:var(--accent);margin-top:2px}
+.bom-tab .bt-total.tbd{color:var(--red);font-family:var(--sans)}
+.bom-tab[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.bom-tab[aria-pressed="true"] .bt-no{color:var(--accent)}
+.bom-shell{border-radius:26px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px 26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px}
+.bom-sum .tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tag-sm{font:9.5px var(--mono);letter-spacing:.03em;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface);white-space:nowrap}
+.tag-sm.accent{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.bom-sum h3{font-size:27px;font-weight:850;letter-spacing:-.025em;line-height:1.12;margin:0 0 8px}
+.bom-sum .pitch{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 16px}
+.bom-big{font:700 clamp(32px,3vw,46px)/1 var(--mono);letter-spacing:-.035em;color:var(--accent);font-variant-numeric:tabular-nums}
+.bom-big.tbd{font-family:var(--sans);font-size:28px;color:var(--red);font-weight:850;letter-spacing:0}
+.bom-big-label{font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.bom-counts{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)}
+.bom-counts b{display:block;font:700 17px var(--mono);color:var(--ink)}
+.bom-counts .warn b{color:var(--amber)}
+.bom-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table.bom{width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px}
+table.bom th{text-align:left;font:700 9px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);background:var(--surface2);white-space:nowrap}
+table.bom td{padding:10px 12px;border-bottom:1px solid var(--line)}
+table.bom tr:last-child td{border-bottom:0}
+table.bom td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.bom td.r{text-align:right}
+table.bom td.c{text-align:center}
+table.bom .tbd{color:var(--red);font-weight:700}
+.bom-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
+
+/* ---------------- Ideas / Lab (05) ---------------- */
+.duo{max-width:1560px;margin:0 auto;padding:92px 64px 0}
+.duo-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;align-items:stretch}
+.duo-card{border-radius:26px;background:var(--surface);border:1px solid var(--line);padding:26px 28px;display:flex;flex-direction:column;gap:12px}
+.duo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.duo-top h3{font-size:22px;font-weight:850;letter-spacing:-.02em;margin:0 0 2px}
+.duo-top p{margin:0;font-size:12px;color:var(--muted);line-height:1.6;max-width:36ch}
+.big-num{font:700 clamp(38px,3.4vw,54px)/1 var(--mono);letter-spacing:-.04em;color:var(--accent)}
+.big-num small{display:block;font:10px var(--sans);letter-spacing:0;color:var(--muted);font-weight:500;text-align:right;margin-top:3px}
+.idea-row{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--line)}
+.idea-row:last-of-type{border-bottom:0}
+.idea-row .idx{font:700 10px var(--mono);color:var(--accent);width:24px;flex:none}
+.idea-row .txt{flex:1;min-width:0}
+.idea-row .txt b{display:block;font-size:13.5px;font-weight:750;line-height:1.35}
+.idea-row .txt span{font-size:11px;color:var(--muted)}
+.idea-row .price{font:700 11px var(--mono);color:var(--ink);white-space:nowrap}
+.lab-stages{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.lab-stages i{display:block;height:6px;border-radius:99px;background:var(--line)}
+.lab-stages i.on{background:var(--accent)}
+.lab-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.lab-chip{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:11px;padding:8px 10px;font-size:12px;font-weight:650;color:var(--ink);transition:all .15s}
+.lab-chip:hover{border-color:var(--accent)}
+.lab-chip.is-on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lab-chip i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+.duo-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin:auto 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+
+/* ---------------- Footer ---------------- */
+.foot{max-width:1680px;margin:64px auto 0;padding:26px 64px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.foot b{color:var(--ink)}
+.foot .disclaimer{max-width:80ch;line-height:1.7}
+
+/* ---------------- Tour overlay ---------------- */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.is-open{display:block}
+.tour-scrim{position:absolute;inset:0;background:rgba(3,8,10,.4)}
+.tour-spot{
+  position:absolute;border:1.5px solid var(--tour-accent);border-radius:14px;pointer-events:none;
+  box-shadow:0 0 0 9999px rgba(3,8,10,.78),0 0 34px color-mix(in srgb,#2dd4bf 55%,transparent);
+}
+.tour-line{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1);z-index:2}
+.tour-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#93c5fd);box-shadow:0 0 14px rgba(45,212,191,.7);transition:width .2s linear}
+.tour-top{position:absolute;top:16px;left:28px;right:28px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#edf3f0;font:10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+.tour-badge{display:inline-flex;align-items:center;gap:8px;color:#2dd4bf;font-weight:700;background:rgba(3,8,10,.6);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:99px}
+.tour-badge i{width:7px;height:7px;border-radius:50%;background:#2dd4bf;animation:blink 1.5s ease-in-out infinite}
+.tour-timer{font-variant-numeric:tabular-nums;background:rgba(3,8,10,.55);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:99px}
+.tour-caption{
+  position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:min(980px,94vw);z-index:3;
+  background:rgba(10,16,19,.92);border:1px solid rgba(45,212,191,.38);border-radius:20px;padding:22px 26px 17px;
+  color:#edf3f0;box-shadow:0 28px 90px rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.tour-meta{display:flex;justify-content:space-between;align-items:center;font:700 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#2dd4bf;margin-bottom:6px}
+.tour-caption h3{margin:0 0 5px;font-size:clamp(20px,2vw,26px);font-weight:850;letter-spacing:-.02em;line-height:1.2}
+.tour-caption p{margin:0;font-size:14px;line-height:1.68;color:rgba(237,243,240,.82);min-height:3.1em}
+.tour-controls{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tour-controls button{
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#edf3f0;border-radius:99px;
+  padding:8px 14px;font-size:12px;font-weight:700;white-space:nowrap;transition:all .15s;
+}
+.tour-controls button:hover{border-color:#2dd4bf;color:#2dd4bf}
+.tour-controls button.primary{background:#2dd4bf;border-color:#2dd4bf;color:#06231f}
+.tour-controls button.primary:hover{color:#06231f;filter:brightness(1.07)}
+.tour-controls button:disabled{opacity:.35;cursor:not-allowed}
+.tour-controls .spacer{flex:1}
+.tour-dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tour-dots button{width:20px;height:5px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.2)}
+.tour-dots button.is-done{background:rgba(45,212,191,.5)}
+.tour-dots button.is-now{background:#2dd4bf;width:32px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:120;opacity:0;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:99px;padding:11px 20px;font-size:13px;font-weight:700;box-shadow:var(--shadow-hover);transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:1440px){
+  .hero{padding:34px 40px 20px}
+  .story,.twin-inner,.catalog,.bom,.duo{padding-left:40px;padding-right:40px}
+  .top-in{padding:10px 22px}
+  .parts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .side-rail{display:none}
+}
+@media (max-width:1180px){
+  .hero-inner{grid-template-columns:1fr;gap:24px}
+  .hero-pipe{max-width:640px}
+  .story{grid-template-columns:1fr;gap:26px;padding-top:70px}
+  .story-sticky{position:static}
+  .story-steps{padding-bottom:0}
+  .story-step{min-height:0;padding:24px 0 24px 22px}
+  .story-viz{display:none}
+  .twin-story{grid-template-columns:1fr;gap:20px}
+  .twin-sticky{position:sticky;top:74px;z-index:20}
+  .twin-steps{display:none}
+  .twin-viz svg{max-height:280px}
+  .twin-inner{padding-top:64px}
+  .bom-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bom-shell{grid-template-columns:1fr;gap:20px}
+  .duo-grid{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpi-cell:nth-child(4),.kpi-cell:nth-child(5){border-top:1px solid var(--line)}
+  .kpi-cell:nth-child(4){border-left:0}
+  .nav a{padding:6px 7px;font-size:11.5px}
+}
+@media (max-width:820px){
+  .top-in{padding:8px 14px;flex-wrap:wrap;gap:6px 10px}
+  .nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;margin:0;padding-bottom:2px}
+  .top-tools{margin-left:auto}
+  .brand-txt b{font-size:14px}
+  .hero,.story,.twin-inner,.catalog,.bom,.duo{padding-left:16px;padding-right:16px}
+  .hero{min-height:auto;padding-top:28px;gap:22px}
+  .hero h1{font-size:clamp(36px,10.5vw,54px)}
+  .hero-lede{font-size:14px}
+  .hero-pipe{max-width:none}
+  .parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parts-grid.is-list .part-card{grid-template-columns:1fr;gap:8px}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-cell{border-left:0;border-top:1px solid var(--line)}
+  .kpi-cell:nth-child(odd){border-left:0}
+  .kpi-cell:nth-child(even){border-left:1px solid var(--line)}
+  .kpi-cell:first-child,.kpi-cell:nth-child(2){border-top:0}
+  .kpi-cell .num{font-size:30px}
+  .twin-viz{padding:10px 10px 6px}
+  .twin-viz svg{max-height:240px}
+  .sd-metrics{grid-template-columns:repeat(2,1fr)}
+  .bom-shell{padding:16px 14px}
+  .bom-tabs{grid-template-columns:1fr 1fr}
+  .duo-card{padding:18px 16px}
+  .foot{padding:22px 16px 30px}
+  .chapter-tag{font-size:9.5px}
+  .story-step h3{font-size:26px}
+  .tour-top{top:8px;left:12px;right:12px}
+  .tour-caption{bottom:8px;padding:14px 14px 12px;border-radius:18px}
+  .tour-caption h3{font-size:18px}
+  .tour-caption p{font-size:12.5px;min-height:4em}
+  .tour-controls button{padding:7px 10px;font-size:11px}
+}
+@media (max-width:560px){
+  .parts-grid{grid-template-columns:1fr}
+  .hero h1{font-size:37px}
+  .hero-actions .btn{padding:9px 14px;font-size:12.5px}
+  .seg button{padding:5px 5px;font-size:9.5px}
+  .tour-btn{padding:7px 10px;font-size:11.5px}
+  .bom-tabs{grid-template-columns:1fr}
+  .lab-chips{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+
+<header class="site-top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="FabHarbor 智造港">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".35"/>
+        <path d="M8 25c4-5 7 3 11-1s7 3 13-2" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M8 32c4-4 7 2 11-1s7 2 13-2" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+        <rect x="14" y="8" width="12" height="10" rx="3" fill="var(--accent)"/>
+        <path d="M17 8V5M20 8V5M23 8V5M17 18v3M20 18v3M23 18v3" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-txt"><b>FabHarbor</b><i>智造港</i></span>
+    </a>
+    <nav class="nav" aria-label="主導航" data-i18n-aria="nav.aria">
+      <a href="#catalog" data-i18n="nav.catalog">價格冊</a>
+      <a href="#bom" data-i18n="nav.bom">整機 BOM</a>
+      <a href="#ideas" data-i18n="nav.ideas">創意庫</a>
+      <a href="#lab" data-i18n="nav.lab">實驗室</a>
+    </nav>
+    <div class="top-tools">
+      <div class="seg" role="group" aria-label="主題" data-i18n-aria="theme.aria">
+        <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="theme.light">淺色</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="true" data-i18n="theme.dark">深色</button>
+        <button type="button" data-theme-btn="system" aria-pressed="false" data-i18n="theme.system">跟隨系統</button>
+      </div>
+      <button class="lang-btn" type="button" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="tour-btn" type="button" data-tour-start>
+        <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>
+        <span data-i18n="nav.tour">參觀模式</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="side-rail" id="sideRail" aria-label="章節導覽" data-i18n-aria="rail.aria"></nav>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <canvas id="pulseCanvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span data-i18n="hero.eyebrow">FABHARBOR · 智造港 / PULSE LINE</span></div>
+        <h1 id="heroTitle"><span class="l1" data-i18n="hero.title1">由一粒元器件，</span><span class="l2" data-i18n="hero.title2">到一座智慧工廠。</span></h1>
+        <p class="hero-lede" data-i18n="hero.lede">這是一條看得見的脈動產線：由 1215 項真實零件出發，經過五段工序、六個工位、一座透明工廠——向下滾動，像看一場展覽，由一粒元器件走到成品。</p>
+        <div class="hero-actions">
+          <button class="btn primary" type="button" data-tour-start><span data-i18n="hero.ctaTour">啟動 5 分鐘導覽</span><span class="arr">→</span></button>
+          <a class="btn" href="#pulse"><span data-i18n="hero.ctaScroll">開始滾動參觀</span><span class="arr">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-pipe glass" id="heroPipeline">
+        <div class="hp-head"><b data-i18n="pipe.title">五段流水線</b><span data-i18n="pipe.hint">點擊階段 · 逐步高亮</span></div>
+        <div class="hp-track" id="stageTrack" role="group" aria-label="五段流水線"></div>
+        <div class="hp-detail" id="stageDetail" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="kpi-strip" id="heroKpis" aria-label="關鍵指標">
+      <div class="kpi-cell accent"><span class="num" data-count="1215">0</span><span class="lab" data-i18n="kpi.parts">項零件</span><span class="sub" data-i18n="kpi.partsSub">全部帶實拍圖</span></div>
+      <div class="kpi-cell"><span class="num" data-count="1195">0</span><span class="lab" data-i18n="kpi.priced">項已計價</span><span class="sub" data-i18n="kpi.pricedSub">98.4% · 20 項待核實</span></div>
+      <div class="kpi-cell"><span class="num" data-count="89">0</span><span class="lab" data-i18n="kpi.amazon">項 Amazon 已核</span><span class="sub" data-i18n="kpi.amazonSub">核心 100 項美元價</span></div>
+      <div class="kpi-cell"><span class="num" data-count="66">0</span><span class="lab" data-i18n="kpi.threeD">件文檔級 3D</span><span class="sub" data-i18n="kpi.threeDSub">602 個模型索引</span></div>
+      <div class="kpi-cell"><span class="num" data-count="20">0</span><span class="lab" data-i18n="kpi.labs">個動手實驗</span><span class="sub" data-i18n="kpi.labsSub">6 個學習階段</span></div>
+    </div>
+    <div class="scroll-cue"><span data-i18n="hero.scroll">向下滾動 · SCROLL TO EXPLORE</span><i></i></div>
+  </section>
+
+  <!-- ============ CHAPTER 01 : STORY ============ -->
+  <section class="story" id="pulse" aria-labelledby="pulseTitle">
+    <div class="story-head">
+      <div class="chapter-tag"><span class="no">01</span><span data-i18n="story.kicker">THE PULSE LINE · 五段流水線</span></div>
+      <h2 class="sec-title" id="pulseTitle"><span data-i18n="story.title1">把一個念頭，</span><span class="grad" data-i18n="story.title2">推到出貨閘門。</span></h2>
+      <p class="sec-sub" data-i18n="story.sub">向下滾動，左側產線會跟著你的閱讀前進：創意、仿真、採購、組裝、成品。每個階段都有不可跳過的閘門，這就是 FabHarbor 的節奏。</p>
+    </div>
+    <div class="story-sticky">
+      <div class="story-viz">
+        <svg viewBox="0 0 540 128" role="img" aria-label="五段流水線脈動圖">
+          <line class="s-line" x1="38" y1="60" x2="502" y2="60"/>
+          <line class="s-line-dash" x1="38" y1="60" x2="502" y2="60"/>
+          <g id="storyNodes"></g>
+          <circle id="storyDot" cx="38" cy="60" r="4" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <div class="story-now" id="storyNow" aria-live="polite"></div>
+    </div>
+    <div class="story-steps" id="storySteps"></div>
+  </section>
+
+  <!-- ============ CHAPTER 02 : DIGITAL TWIN ============ -->
+  <div class="twin-band" id="twin">
+    <section class="twin-inner" aria-labelledby="twinTitle">
+      <div class="twin-head">
+        <div class="chapter-tag"><span class="no">02</span><span data-i18n="twin.kicker">DIGITAL TWIN · 脈動工廠</span></div>
+        <h2 class="sec-title" id="twinTitle"><span data-i18n="twin.title1">六個工位，</span><span class="grad" data-i18n="twin.title2">一條會呼吸的產線。</span></h2>
+        <p class="sec-sub" data-i18n="twin.sub">滾動讓脈衝沿線前進，或直接點擊任一工位：狀態、溫度、產出、良率、稼動率與工單即時更新。所有即時數值皆為原型模擬，業務數據校準自 data/*.json。</p>
+      </div>
+      <div class="twin-story">
+        <div class="twin-steps" id="twinSteps"></div>
+        <div class="twin-sticky">
+          <div class="twin-viz">
+            <div class="twin-viz-head"><span><b>LINE-A</b> · 6 STATIONS · TOP VIEW</span><span class="live-pill"><i></i><span data-i18n="twin.live">模擬即時</span></span></div>
+            <svg viewBox="0 0 640 430" id="twinSvg" role="img" aria-label="脈動產線六工位圖">
+              <path id="twinPath" class="twin-base" d=""/>
+              <path id="twinProgress" class="twin-prog" d=""/>
+              <g id="twinPulses"></g>
+              <g id="twinNodes"></g>
+            </svg>
+          </div>
+          <div class="station-detail" id="stationDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ CHAPTER 03 : CATALOG ============ -->
+  <section class="catalog" id="catalog" aria-labelledby="catTitle">
+    <div class="cat-head reveal">
+      <div>
+        <div class="chapter-tag"><span class="no">03</span><span data-i18n="cat.kicker">PARTS PRICE BOOK</span></div>
+        <h2 class="sec-title" id="catTitle"><span data-i18n="cat.title1">價格冊，</span><span class="grad" data-i18n="cat.title2">一粒一粒看清楚。</span></h2>
+        <p class="sec-sub" data-i18n="cat.sub">由 data/parts.json 抽取 12 件真實零件（全庫 1215 項）。雙重篩選、卡片／列表切換；已實核、公開參考、廠商標價與待核實一目了然，待核實不編價。</p>
+      </div>
+    </div>
+    <div class="cat-shell reveal">
+      <div class="cat-toolbar">
+        <div class="cat-filters">
+          <div class="chip-row" id="catChips" role="group" aria-label="分類篩選"></div>
+          <div class="chip-row" id="statusChips" role="group" aria-label="價格狀態篩選"></div>
+        </div>
+        <div class="view-toggle" role="group" aria-label="視圖切換">
+          <button type="button" data-view="card" aria-pressed="true" data-i18n="cat.cardView">卡片</button>
+          <button type="button" data-view="list" aria-pressed="false" data-i18n="cat.listView">列表</button>
+        </div>
+      </div>
+      <div class="result-line">
+        <span id="resultCount"></span>
+        <span data-i18n="cat.sourceNote">來源：data/parts.json · 核價日期 2026-12-22 / 2026-12-23</span>
+      </div>
+      <div class="parts-grid" id="partsGrid" aria-live="polite"></div>
+      <p class="cat-note" data-i18n="cat.note">待核實不編價：priceLow=null 的零件只標「待核實」，不猜測價格；其餘為公開參考價或實核價，價格會變動，以購買時為準。</p>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 04 : BOM ============ -->
+  <section class="bom" id="bom" aria-labelledby="bomTitle">
+    <div class="cat-head reveal">
+      <div>
+        <div class="chapter-tag"><span class="no">04</span><span data-i18n="bom.kicker">WHOLE-MACHINE BOM</span></div>
+        <h2 class="sec-title" id="bomTitle"><span data-i18n="bom.title1">整機 BOM，</span><span class="grad" data-i18n="bom.title2">合計只算已計價項。</span></h2>
+        <p class="sec-sub" data-i18n="bom.sub">由 data/projects.json 抽取 4 個真實整機範例，逐項列出 BOM；切換上方專案即可查看合計、已計價與待核實項。</p>
+      </div>
+    </div>
+    <div class="bom-tabs reveal" id="bomTabs" role="tablist" aria-label="整機專案"></div>
+    <div class="bom-shell reveal" id="bomPanel" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ CHAPTER 05 : IDEAS & LAB ============ -->
+  <section class="duo" id="ideas" aria-labelledby="ideasTitle">
+    <div class="cat-head reveal">
+      <div>
+        <div class="chapter-tag"><span class="no">05</span><span data-i18n="duo.kicker">IDEAS &amp; HANDS-ON LAB</span></div>
+        <h2 class="sec-title" id="ideasTitle"><span data-i18n="duo.title1">展覽的下一站：</span><span class="grad" data-i18n="duo.title2">創意與實驗。</span></h2>
+      </div>
+    </div>
+    <div class="duo-grid reveal">
+      <div class="duo-card" id="ideasPanel">
+        <div class="duo-top">
+          <div><h3 data-i18n="ideas.title">創意庫</h3><p data-i18n="ideas.desc">每個點子自帶五段工序、BOM 估算、風險清單與評分。</p></div>
+          <span class="big-num">30<small data-i18n="ideas.unit">個點子</small></span>
+        </div>
+        <div id="ideaList"></div>
+        <p class="duo-note" data-i18n="ideas.note">另有 63 個外部開源專案索引，由 data/ideas.json 校準。</p>
+      </div>
+      <div class="duo-card" id="lab">
+        <div class="duo-top">
+          <div><h3 data-i18n="lab.title">動手實驗室</h3><p data-i18n="lab.desc">20 個互動電子小實驗，分 6 個階段：改一個變量，數字與 3D 一起變。</p></div>
+          <span class="big-num">20<small data-i18n="lab.unit">個實驗</small></span>
+        </div>
+        <div class="lab-stages" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="lab-chips" id="labChips"></div>
+        <p class="duo-note" data-i18n="lab.note">LED 限流、舵機脈寬、上拉下拉、去抖、PWM、MOSFET 續流、H 橋、聖誕樹點燈——在模擬器裡弄壞，不花錢。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <b>FabHarbor · 智造港</b> — <span data-i18n="foot.tagline">由一粒元器件，到一座智慧工廠。</span><br>
+    <span data-i18n="foot.proto">方案 C「脈動產線 Pulse Line」互動原型 · 單文件離線可跑 · 色板沿用原站 CSS 變數</span>
+  </div>
+  <div class="disclaimer" data-i18n="foot.disclaimer">數據校準自本倉 data/parts.json（1215 項 · 1195 已計價 · 25 淘寶實核 · 89 核心 Amazon 已核）、data/projects.json（25 整機範例 / 63 外部專案）、data/ideas.json（30 點子）、data/models.json（66 件文檔級 3D / 602 索引）與 lab.html（20 實驗）。粒子、脈衝、即時指標與工位狀態為原型模擬演示，不代表真實工廠運行。</div>
+</footer>
+
+<!-- ============ TOUR ============ -->
+<div class="tour" id="tour" aria-hidden="true">
+  <div class="tour-scrim"></div>
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-line"><i id="tourBar"></i></div>
+  <div class="tour-top">
+    <span class="tour-badge"><i></i><span data-i18n="tour.badge">脈動產線導覽 · PULSE LINE TOUR</span></span>
+    <span class="tour-timer" id="tourTime">00:00 / 05:00</span>
+  </div>
+  <div class="tour-caption" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-meta"><span id="tourStepNo">01 / 09</span><span id="tourStepDur">30s</span></div>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-controls">
+      <button type="button" id="tourPrev" data-i18n="tour.prev">上一站</button>
+      <button type="button" id="tourPlay" data-i18n="tour.pause">暫停</button>
+      <button type="button" id="tourNext" class="primary" data-i18n="tour.next">下一站</button>
+      <span class="spacer"></span>
+      <div class="tour-dots" id="tourDots"></div>
+      <button type="button" id="tourExit" data-i18n="tour.exit">結束導覽</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================
+   1. DATA
+   ============================================================ */
+var PARTS = [
+  {id:"esp32-s3",name:{zh:"ESP32-S3 開發板",en:"ESP32-S3 Dev Board"},cat:"dev",spec:{zh:"N16R8（16MB Flash + 8MB PSRAM）裸板",en:"N16R8 (16MB Flash + 8MB PSRAM), bare board"},low:10.4,high:18,kind:"taobao",verified:true,amazon:{low:6.33,high:8.0}},
+  {id:"esp32-cam",name:{zh:"ESP32-CAM",en:"ESP32-CAM"},cat:"dev",spec:{zh:"AI-Thinker，含 OV2640 攝像頭",en:"AI-Thinker with OV2640 camera"},low:22.3,high:28,kind:"taobao",verified:true,amazon:{low:5.0,high:9.0}},
+  {id:"raspberry-pi-5",name:{zh:"樹莓派 Raspberry Pi 5",en:"Raspberry Pi 5"},cat:"dev",spec:{zh:"4GB 版，單板電腦",en:"4GB model, single-board computer"},low:500,high:600,kind:"public",verified:false,amazon:{low:137.99,high:156.99}},
+  {id:"xiao-esp32s3-sense",name:{zh:"Seeed XIAO ESP32S3 Sense",en:"Seeed XIAO ESP32S3 Sense"},cat:"dev",spec:{zh:"帶攝像頭＋麥克風的拇指開發板",en:"Thumb-sized board with camera + mic"},low:48.99,high:62,kind:"taobao",verified:true,amazon:{low:19.95,high:25.99}},
+  {id:"m5stack-cores3",name:{zh:"M5Stack CoreS3",en:"M5Stack CoreS3"},cat:"dev",spec:{zh:"ESP32-S3，帶屏／攝像頭／麥克風",en:"ESP32-S3 with screen / camera / mic"},low:259,high:430,kind:"public",verified:false,amazon:{low:77.9,high:77.9}},
+  {id:"arduino-uno-r4",name:{zh:"Arduino Uno R4 WiFi",en:"Arduino Uno R4 WiFi"},cat:"dev",spec:{zh:"原裝，WiFi 版",en:"Official WiFi edition"},low:171,high:171,kind:"vendor",verified:false,amazon:{low:20.63,high:27.5}},
+  {id:"ld2410",name:{zh:"LD2410 毫米波雷達",en:"LD2410 mmWave Radar"},cat:"sensor",spec:{zh:"人體存在感應，靜止亦可偵測",en:"Human presence sensing, even when still"},low:7.5,high:11.7,kind:"taobao",verified:true,amazon:{low:6.33,high:11.99}},
+  {id:"inmp441",name:{zh:"INMP441 麥克風模組",en:"INMP441 Microphone Module"},cat:"sensor",spec:{zh:"I2S 數字麥克風",en:"I2S digital microphone"},low:2.98,high:6.6,kind:"taobao",verified:true,amazon:{low:2.4,high:3.0}},
+  {id:"sg90",name:{zh:"SG90 舵機",en:"SG90 Servo"},cat:"actuator",spec:{zh:"9g 微型舵機，模型與機械臂常用",en:"9g micro servo for models and arms"},low:3.3,high:5.6,kind:"taobao",verified:true,amazon:{low:1.75,high:2.4}},
+  {id:"mg90s",name:{zh:"MG90S 舵機",en:"MG90S Servo"},cat:"actuator",spec:{zh:"金屬齒微型舵機，雲台常用",en:"Metal-gear micro servo for gimbals"},low:null,high:null,kind:"unverified",verified:false,amazon:{low:8.88,high:28.99}},
+  {id:"oled-096",name:{zh:"0.96 寸 OLED 顯示屏",en:"0.96\" OLED Display"},cat:"display",spec:{zh:"SSD1306，I2C 介面",en:"SSD1306 over I2C"},low:5.5,high:9.5,kind:"taobao",verified:true,amazon:{low:3.0,high:3.33}},
+  {id:"battery-18650-tp4056",name:{zh:"18650 鋰電池＋TP4056 充電模組",en:"18650 Li-ion + TP4056 Charger"},cat:"power",spec:{zh:"電芯＋電池盒＋帶保護充電板",en:"Cell + holder + protected charger"},low:5.35,high:12.87,kind:"taobao",verified:true,amazon:{low:7.3,high:8.0}}
+];
+
+var PROJECTS = [
+  {id:"birdnet",title:{zh:"BirdNETMic 陽台聽鳥站",en:"BirdNETMic Balcony Bird Station"},platform:{zh:"ESP32",en:"ESP32"},scene:{zh:"陽台／戶外",en:"Balcony / Outdoor"},ai:{zh:"鳥叫識別",en:"Bird call ID"},
+   pitch:{zh:"ESP32 麥克風 24 小時聽陽台，服務端 BirdNET 識別 6500+ 鳥種，自動生成到訪清單和錄音。",en:"An ESP32 mic listens 24/7 on the balcony while BirdNET identifies 6,500+ species and logs every visitor."},
+   bom:[{name:{zh:"ESP32-S3 開發板",en:"ESP32-S3 Dev Board"},qty:1,low:10.4,high:18,kind:"taobao"},{name:{zh:"INMP441 麥克風模組",en:"INMP441 Microphone Module"},qty:1,low:2.98,high:6.6,kind:"taobao"},{name:{zh:"防水外殼／項目盒",en:"Waterproof Enclosure / Project Box"},qty:1,low:null,high:null,kind:"unverified"}],
+   totalLow:13.38,totalHigh:24.6},
+  {id:"deskbuddy",title:{zh:"桌面 AI 小助手（會聽會說帶表情）",en:"Desktop AI Sidekick (Voice + OLED Face)"},platform:{zh:"ESP32",en:"ESP32"},scene:{zh:"桌面",en:"Desktop"},ai:{zh:"大模型對話",en:"LLM conversation"},
+   pitch:{zh:"ESP32-S3 接大模型 API，語音對話 + OLED 表情，放在工位上當搭子。",en:"ESP32-S3 + LLM API: voice chat and an OLED face on your workbench."},
+   bom:[{name:{zh:"ESP32-S3 開發板",en:"ESP32-S3 Dev Board"},qty:1,low:25,high:36,kind:"taobao"},{name:{zh:"INMP441 麥克風模組",en:"INMP441 Microphone Module"},qty:1,low:10,high:15,kind:"taobao"},{name:{zh:"MAX98357 功放模組",en:"MAX98357 Amp Module"},qty:1,low:5,high:8,kind:"public"},{name:{zh:"0.96 寸 OLED 顯示屏",en:"0.96\" OLED Display"},qty:1,low:6.7,high:15,kind:"taobao"},{name:{zh:"18650 鋰電池＋TP4056 充電模組",en:"18650 Li-ion + TP4056 Charger"},qty:1,low:12,high:23,kind:"taobao"}],
+   totalLow:58.7,totalHigh:97},
+  {id:"pi5hub",title:{zh:"樹莓派 5 本地 AI 家庭中樞",en:"Raspberry Pi 5 Local AI Home Hub"},platform:{zh:"樹莓派",en:"Raspberry Pi"},scene:{zh:"家居",en:"Home"},ai:{zh:"本地大模型",en:"Local LLM"},
+   pitch:{zh:"Pi 5 跑本地小模型，做全家設備的離線語音與視覺中樞，數據不出家門。",en:"Pi 5 runs a local small model as the home's offline voice & vision hub — data never leaves home."},
+   bom:[{name:{zh:"樹莓派 Raspberry Pi 5（4GB）",en:"Raspberry Pi 5 (4GB)"},qty:1,low:500,high:600,kind:"public"},{name:{zh:"樹莓派攝像頭 Camera Module 3",en:"Raspberry Pi Camera Module 3"},qty:1,low:180,high:260,kind:"vendor"}],
+   totalLow:680,totalHigh:860},
+  {id:"glasses",title:{zh:"AI 翻譯／提詞智能眼鏡",en:"AI Translation & Teleprompter Glasses"},platform:{zh:"智能眼鏡",en:"Smart Glasses"},scene:{zh:"可穿戴",en:"Wearable"},ai:{zh:"多模態理解",en:"Multimodal"},
+   pitch:{zh:"眼鏡攝像頭看菜單／路牌，AI 即時翻譯投到鏡片顯示，出國旅行神器。核心套件待核實，整機合計不編價。",en:"The camera reads menus and street signs; AI projects live translation onto the lens. The core kit is TBD, so totals are not invented."},
+   bom:[{name:{zh:"智能眼鏡開發套件",en:"Smart Glasses Dev Kit"},qty:1,low:null,high:null,kind:"unverified"}],
+   totalLow:null,totalHigh:null}
+];
+
+var IDEAS = [
+  {title:{zh:"桌面 AI 小助手（會聽會說帶表情）",en:"Desktop AI Sidekick (voice + face)"},meta:{zh:"ESP32 · 大模型對話",en:"ESP32 · LLM chat"},low:81.38,high:140.5},
+  {title:{zh:"陽台 AI 認鳥相機",en:"Balcony AI Bird Camera"},meta:{zh:"ESP32-CAM · 視覺識別",en:"ESP32-CAM · Vision"},low:78.6,high:120.9},
+  {title:{zh:"樹莓派 5 本地 AI 家庭中樞",en:"Raspberry Pi 5 Local AI Hub"},meta:{zh:"樹莓派 · 本地大模型",en:"Raspberry Pi · Local LLM"},low:724.3,high:929.9},
+  {title:{zh:"M5Stack 桌面寵物機器人",en:"M5Stack Desktop Pet Robot"},meta:{zh:"M5Stack · 大模型對話",en:"M5Stack · LLM chat"},low:313.3,high:519.9}
+];
+var LAB_ITEMS = [
+  {zh:"LED 限流",en:"LED current limiting"},{zh:"舵機脈寬",en:"Servo pulse width"},{zh:"上拉下拉",en:"Pull-up / pull-down"},{zh:"按鍵去抖",en:"Button debounce"},
+  {zh:"PWM 調光",en:"PWM dimming"},{zh:"MOSFET 續流",en:"MOSFET flyback"},{zh:"H 橋驅動",en:"H-bridge drive"},{zh:"聖誕樹點燈",en:"Christmas tree lights"}
+];
+
+var STAGES = [
+  {zh:"創意",en:"Idea",code:"IDEA",title:{zh:"立項與拆解",en:"Scope & Decompose"},desc:{zh:"把一句話想法拆成功能需求（輸入／輸出／聯網／端側或雲端／供電／外殼），組 BOM 並算已計價合計與待核實項。",en:"Turn a one-line idea into functional requirements (I/O, connectivity, on-device or cloud, power, enclosure), assemble a BOM and total priced items separately from TBD items."},gate:{zh:"預算與 MVP 邊界確認後才進仿真",en:"Budget and MVP boundary confirmed before simulation"},out:{zh:"30 個原創點子 · 25 個整機 BOM 範例",en:"30 original ideas · 25 example builds"}},
+  {zh:"仿真",en:"Simulate",code:"SIMULATE",title:{zh:"買前先驗證",en:"Validate Before Buying"},desc:{zh:"iterx check/build/sim 跑通針腳與狀態機；Linux 板改用桌面端乾跑官方示例並明確標註未仿真。",en:"iterx check/build/sim validates pins and state machines; Linux boards are dry-run on desktop with examples and clearly marked as unsimulated."},gate:{zh:"仿真通過才進採購",en:"Simulation passes before sourcing"},out:{zh:"66 件文檔級 3D 模型 · 20 個動手實驗",en:"66 doc-backed 3D models · 20 lab experiments"}},
+  {zh:"採購",en:"Source",code:"SOURCE",title:{zh:"採購閘門",en:"Procurement Gate"},desc:{zh:"對照 1215 項價格冊組 BOM；認準規格陷阱，未仿真通過不下單，下單前覆核實時價格。",en:"Build the BOM against the 1,215-part price book; watch spec traps, never order before validation passes, and re-check live prices."},gate:{zh:"未仿真通過不下單 · 下單前覆核價格",en:"No order before validation · re-check prices at checkout"},out:{zh:"1195 項已計價 · 25 項淘寶實核 · 89 項 Amazon 美元價",en:"1,195 priced · 25 Taobao-verified · 89 Amazon USD prices"}},
+  {zh:"組裝",en:"Build",code:"BUILD",title:{zh:"組裝焊接",en:"Assembly & Soldering"},desc:{zh:"先測通斷與極性再上電；大電流、電機、水泵與主控分開供電並共地，外殼可 3D 列印。",en:"Check continuity and polarity before power-on; power motors, pumps and MCU separately with common ground; enclosures can be 3D printed."},gate:{zh:"極性與通斷確認後才上電",en:"Power on only after continuity and polarity checks"},out:{zh:"防呆檢查 · 接線與供電分離指引",en:"Fool-proof checks · wiring and power separation guide"}},
+  {zh:"成品",en:"Ship",code:"SHIP",title:{zh:"成品驗收",en:"Acceptance"},desc:{zh:"逐項驗收並記錄實測數據、照片與失敗項；未過項回填風險清單，再決定是否量產。",en:"Accept item by item with measured data, photos and failures; log misses back into the risk list before deciding on production."},gate:{zh:"逐項驗收記錄後才算成品",en:"Finished only after item-by-item records"},out:{zh:"驗收紀錄 · 風險回填 · 出貨拍照存檔",en:"Acceptance log · risk feedback · dispatch photo archive"}}
+];
+
+var STATIONS = [
+  {id:"design",zh:"設計工作站",en:"Design Studio",code:"ST-01",status:"run",order:"WO-1227-A",orderItem:{zh:"桌面 AI 小助手",en:"Desktop AI Sidekick"},base:{temp:24.5,rate:12,yield:99.2,load:78},desc:{zh:"工程師與 AI 協作拆解創意、核對 BOM 與五段工序。",en:"Engineers and AI decompose ideas, cross-check BOMs and the five-stage workflow."}},
+  {id:"iqc",zh:"來料檢驗",en:"Incoming Inspection",code:"ST-02",status:"run",order:"WO-1227-B",orderItem:{zh:"ESP32-S3 N16R8",en:"ESP32-S3 N16R8"},base:{temp:26.8,rate:86,yield:98.9,load:84},desc:{zh:"掃碼核對料號、抽檢外觀與尺寸；待核實零件只標記不編價。",en:"Scan part numbers and sample-check dimensions; unpriced parts are flagged, never guessed."}},
+  {id:"smt",zh:"SMT 貼片",en:"SMT Placement",code:"ST-03",status:"warn",order:"WO-1227-C",orderItem:{zh:"XIAO Sense 主板",en:"XIAO Sense mainboard"},base:{temp:41.2,rate:120,yield:97.6,load:91},desc:{zh:"高速貼片與回流焊；示範警報：供料器張力波動，已自動降速 8%。",en:"High-speed placement and reflow; demo alert: feeder tension drift, auto-throttled 8%."}},
+  {id:"assembly",zh:"組裝島",en:"Assembly Island",code:"ST-04",status:"run",order:"WO-1227-D",orderItem:{zh:"BirdNETMic 聽鳥站",en:"BirdNETMic"},base:{temp:27.4,rate:64,yield:98.4,load:82},desc:{zh:"手工焊接與外殼裝配，防靜電工位與扭矩紀錄。",en:"Manual soldering and enclosure assembly with ESD-safe stations and torque logs."}},
+  {id:"burnin",zh:"老化測試",en:"Burn-in Test",code:"ST-05",status:"warn",order:"WO-1227-E",orderItem:{zh:"小智桌面助手",en:"Xiaozhi Desktop Buddy"},base:{temp:38.6,rate:48,yield:96.8,load:73},desc:{zh:"連續通電與溫升測試；示範警報：3 號架溫度接近閾值。",en:"Continuous power and thermal soak; demo alert: rack 3 temperature near threshold."}},
+  {id:"dispatch",zh:"成品出貨",en:"Packing & Dispatch",code:"ST-06",status:"idle",order:"WO-1227-F",orderItem:{zh:"樹莓派 5 家庭中樞",en:"Pi 5 Home Hub"},base:{temp:23.1,rate:40,yield:99.5,load:46},desc:{zh:"包裝、貼標與出貨拍照存檔，等待下一批入庫。",en:"Packing, labelling and dispatch photo archive; waiting for the next batch."}}
+];
+
+/* ============================================================
+   2. I18N
+   ============================================================ */
+var I18N = {
+  zh:{
+    "skip":"跳到主要內容","nav.aria":"主導航","nav.catalog":"價格冊","nav.bom":"整機 BOM","nav.ideas":"創意庫","nav.lab":"實驗室","nav.tour":"參觀模式","rail.aria":"章節導覽",
+    "theme.aria":"主題","theme.light":"淺色","theme.dark":"深色","theme.system":"跟隨系統",
+    "hero.eyebrow":"FABHARBOR · 智造港 / PULSE LINE","hero.title1":"由一粒元器件，","hero.title2":"到一座智慧工廠。",
+    "hero.lede":"這是一條看得見的脈動產線：由 1215 項真實零件出發，經過五段工序、六個工位、一座透明工廠——向下滾動，像看一場展覽，由一粒元器件走到成品。",
+    "hero.ctaTour":"啟動 5 分鐘導覽","hero.ctaScroll":"開始滾動參觀",
+    "pipe.title":"五段流水線","pipe.hint":"點擊階段 · 逐步高亮","pipe.gate":"閘門","pipe.out":"產出",
+    "kpi.parts":"項零件","kpi.partsSub":"全部帶實拍圖","kpi.priced":"項已計價","kpi.pricedSub":"98.4% · 20 項待核實","kpi.amazon":"項 Amazon 已核","kpi.amazonSub":"核心 100 項美元價","kpi.threeD":"件文檔級 3D","kpi.threeDSub":"602 個模型索引","kpi.labs":"個動手實驗","kpi.labsSub":"6 個學習階段",
+    "hero.scroll":"向下滾動 · SCROLL TO EXPLORE",
+    "story.kicker":"THE PULSE LINE · 五段流水線","story.title1":"把一個念頭，","story.title2":"推到出貨閘門。",
+    "story.sub":"向下滾動，左側產線會跟著你的閱讀前進：創意、仿真、採購、組裝、成品。每個階段都有不可跳過的閘門，這就是 FabHarbor 的節奏。",
+    "twin.kicker":"DIGITAL TWIN · 脈動工廠","twin.title1":"六個工位，","twin.title2":"一條會呼吸的產線。",
+    "twin.sub":"滾動讓脈衝沿線前進，或直接點擊任一工位：狀態、溫度、產出、良率、稼動率與工單即時更新。所有即時數值皆為原型模擬，業務數據校準自 data/*.json。",
+    "twin.live":"模擬即時","status.run":"運行中","status.warn":"注意","status.idle":"待機",
+    "m.temp":"溫度 TEMP","m.rate":"產出 RATE","m.yield":"良率 YIELD","m.load":"稼動 LOAD","m.unitRate":"件/時",
+    "sd.workorder":"當前工單","sd.view":"在脈動線上查看","sd.prev":"上一工位","sd.next":"下一工位",
+    "cat.kicker":"PARTS PRICE BOOK","cat.title1":"價格冊，","cat.title2":"一粒一粒看清楚。",
+    "cat.sub":"由 data/parts.json 抽取 12 件真實零件（全庫 1215 項）。雙重篩選、卡片／列表切換；已實核、公開參考、廠商標價與待核實一目了然，待核實不編價。",
+    "cat.cardView":"卡片","cat.listView":"列表","cat.sourceNote":"來源：data/parts.json · 核價日期 2026-12-22 / 2026-12-23",
+    "cat.note":"待核實不編價：priceLow=null 的零件只標「待核實」，不猜測價格；其餘為公開參考價或實核價，價格會變動，以購買時為準。",
+    "cat.fCat":"分類","cat.fStatus":"狀態","cat.all":"全部","cat.statusAll":"全部狀態","cat.dev":"開發板","cat.sensor":"傳感","cat.actuator":"驅動執行","cat.display":"顯示","cat.power":"電源",
+    "kind.taobao":"淘寶實核價","kind.public":"公開參考價","kind.vendor":"廠商標價","kind.unverified":"價格待核實",
+    "part.verified":"已實核","part.ref":"參考價","part.tbd":"待核實","part.amazon":"Amazon 核心 100",
+    "cat.result":"顯示 {n} / 12 件樣本 · 全庫 1215 項零件（1195 項已計價）","cat.empty":"沒有符合篩選條件的零件。","cat.reset":"重設篩選",
+    "bom.kicker":"WHOLE-MACHINE BOM","bom.title1":"整機 BOM，","bom.title2":"合計只算已計價項。",
+    "bom.sub":"由 data/projects.json 抽取 4 個真實整機範例，逐項列出 BOM；切換上方專案即可查看合計、已計價與待核實項。",
+    "bom.total":"BOM 合計（已計價項）","bom.priced":"已計價零件","bom.unpriced":"待核實項","bom.currency":"CNY · 未計運費","bom.tbd":"待核實",
+    "bom.part":"零件","bom.qty":"數量","bom.price":"單價區間","bom.status":"狀態",
+    "bom.note":"合計只算已計價項，待核實項未計入、不編價。",
+    "duo.kicker":"IDEAS & HANDS-ON LAB","duo.title1":"展覽的下一站：","duo.title2":"創意與實驗。",
+    "ideas.title":"創意庫","ideas.unit":"個點子","ideas.desc":"每個點子自帶五段工序、BOM 估算、風險清單與評分。","ideas.note":"另有 63 個外部開源專案索引，由 data/ideas.json 校準。",
+    "lab.title":"動手實驗室","lab.unit":"個實驗","lab.desc":"20 個互動電子小實驗，分 6 個階段：改一個變量，數字與 3D 一起變。",
+    "lab.note":"LED 限流、舵機脈寬、上拉下拉、去抖、PWM、MOSFET 續流、H 橋、聖誕樹點燈——在模擬器裡弄壞，不花錢。",
+    "foot.tagline":"由一粒元器件，到一座智慧工廠。","foot.proto":"方案 C「脈動產線 Pulse Line」互動原型 · 單文件離線可跑 · 色板沿用原站 CSS 變數",
+    "foot.disclaimer":"數據校準自本倉 data/parts.json（1215 項 · 1195 已計價 · 25 淘寶實核 · 89 核心 Amazon 已核）、data/projects.json（25 整機範例 / 63 外部專案）、data/ideas.json（30 點子）、data/models.json（66 件文檔級 3D / 602 索引）與 lab.html（20 實驗）。粒子、脈衝、即時指標與工位狀態為原型模擬演示，不代表真實工廠運行。",
+    "tour.badge":"脈動產線導覽 · PULSE LINE TOUR","tour.prev":"上一站","tour.next":"下一站","tour.pause":"暫停","tour.play":"繼續","tour.exit":"結束導覽","tour.done":"完成導覽","tour.doneToast":"導覽完成 · 感謝參觀 FabHarbor 智造港","tour.step":"第 {n} / {total} 站",
+    "rail.00":"首頁","rail.01":"五段流水線","rail.02":"數位孿生","rail.03":"價格冊","rail.04":"整機 BOM","rail.05":"創意庫 / 實驗室"
+  },
+  en:{
+    "skip":"Skip to main content","nav.aria":"Main navigation","nav.catalog":"Price Book","nav.bom":"Machine BOM","nav.ideas":"Ideas","nav.lab":"Lab","nav.tour":"Tour Mode","rail.aria":"Chapter navigation",
+    "theme.aria":"Theme","theme.light":"Light","theme.dark":"Dark","theme.system":"System",
+    "hero.eyebrow":"FABHARBOR / PULSE LINE","hero.title1":"From a single component,","hero.title2":"to a smart factory.",
+    "hero.lede":"A pulse line you can see: starting from 1,215 real parts, through five stages, six stations and one transparent factory. Scroll down like an exhibition — from a single component to a finished build.",
+    "hero.ctaTour":"Start 5-min tour","hero.ctaScroll":"Start scrolling",
+    "pipe.title":"Five-stage pipeline","pipe.hint":"Click a stage · step highlight","pipe.gate":"Gate","pipe.out":"Output",
+    "kpi.parts":"parts","kpi.partsSub":"all with real photos","kpi.priced":"priced","kpi.pricedSub":"98.4% · 20 TBD","kpi.amazon":"Amazon checked","kpi.amazonSub":"core 100 in USD","kpi.threeD":"doc-backed 3D","kpi.threeDSub":"602 models indexed","kpi.labs":"hands-on labs","kpi.labsSub":"6 learning stages",
+    "hero.scroll":"SCROLL TO EXPLORE",
+    "story.kicker":"THE PULSE LINE · FIVE STAGES","story.title1":"Push an idea","story.title2":"all the way to dispatch.",
+    "story.sub":"Scroll down and the line on the left follows your reading: idea, simulate, source, build, ship. Every stage has a gate you cannot skip — that is the FabHarbor rhythm.",
+    "twin.kicker":"DIGITAL TWIN · THE PULSE FACTORY","twin.title1":"Six stations,","twin.title2":"one breathing line.",
+    "twin.sub":"Scroll to move the pulse along the line, or click any station directly: status, temperature, throughput, yield, utilisation and work order update live. All live values are simulated; business data is calibrated from data/*.json.",
+    "twin.live":"SIMULATED LIVE","status.run":"Running","status.warn":"Watch","status.idle":"Idle",
+    "m.temp":"TEMP","m.rate":"OUTPUT","m.yield":"YIELD","m.load":"LOAD","m.unitRate":"u/h",
+    "sd.workorder":"Current order","sd.view":"View on the pulse line","sd.prev":"Previous","sd.next":"Next",
+    "cat.kicker":"PARTS PRICE BOOK","cat.title1":"The price book,","cat.title2":"part by part.",
+    "cat.sub":"12 real parts sampled from data/parts.json (1,215 in total). Combine filters and switch card/list view; verified, public reference, vendor price and TBD are clear at a glance — TBD is never invented.",
+    "cat.cardView":"Cards","cat.listView":"List","cat.sourceNote":"Source: data/parts.json · price check dates 2026-12-22 / 2026-12-23",
+    "cat.note":"Unpriced means unpriced: parts with priceLow=null are marked TBD and never guessed. Others are public references or verified prices; prices change — confirm before purchase.",
+    "cat.fCat":"Category","cat.fStatus":"Status","cat.all":"All","cat.statusAll":"All statuses","cat.dev":"Dev boards","cat.sensor":"Sensors","cat.actuator":"Actuators","cat.display":"Displays","cat.power":"Power",
+    "kind.taobao":"Taobao verified","kind.public":"Public reference","kind.vendor":"Vendor list price","kind.unverified":"Price TBD",
+    "part.verified":"Verified","part.ref":"Reference","part.tbd":"TBD","part.amazon":"Amazon core 100",
+    "cat.result":"Showing {n} / 12 sampled parts · 1,215 parts in the full library (1,195 priced)","cat.empty":"No parts match the current filters.","cat.reset":"Reset filters",
+    "bom.kicker":"WHOLE-MACHINE BOM","bom.title1":"Whole-machine BOMs,","bom.title2":"totalling priced items only.",
+    "bom.sub":"4 real example builds from data/projects.json with itemised BOMs; switch projects above to see totals, priced items and TBD items.",
+    "bom.total":"BOM TOTAL (PRICED ITEMS)","bom.priced":"Priced parts","bom.unpriced":"TBD items","bom.currency":"CNY · shipping excluded","bom.tbd":"TBD",
+    "bom.part":"Part","bom.qty":"Qty","bom.price":"Unit price","bom.status":"Status",
+    "bom.note":"Totals count priced items only; TBD items are excluded and never priced.",
+    "duo.kicker":"IDEAS & HANDS-ON LAB","duo.title1":"Next stop:","duo.title2":"ideas and experiments.",
+    "ideas.title":"Idea Library","ideas.unit":"ideas","ideas.desc":"Every idea comes with five stages, a BOM estimate, risks and scores.","ideas.note":"Plus 63 external open-source project references, calibrated from data/ideas.json.",
+    "lab.title":"Hands-on Lab","lab.unit":"labs","lab.desc":"20 interactive electronics mini-labs across 6 stages: change a variable and numbers plus 3D move together.",
+    "lab.note":"LED current limiting, servo pulse width, pull-up/down, debounce, PWM, MOSFET flyback, H-bridge, Christmas tree lights — break them in the simulator for free.",
+    "foot.tagline":"From a single component to a smart factory.","foot.proto":"Scheme C “Pulse Line” interactive prototype · single-file, offline · palette inherited from the original site's CSS variables",
+    "foot.disclaimer":"Data calibrated from this repo: data/parts.json (1,215 parts · 1,195 priced · 25 Taobao-verified · 89 core Amazon checked), data/projects.json (25 example builds / 63 external projects), data/ideas.json (30 ideas), data/models.json (66 doc-backed 3D / 602 indexed) and lab.html (20 labs). Particles, pulses, live metrics and station status are simulated for this prototype and do not represent a real factory.",
+    "tour.badge":"PULSE LINE TOUR","tour.prev":"Previous","tour.next":"Next","tour.pause":"Pause","tour.play":"Resume","tour.exit":"Exit tour","tour.done":"Finish","tour.doneToast":"Tour complete · Thank you for visiting FabHarbor","tour.step":"Stop {n} / {total}",
+    "rail.00":"Home","rail.01":"Five stages","rail.02":"Digital Twin","rail.03":"Price Book","rail.04":"Machine BOM","rail.05":"Ideas / Lab"
+  }
+};
+var lang = "zh";
+try{ lang = localStorage.getItem("fh-c-lang") || "zh"; if(lang!=="zh" && lang!=="en") lang="zh"; }catch(e){}
+function t(k,vars){ var s=(I18N[lang]&&I18N[lang][k])||I18N.zh[k]||k; if(vars){ for(var v in vars){ s=s.replace("{"+v+"}",vars[v]); } } return s; }
+function L(obj){ return obj ? (obj[lang] || obj.zh || obj.en || "") : ""; }
+function $(s,root){ return (root||document).querySelector(s); }
+function $$(s,root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+function fmt(n){ if(n===null||n===undefined) return "—"; return (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2}); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];}); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function pad2(n){ return n<10 ? "0"+n : ""+n; }
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]noanim=1/.test(location.search);
+var state = { cat:"all", status:"all", view:"card", stage:0, station:0, project:"birdnet" };
+
+var ICONS = {
+  dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>',
+  sensor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg>',
+  actuator:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="8"/></svg>',
+  display:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M6.5 9h5M6.5 12h9"/></svg>',
+  power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4M14.5 10v4"/></svg>'
+};
+
+/* ============================================================
+   3. THEME
+   ============================================================ */
+var mq = window.matchMedia("(prefers-color-scheme: dark)");
+var palette = {accent:"#2dd4bf", blue:"#93c5fd", amber:"#fbbf24", light:false};
+function refreshPalette(){
+  var cs = getComputedStyle(document.documentElement);
+  palette.accent = (cs.getPropertyValue("--accent")||"#2dd4bf").trim();
+  palette.blue = (cs.getPropertyValue("--blue")||"#93c5fd").trim();
+  palette.amber = (cs.getPropertyValue("--amber")||"#fbbf24").trim();
+  palette.light = document.documentElement.dataset.theme === "light";
+}
+function hexToRgb(hex){
+  hex = hex.replace("#","");
+  if(hex.length===3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+  var n = parseInt(hex,16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function rgba(hex,a){ var c=hexToRgb(hex); return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")"; }
+function applyTheme(pref){
+  if(pref!=="light" && pref!=="dark" && pref!=="system") pref="dark";
+  var dark = pref==="dark" || (pref==="system" && mq.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themePref = pref;
+  $$("[data-theme-btn]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.themeBtn===pref)); });
+  try{ localStorage.setItem("fh-c-theme", pref); }catch(e){}
+  refreshPalette();
+}
+$$("[data-theme-btn]").forEach(function(b){ b.addEventListener("click", function(){ applyTheme(b.dataset.themeBtn); }); });
+if(mq.addEventListener){ mq.addEventListener("change", function(){ if(document.documentElement.dataset.themePref==="system") applyTheme("system"); }); }
+refreshPalette();
+applyTheme(document.documentElement.dataset.themePref || "dark");
+
+/* ============================================================
+   4. LANGUAGE
+   ============================================================ */
+var langBtn = $("#langBtn");
+function applyLang(){
+  document.documentElement.lang = lang==="zh" ? "zh-Hant" : "en";
+  $$("[data-i18n]").forEach(function(el){ el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  langBtn.textContent = lang==="zh" ? "EN" : "繁中";
+  langBtn.setAttribute("aria-label", lang==="zh" ? "Switch to English" : "切換為繁體中文");
+  renderAll();
+  if(tour.active) renderTourStep();
+}
+langBtn.addEventListener("click", function(){
+  lang = lang==="zh" ? "en" : "zh";
+  try{ localStorage.setItem("fh-c-lang", lang); }catch(e){}
+  applyLang();
+});
+
+/* ============================================================
+   5. COUNTERS / REVEAL
+   ============================================================ */
+function animateCount(el){
+  var target = parseInt(el.dataset.count,10) || 0;
+  if(reduceMotion || navigator.webdriver){ el.textContent = target.toLocaleString("en-US"); return; }
+  var start = null, dur = 1300;
+  function step(ts){
+    if(!start) start = ts;
+    var p = Math.min(1,(ts-start)/dur);
+    var e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*e).toLocaleString("en-US");
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var countersDone = false;
+function runCounters(){
+  if(countersDone) return; countersDone = true;
+  $$("[data-count]").forEach(function(el,i){ setTimeout(function(){ animateCount(el); }, i*90); });
+}
+setTimeout(runCounters, 350);
+function initReveal(){
+  if(!("IntersectionObserver" in window) || reduceMotion){ $$(".reveal").forEach(function(el){ el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ io.observe(el); });
+}
+
+/* ============================================================
+   6. HERO PIPELINE + STORY
+   ============================================================ */
+function renderStageTrack(){
+  $("#stageTrack").innerHTML = STAGES.map(function(s,i){
+    return '<button type="button" class="stage-node" data-stage="'+i+'" aria-pressed="'+(i===state.stage)+'">'+
+      '<span class="no">0'+(i+1)+'</span><span class="nm">'+esc(L({zh:s.zh,en:s.en}))+'</span><span class="en">'+esc(s.code)+'</span><span class="bar"></span></button>';
+  }).join("");
+  $$("#stageTrack [data-stage]").forEach(function(b){
+    b.addEventListener("click", function(){ setStage(parseInt(b.dataset.stage,10)); });
+  });
+}
+function renderHeroStageDetail(){
+  var i = state.stage, s = STAGES[i];
+  $("#stageDetail").innerHTML =
+    '<div class="hd-title"><h3>'+esc(L(s.title))+'</h3><span class="code">0'+(i+1)+' · '+esc(s.code)+'</span></div>'+
+    '<p>'+esc(L(s.desc))+'</p>'+
+    '<div class="hd-meta"><span><b>'+esc(t("pipe.gate"))+'</b><span class="gate">'+esc(L(s.gate))+'</span></span>'+
+    '<span><b>'+esc(t("pipe.out"))+'</b><span class="out">'+esc(L(s.out))+'</span></span></div>';
+}
+function renderStorySteps(){
+  $("#storySteps").innerHTML = STAGES.map(function(s,i){
+    return '<article class="story-step'+(i===state.stage?' is-active':'')+'" data-story-step="'+i+'">'+
+      '<div class="st-no">STEP 0'+(i+1)+' · '+esc(s.code)+'</div>'+
+      '<h3>'+esc(L({zh:s.zh,en:s.en}))+'<em>'+esc(lang==="zh"?s.en:s.zh)+'</em></h3>'+
+      '<p>'+esc(L(s.desc))+'</p>'+
+      '<div class="meta"><span><b>'+esc(t("pipe.gate"))+'</b><span class="gate">'+esc(L(s.gate))+'</span></span>'+
+      '<span><b>'+esc(t("pipe.out"))+'</b><span class="out">'+esc(L(s.out))+'</span></span></div></article>';
+  }).join("");
+}
+function renderStoryNodes(){
+  var g = $("#storyNodes");
+  var xs = [38, 154, 270, 386, 502];
+  g.innerHTML = STAGES.map(function(s,i){
+    var on = i===state.stage;
+    return '<g class="snode'+(on?' is-active':'')+'" data-story-node="'+i+'" tabindex="0" role="button" aria-label="'+esc(L({zh:s.zh,en:s.en}))+'">'+
+      '<circle cx="'+xs[i]+'" cy="60" r="17"/>'+
+      '<text class="snum" x="'+xs[i]+'" y="64" text-anchor="middle">0'+(i+1)+'</text>'+
+      '<text x="'+xs[i]+'" y="98" text-anchor="middle">'+esc(L({zh:s.zh,en:s.en}))+'</text></g>';
+  }).join("");
+  $$("#storyNodes [data-story-node]").forEach(function(n){
+    n.addEventListener("click", function(){ goStageStep(parseInt(n.dataset.storyNode,10)); });
+    n.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); goStageStep(parseInt(n.dataset.storyNode,10)); } });
+  });
+}
+function renderStoryNow(){
+  var i = state.stage, s = STAGES[i];
+  $("#storyNow").innerHTML =
+    '<div class="sn-no">STEP 0'+(i+1)+' / 05 · '+esc(s.code)+'</div>'+
+    '<h3>'+esc(L(s.title))+'<small>'+esc(L({zh:s.zh,en:s.en}))+'</small></h3>'+
+    '<p>'+esc(L(s.desc))+'</p>'+
+    '<div class="row"><span class="k">'+esc(t("pipe.gate"))+'</span><span class="v gate">'+esc(L(s.gate))+'</span></div>'+
+    '<div class="row"><span class="k">'+esc(t("pipe.out"))+'</span><span class="v">'+esc(L(s.out))+'</span></div>';
+}
+function goStageStep(i){
+  var step = document.querySelector('[data-story-step="'+i+'"]');
+  if(step) step.scrollIntoView({behavior: reduceMotion?"auto":"smooth", block:"center"});
+  setStage(i);
+}
+function setStage(i, fromScroll){
+  state.stage = ((i%STAGES.length)+STAGES.length)%STAGES.length;
+  $$("#stageTrack [data-stage]").forEach(function(b){ b.setAttribute("aria-pressed", String(parseInt(b.dataset.stage,10)===state.stage)); });
+  $$("[data-story-step]").forEach(function(el){ el.classList.toggle("is-active", parseInt(el.dataset.storyStep,10)===state.stage); });
+  $$("#storyNodes [data-story-node]").forEach(function(el){ el.classList.toggle("is-active", parseInt(el.dataset.storyNode,10)===state.stage); });
+  renderHeroStageDetail();
+  renderStoryNow();
+  if(!fromScroll && storyObserverEnabled){ /* click already handled */ }
+}
+
+/* ============================================================
+   7. DIGITAL TWIN (snake pulse line)
+   ============================================================ */
+var live = STATIONS.map(function(s){ return {temp:s.base.temp, rate:s.base.rate, yield:s.base.yield, load:s.base.load, hist:[]}; });
+live.forEach(function(l){ for(var i=0;i<30;i++) l.hist.push(l.load + Math.sin(i*0.6)*4 + (Math.random()*3-1.5)); });
+var twinPathEl, twinProgEl, twinLen = 0, twinNodePts = [], twinPulses = [];
+
+function snakePath(pts){
+  var d = "M"+pts[0][0]+" "+pts[0][1];
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i], b=pts[i+1], mx=(a[0]+b[0])/2;
+    d += " C"+mx+" "+a[1]+" "+mx+" "+b[1]+" "+b[0]+" "+b[1];
+  }
+  return d;
+}
+function initTwinSvg(){
+  var pts = [[172,66],[468,110],[172,192],[468,236],[172,318],[468,366]];
+  var d = snakePath(pts);
+  twinPathEl = $("#twinPath");
+  twinProgEl = $("#twinProgress");
+  twinPathEl.setAttribute("d", d);
+  twinProgEl.setAttribute("d", d);
+  twinLen = twinPathEl.getTotalLength();
+  twinProgEl.style.strokeDasharray = twinLen;
+  // place nodes evenly along path (approx endpoints of each segment)
+  twinNodePts = [];
+  for(var i=0;i<STATIONS.length;i++){
+    var p = twinPathEl.getPointAtLength((i/(STATIONS.length-1))*twinLen);
+    twinNodePts.push({x:p.x, y:p.y, side: i%2===0 ? "left" : "right"});
+  }
+  renderTwinNodes();
+}
+function renderTwinNodes(){
+  var g = $("#twinNodes");
+  g.innerHTML = STATIONS.map(function(s,i){
+    var p = twinNodePts[i]; if(!p) return "";
+    var on = i===state.station;
+    var label = L({zh:s.zh,en:s.en});
+    var shortLabel = lang==="zh" ? label : (label.length>17 ? label.replace("Incoming ","").replace("Packing & ","") : label);
+    var lx = p.side==="left" ? p.x-36 : p.x+36;
+    var anchor = p.side==="left" ? "end" : "start";
+    var statusColor = s.status==="warn" ? "var(--amber)" : s.status==="idle" ? "var(--muted)" : "var(--accent)";
+    return '<g class="twin-node'+(on?' is-active':'')+'" data-twin-node="'+i+'" tabindex="0" role="button" aria-label="'+esc(label)+'">'+
+      '<circle class="npulse" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="23"/>'+
+      '<circle class="ring-bg" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="21"/>'+
+      '<circle class="core" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="15"/>'+
+      '<text class="nnum" x="'+p.x.toFixed(1)+'" y="'+(p.y+4).toFixed(1)+'" text-anchor="middle">0'+(i+1)+'</text>'+
+      '<circle cx="'+(p.x + (p.side==="left"?15:-15)).toFixed(1)+'" cy="'+(p.y-15).toFixed(1)+'" r="4" fill="'+statusColor+'" stroke="var(--surface)" stroke-width="1.8"/>'+
+      '<text class="nlabel" x="'+lx.toFixed(1)+'" y="'+(p.y-1).toFixed(1)+'" text-anchor="'+anchor+'">'+esc(shortLabel)+'</text>'+
+      '<text class="nsub" x="'+lx.toFixed(1)+'" y="'+(p.y+12).toFixed(1)+'" text-anchor="'+anchor+'">'+esc(s.code)+' · '+esc(L(s.orderItem))+'</text>'+
+      '</g>';
+  }).join("");
+  $$("#twinNodes [data-twin-node]").forEach(function(n){
+    n.addEventListener("click", function(){ selectStation(parseInt(n.dataset.twinNode,10)); });
+    n.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); selectStation(parseInt(n.dataset.twinNode,10)); } });
+  });
+}
+function renderTwinSteps(){
+  $("#twinSteps").innerHTML = STATIONS.map(function(s,i){
+    var stLabel = s.status==="warn" ? t("status.warn") : s.status==="idle" ? t("status.idle") : t("status.run");
+    return '<article class="twin-step'+(i===state.station?' is-active':'')+'" data-twin-step="'+i+'">'+
+      '<div class="ts-code">'+esc(s.code)+' · '+esc(lang==="zh"?"工位":"STATION")+' 0'+(i+1)+'</div>'+
+      '<div class="ts-top"><h3>'+esc(L({zh:s.zh,en:s.en}))+'</h3><span class="pill '+s.status+'">'+esc(stLabel)+'</span></div>'+
+      '<span class="en">'+esc(lang==="zh"?s.en:s.zh)+'</span>'+
+      '<p>'+esc(L(s.desc))+'</p>'+
+      '<button type="button" class="go" data-twin-go="'+i+'">'+esc(t("sd.view"))+' →</button></article>';
+  }).join("");
+  $$("[data-twin-go]").forEach(function(b){ b.addEventListener("click", function(){ selectStation(parseInt(b.dataset.twinGo,10)); }); });
+}
+function sparkPath(hist){
+  var w=92,h=28,min=40,max=100;
+  var pts = hist.map(function(v,i){ var x=(i/(hist.length-1))*w; var y=h-((clamp(v,min,max)-min)/(max-min))*h; return x.toFixed(1)+","+y.toFixed(1); });
+  return "M"+pts.join(" L");
+}
+function renderStationDetail(){
+  var i = state.station, s = STATIONS[i], l = live[i];
+  var stLabel = s.status==="warn" ? t("status.warn") : s.status==="idle" ? t("status.idle") : t("status.run");
+  var p = sparkPath(l.hist);
+  $("#stationDetail").innerHTML =
+    '<div class="sd-head"><div><div class="code">'+esc(s.code)+' · '+esc(lang==="zh"?"工位明細":"STATION DETAIL")+'</div>'+
+      '<h3>'+esc(L({zh:s.zh,en:s.en}))+'</h3><div class="en">'+esc(lang==="zh"?s.en:s.zh)+'</div></div>'+
+      '<span class="pill '+s.status+'">'+esc(stLabel)+'</span></div>'+
+    '<p class="sd-desc">'+esc(L(s.desc))+'</p>'+
+    '<div class="sd-metrics">'+
+      '<div class="sd-metric"><span>'+esc(t("m.temp"))+'</span><b><span data-live="temp">'+l.temp.toFixed(1)+'</span><small>°C</small></b></div>'+
+      '<div class="sd-metric"><span>'+esc(t("m.rate"))+'</span><b><span data-live="rate">'+Math.round(l.rate)+'</span><small>'+esc(t("m.unitRate"))+'</small></b></div>'+
+      '<div class="sd-metric"><span>'+esc(t("m.yield"))+'</span><b><span data-live="yield">'+l.yield.toFixed(1)+'</span><small>%</small></b></div>'+
+      '<div class="sd-metric"><span>'+esc(t("m.load"))+'</span><b><span data-live="load">'+Math.round(l.load)+'</span><small>%</small></b></div>'+
+    '</div>'+
+    '<div class="sd-bottom">'+
+      '<svg class="sd-spark" viewBox="0 0 92 28" preserveAspectRatio="none" aria-hidden="true"><path class="sp-area" d="'+p+' L92,28 L0,28 Z" fill="var(--accent)" opacity=".12"/><path class="sp-line" d="'+p+'" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'+
+      '<div class="sd-order"><span>'+esc(t("sd.workorder"))+'</span><b>'+esc(s.order)+' · '+esc(L(s.orderItem))+'</b></div>'+
+      '<div class="sd-nav"><button type="button" id="stPrev">←</button><button type="button" id="stNext">→</button></div>'+
+    '</div>';
+  $("#stPrev").addEventListener("click", function(){ selectStation((state.station+STATIONS.length-1)%STATIONS.length); });
+  $("#stNext").addEventListener("click", function(){ selectStation((state.station+1)%STATIONS.length); });
+}
+function updateProgressPath(){
+  if(!twinPathEl || !twinLen) return;
+  var frac = state.station/(STATIONS.length-1);
+  twinProgEl.style.strokeDashoffset = String(twinLen * (1 - frac));
+}
+function selectStation(i, fromScroll){
+  state.station = ((i%STATIONS.length)+STATIONS.length)%STATIONS.length;
+  $$("[data-twin-step]").forEach(function(el){ el.classList.toggle("is-active", parseInt(el.dataset.twinStep,10)===state.station); });
+  $$("#twinNodes [data-twin-node]").forEach(function(el){ el.classList.toggle("is-active", parseInt(el.dataset.twinNode,10)===state.station); });
+  updateProgressPath();
+  renderStationDetail();
+}
+function updateLive(){
+  for(var i=0;i<STATIONS.length;i++){
+    var l=live[i], b=STATIONS[i].base;
+    l.temp = clamp(l.temp + (Math.random()-0.5)*0.9, b.temp-2.2, b.temp+2.2);
+    l.rate = clamp(l.rate + (Math.random()-0.5)*7, b.rate*0.86, b.rate*1.14);
+    l.yield = clamp(l.yield + (Math.random()-0.5)*0.35, b.yield-0.9, Math.min(99.9,b.yield+0.6));
+    l.load = clamp(l.load + (Math.random()-0.5)*4.5, b.load-9, Math.min(98,b.load+7));
+    l.hist.push(l.load); if(l.hist.length>30) l.hist.shift();
+  }
+  var cur = live[state.station];
+  $$("[data-live]").forEach(function(el){
+    var k = el.dataset.live;
+    if(k==="temp") el.textContent = cur.temp.toFixed(1);
+    else if(k==="rate") el.textContent = Math.round(cur.rate);
+    else if(k==="yield") el.textContent = cur.yield.toFixed(1);
+    else if(k==="load") el.textContent = Math.round(cur.load);
+  });
+  var p = sparkPath(cur.hist);
+  var a = $(".sp-area"), ln = $(".sp-line");
+  if(a) a.setAttribute("d", p+" L92,28 L0,28 Z");
+  if(ln) ln.setAttribute("d", p);
+}
+setInterval(updateLive, 1800);
+
+/* ============================================================
+   8. CATALOG
+   ============================================================ */
+var CATS = ["all","dev","sensor","actuator","display","power"];
+var STATUSES = ["all","taobao","public","vendor","unverified"];
+function partPriceHTML(p){
+  if(p.low===null) return '<div class="part-price tbd">'+esc(t("kind.unverified"))+'</div>';
+  var same = p.low===p.high;
+  return '<div class="part-price">¥'+(same?fmt(p.low):fmt(p.low)+"–"+fmt(p.high))+'</div>';
+}
+function partAmz(p){
+  if(!p.amazon) return "";
+  var same = p.amazon.low===p.amazon.high;
+  return '<div class="part-amz"><b>'+esc(t("part.amazon"))+'</b> · US$'+(same?fmt(p.amazon.low):fmt(p.amazon.low)+"–"+fmt(p.amazon.high))+'</div>';
+}
+function renderCatalog(){
+  var catCounts={}, stCounts={};
+  PARTS.forEach(function(p){ catCounts[p.cat]=(catCounts[p.cat]||0)+1; stCounts[p.kind]=(stCounts[p.kind]||0)+1; });
+  $("#catChips").innerHTML = '<span class="glabel">'+esc(t("cat.fCat"))+'</span>'+CATS.map(function(c){
+    var label = c==="all"?t("cat.all"):t("cat."+c);
+    var cnt = c==="all"?PARTS.length:(catCounts[c]||0);
+    return '<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(state.cat===c)+'">'+esc(label)+'<span class="cnt">'+cnt+'</span></button>';
+  }).join("");
+  $("#statusChips").innerHTML = '<span class="glabel">'+esc(t("cat.fStatus"))+'</span>'+STATUSES.map(function(s){
+    var label = s==="all"?t("cat.statusAll"):t("kind."+s);
+    var cnt = s==="all"?PARTS.length:(stCounts[s]||0);
+    return '<button type="button" class="chip" data-status="'+s+'" aria-pressed="'+(state.status===s)+'">'+esc(label)+'<span class="cnt">'+cnt+'</span></button>';
+  }).join("");
+  $$("#catChips [data-cat]").forEach(function(b){ b.addEventListener("click", function(){ state.cat=b.dataset.cat; renderCatalog(); }); });
+  $$("#statusChips [data-status]").forEach(function(b){ b.addEventListener("click", function(){ state.status=b.dataset.status; renderCatalog(); }); });
+  $$("[data-view]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.view===state.view)); });
+  var list = PARTS.filter(function(p){ return (state.cat==="all"||p.cat===state.cat) && (state.status==="all"||p.kind===state.status); });
+  $("#resultCount").innerHTML = t("cat.result",{n:list.length});
+  var grid = $("#partsGrid");
+  grid.classList.toggle("is-list", state.view==="list");
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><div>'+esc(t("cat.empty"))+'</div><button type="button" id="emptyReset">'+esc(t("cat.reset"))+'</button></div>';
+    $("#emptyReset").addEventListener("click", function(){ state.cat="all"; state.status="all"; renderCatalog(); });
+    return;
+  }
+  grid.innerHTML = list.map(function(p){
+    var kindLabel = t("kind."+p.kind);
+    var ver = p.kind==="unverified" ? '<span class="part-verified no">'+esc(t("part.tbd"))+'</span>' : p.verified ? '<span class="part-verified">✓ '+esc(t("part.verified"))+'</span>' : '<span class="part-verified no">'+esc(t("part.ref"))+'</span>';
+    return '<article class="part-card" data-part="'+p.id+'" tabindex="0">'+
+      '<div class="part-top"><div class="part-ico" aria-hidden="true">'+ICONS[p.cat]+'</div><div><div class="part-name">'+esc(L(p.name))+'</div></div></div>'+
+      '<div class="part-spec">'+esc(L(p.spec))+'</div>'+
+      '<div class="part-tags"><span class="part-cat">'+esc(t("cat."+p.cat))+'</span><span class="pill '+p.kind+'">'+esc(kindLabel)+'</span></div>'+
+      '<div class="part-price-row"><div>'+partPriceHTML(p)+partAmz(p)+'</div>'+ver+'</div>'+
+    '</article>';
+  }).join("");
+}
+$$("[data-view]").forEach(function(b){ b.addEventListener("click", function(){ state.view=b.dataset.view; renderCatalog(); }); });
+
+/* ============================================================
+   9. BOM
+   ============================================================ */
+function renderBOM(){
+  $("#bomTabs").innerHTML = PROJECTS.map(function(p,i){
+    var total = p.totalLow===null ? t("bom.tbd") : "¥"+fmt(p.totalLow)+"–"+fmt(p.totalHigh);
+    return '<button type="button" class="bom-tab" data-project="'+p.id+'" role="tab" aria-pressed="'+(p.id===state.project)+'">'+
+      '<span class="bt-no">0'+(i+1)+' · '+esc(L(p.platform))+'</span>'+
+      '<span class="bt-title">'+esc(L(p.title))+'</span>'+
+      '<span class="bt-total'+(p.totalLow===null?" tbd":"")+'">'+esc(total)+'</span></button>';
+  }).join("");
+  $$("#bomTabs [data-project]").forEach(function(b){ b.addEventListener("click", function(){ state.project=b.dataset.project; renderBOM(); }); });
+  var p = PROJECTS.filter(function(x){ return x.id===state.project; })[0] || PROJECTS[0];
+  var pricedCount = p.bom.filter(function(x){ return x.low!==null; }).length;
+  var unpricedCount = p.bom.length - pricedCount;
+  var totalLabel = p.totalLow===null ? t("bom.tbd") : "¥"+fmt(p.totalLow)+"–"+fmt(p.totalHigh);
+  var rows = p.bom.map(function(b){
+    var price = b.low===null ? '<span class="tbd">'+esc(t("bom.tbd"))+'</span>' : "¥"+(b.low===b.high?fmt(b.low):fmt(b.low)+"–"+fmt(b.high));
+    return '<tr><td>'+esc(L(b.name))+'</td><td class="c num">'+b.qty+'</td><td class="r num">'+price+'</td><td class="r"><span class="pill '+b.kind+'">'+esc(t("kind."+b.kind))+'</span></td></tr>';
+  }).join("");
+  $("#bomPanel").innerHTML =
+    '<div class="bom-sum">'+
+      '<div class="tags"><span class="tag-sm accent">'+esc(L(p.platform))+'</span><span class="tag-sm">'+esc(L(p.scene))+'</span><span class="tag-sm">'+esc(L(p.ai))+'</span></div>'+
+      '<h3>'+esc(L(p.title))+'</h3><p class="pitch">'+esc(L(p.pitch))+'</p>'+
+      '<div class="bom-big-label">'+esc(t("bom.total"))+'</div>'+
+      '<div class="bom-big'+(p.totalLow===null?" tbd":"")+'">'+esc(totalLabel)+'</div>'+
+      '<div class="bom-counts"><span><b>'+pricedCount+' / '+p.bom.length+'</b>'+esc(t("bom.priced"))+'</span>'+
+        '<span class="'+(unpricedCount?"warn":"")+'"><b>'+unpricedCount+'</b>'+esc(t("bom.unpriced"))+'</span>'+
+        '<span><b>CNY</b>'+esc(t("bom.currency"))+'</span></div>'+
+    '</div>'+
+    '<div><div class="bom-table-wrap"><table class="bom"><thead><tr><th>'+esc(t("bom.part"))+'</th><th style="text-align:center">'+esc(t("bom.qty"))+'</th><th style="text-align:right">'+esc(t("bom.price"))+'</th><th style="text-align:right">'+esc(t("bom.status"))+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="bom-note">'+esc(t("bom.note"))+' · data/projects.json · '+p.bom.length+' '+esc(t("bom.part"))+'</p></div>';
+}
+
+/* ============================================================
+   10. IDEAS + LAB
+   ============================================================ */
+function renderIdeas(){
+  $("#ideaList").innerHTML = IDEAS.map(function(it,i){
+    return '<div class="idea-row"><span class="idx">0'+(i+1)+'</span><span class="txt"><b>'+esc(L(it.title))+'</b><span>'+esc(L(it.meta))+'</span></span><span class="price">¥'+fmt(it.low)+'–'+fmt(it.high)+'</span></div>';
+  }).join("");
+}
+function renderLab(){
+  $("#labChips").innerHTML = LAB_ITEMS.map(function(x,i){
+    return '<button type="button" class="lab-chip" data-lab="'+i+'"><i></i>'+esc(L({zh:x.zh,en:x.en}))+'</button>';
+  }).join("");
+  $$("[data-lab]").forEach(function(b){
+    b.addEventListener("click", function(){ b.classList.toggle("is-on"); });
+  });
+}
+
+/* ============================================================
+   11. RAIL
+   ============================================================ */
+var RAIL = [
+  {id:"hero",key:"rail.00"},{id:"pulse",key:"rail.01"},{id:"twin",key:"rail.02"},
+  {id:"catalog",key:"rail.03"},{id:"bom",key:"rail.04"},{id:"ideas",key:"rail.05"}
+];
+function renderRail(){
+  $("#sideRail").innerHTML = RAIL.map(function(r,i){
+    return '<button type="button" data-rail="'+r.id+'" aria-label="'+esc(t(r.key))+'"><span>'+esc(t(r.key))+'</span></button>';
+  }).join("");
+  $$("#sideRail [data-rail]").forEach(function(b){
+    b.addEventListener("click", function(){ var el=document.getElementById(b.dataset.rail); if(el) el.scrollIntoView({behavior:reduceMotion?"auto":"smooth", block:"start"}); });
+  });
+}
+var currentRail = "hero";
+function setRailActive(id){
+  currentRail = id;
+  $$("#sideRail [data-rail]").forEach(function(b){ b.classList.toggle("is-active", b.dataset.rail===id); });
+}
+
+/* ============================================================
+   12. CANVAS PARTICLES + MOTION LOOP
+   ============================================================ */
+var canvas = $("#pulseCanvas"), ctx = canvas.getContext("2d");
+var particles = [];
+var heroVisible = true;
+(function(){
+  for(var i=0;i<86;i++){
+    particles.push({u: Math.random(), sp: 0.012 + Math.random()*0.024, r: 0.8 + Math.random()*1.9, kind: i%5===0?1:(i%7===0?2:0), wob: Math.random()*6.28, amp: 4+Math.random()*10});
+  }
+})();
+function sizeCanvas(){
+  var rect = canvas.getBoundingClientRect();
+  if(rect.width<2 || rect.height<2) return;
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  canvas.width = Math.round(rect.width*dpr);
+  canvas.height = Math.round(rect.height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function bezierPoint(u, w, h){
+  var p0={x:w*0.01,y:h*0.72}, p1={x:w*0.30,y:h*0.16}, p2={x:w*0.64,y:h*0.92}, p3={x:w*0.99,y:h*0.40};
+  var m=1-u;
+  var x = m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x;
+  var y = m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y;
+  return {x:x,y:y};
+}
+function drawCanvas(time){
+  var w = canvas.clientWidth, h = canvas.clientHeight;
+  if(w<2 || h<2) return;
+  ctx.clearRect(0,0,w,h);
+  // faint guide curve
+  ctx.beginPath();
+  for(var s=0;s<=40;s++){
+    var bp = bezierPoint(s/40, w, h);
+    if(s===0) ctx.moveTo(bp.x, bp.y); else ctx.lineTo(bp.x, bp.y);
+  }
+  ctx.strokeStyle = rgba(palette.accent, palette.light ? 0.12 : 0.16);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  var cols = [palette.accent, palette.blue, palette.amber];
+  var alphaBase = palette.light ? 0.5 : 0.78;
+  for(var i=0;i<particles.length;i++){
+    var p = particles[i];
+    var u = ((p.u + time*p.sp) % 1);
+    var pt = bezierPoint(u, w, h);
+    var wob = Math.sin(time*1.3 + p.wob)*p.amp*(1-u*0.5);
+    var x = pt.x, y = pt.y + wob;
+    var c = cols[p.kind];
+    var fade = Math.min(1, u*7) * Math.min(1, (1-u)*7);
+    // glow
+    ctx.beginPath(); ctx.arc(x,y,p.r*3.4,0,6.283);
+    ctx.fillStyle = rgba(c, (palette.light?0.08:0.12)*fade); ctx.fill();
+    // core
+    ctx.beginPath(); ctx.arc(x,y,p.r,0,6.283);
+    ctx.fillStyle = rgba(c, alphaBase*fade); ctx.fill();
+  }
+}
+var twinPulseDots = [];
+function initMotion() {
+  var layer = $("#twinPulses");
+  for(var i=0;i<7;i++){
+    var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("r", i%2? 2.6 : 3.4);
+    c.setAttribute("fill", i%2 ? "var(--amber)" : "var(--accent)");
+    layer.appendChild(c);
+    twinPulseDots.push({el:c, off:i/7});
+  }
+}
+var storyDot = null;
+function motionLoop(ts){
+  var time = ts/1000;
+  if(!reduceMotion){
+    if(heroVisible) drawCanvas(time);
+    // story dot
+    if(storyDot){
+      var x = 38 + ((time*0.16)%1)*464;
+      storyDot.setAttribute("cx", x.toFixed(1));
+    }
+    // twin pulses along path
+    if(twinPathEl && twinLen){
+      for(var j=0;j<twinPulseDots.length;j++){
+        var tp = twinPulseDots[j];
+        var uu = ((time*0.07 + tp.off) % 1);
+        var pt = twinPathEl.getPointAtLength(uu*twinLen);
+        tp.el.setAttribute("cx", pt.x.toFixed(1));
+        tp.el.setAttribute("cy", pt.y.toFixed(1));
+      }
+    }
+  }
+  requestAnimationFrame(motionLoop);
+}
+function drawStatic(){
+  drawCanvas(0.4);
+}
+
+/* ============================================================
+   13. SCROLL OBSERVERS
+   ============================================================ */
+var storyObserverEnabled = true;
+var storyIO = null, twinIO = null;
+function bindStepObservers(){
+  if(!("IntersectionObserver" in window) || reduceMotion) return;
+  if(storyIO) storyIO.disconnect();
+  if(twinIO) twinIO.disconnect();
+  storyIO = new IntersectionObserver(function(entries){
+    if(tour.active) return;
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var i = parseInt(en.target.dataset.storyStep,10);
+        if(!isNaN(i) && i!==state.stage) setStage(i, {fromScroll:true});
+      }
+    });
+  },{rootMargin:"-42% 0px -42% 0px", threshold:0});
+  $$("[data-story-step]").forEach(function(el){ storyIO.observe(el); });
+  twinIO = new IntersectionObserver(function(entries){
+    if(tour.active) return;
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var i = parseInt(en.target.dataset.twinStep,10);
+        if(!isNaN(i) && i!==state.station) selectStation(i, {fromScroll:true});
+      }
+    });
+  },{rootMargin:"-42% 0px -42% 0px", threshold:0});
+  $$("[data-twin-step]").forEach(function(el){ twinIO.observe(el); });
+}
+function initScrollObservers(){
+  if(!("IntersectionObserver" in window)) return;
+  var railIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ currentRail = en.target.id; setRailActive(en.target.id); }
+    });
+  },{rootMargin:"-45% 0px -50% 0px", threshold:0});
+  RAIL.forEach(function(r){ var el=document.getElementById(r.id); if(el) railIO.observe(el); });
+  var heroIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ heroVisible = en.isIntersecting; });
+  },{threshold:.02});
+  heroIO.observe($("#hero"));
+}
+
+/* ============================================================
+   14. TOUR
+   ============================================================ */
+var TOUR_STEPS = [
+  {target:"#hero .hero-copy",dur:30,title:{zh:"歡迎來到脈動產線",en:"Welcome to the Pulse Line"},text:{zh:"這是 FabHarbor 智造港的「脈動產線」方案：一條從一粒元器件走到智慧工廠的展覽動線。接下來 5 分鐘自動導覽，可隨時暫停、跳站或結束。",en:"This is FabHarbor's Pulse Line concept — an exhibition route from a single component to a smart factory. The next five minutes run on auto-pilot; pause, jump or exit anytime."},action:function(){ window.scrollTo({top:0,behavior:"auto"}); }},
+  {target:"#hero .hero-pipe",dur:35,title:{zh:"五段流水線，五道閘門",en:"Five stages, five gates"},text:{zh:"創意、仿真、採購、組裝、成品。點擊右側任一階段，左側粒子流與說明同步高亮：預算邊界、仿真通過才採購、未仿真不下單、通斷極性確認才上電、逐項驗收才算成品。",en:"Idea, simulate, source, build, ship. Click any stage on the right and the highlight follows: budget scope, simulation before sourcing, no order before validation, continuity and polarity before power-on, item-by-item acceptance before shipping."},action:function(){ setStage(2); }},
+  {target:"#hero .kpi-strip",dur:30,title:{zh:"五個可核對的數字",en:"Five verifiable numbers"},text:{zh:"1215 項零件全部帶實拍圖；1195 項已計價、20 項待核實只標記不編價；核心 100 項有 89 項 Amazon 美元價已核；66 件文檔級 3D 模型；20 個動手實驗。",en:"1,215 parts all with real photos; 1,195 priced while 20 TBD items are flagged, never invented; 89 of the core 100 verified on Amazon in USD; 66 doc-backed 3D models; 20 hands-on labs."},action:function(){}},
+  {target:"#pulse .story-sticky",dur:35,title:{zh:"滾動敘事：把念頭推到出貨",en:"Scroll story: idea to dispatch"},text:{zh:"這是整站的核心敘事：向下滾動，左側脈動線會跟著閱讀前進，每個階段的說明、閘門與產出隨之切換。你亦可直接點擊節點跳站。",en:"This is the narrative spine: scrolling moves the pulse on the left while description, gate and output switch with each stage. You can also click a node to jump."},action:function(){ setStage(1); window.scrollTo({top: document.querySelector("#pulse").offsetTop + 40, behavior:"auto"}); }},
+  {target:"#twin .twin-viz",dur:40,title:{zh:"數字孿生：一條會呼吸的產線",en:"Digital twin: a breathing line"},text:{zh:"六個工位沿蛇形脈動線排開：設計、來料檢驗、SMT 貼片、組裝島、老化測試、成品出貨。光點沿線流動，滾動或點擊工位即可切換下方即時數據。",en:"Six stations along a serpentine pulse line: Design, IQC, SMT Placement, Assembly Island, Burn-in and Dispatch. Pulses travel along the line; scroll or click a station to update the live data below."},action:function(){ selectStation(2); }},
+  {target:"#stationDetail",dur:30,title:{zh:"工位明細與示範警報",en:"Station detail & demo alert"},text:{zh:"以 SMT 貼片為例：溫度、產出、良率與稼動率每 1.8 秒模擬更新，附 30 分鐘負載曲線與當前工單。琥珀色「注意」狀態是示範警報，所有即時數值均為原型演示。",en:"Take SMT Placement: temperature, output, yield and utilisation update every 1.8 seconds with a 30-minute load trend and current work order. The amber Watch status is a demo alert — all live values are simulated."},action:function(){ selectStation(2); }},
+  {target:"#catalog .cat-shell",dur:40,title:{zh:"零件價格冊",en:"Parts price book"},text:{zh:"12 件真實零件樣本取自 1215 項全庫。分類與價格狀態可疊加篩選，卡片與列表一鍵切換；每件標明淘寶實核、公開參考、廠商標價或待核實，並附 Amazon 美元價。",en:"Twelve real parts sampled from 1,215. Combine category and price-status filters and switch card/list view; each shows Taobao-verified, public reference, vendor or TBD status plus Amazon USD prices."},action:function(){ state.cat="dev"; state.status="all"; renderCatalog(); }},
+  {target:"#bom .bom-shell",dur:35,title:{zh:"整機 BOM",en:"Whole-machine BOM"},text:{zh:"四個真實整機專案：BirdNETMic 聽鳥站 ¥13.38–24.6、桌面 AI 小助手 ¥58.7–97、樹莓派 5 中樞 ¥680–860，以及待核實的智能眼鏡。合計只算已計價項，待核實不計入、不編價。",en:"Four real builds: BirdNETMic ¥13.38–24.6, Desktop AI Sidekick ¥58.7–97, Pi 5 Home Hub ¥680–860, and the TBD smart glasses. Totals count priced items only; TBD items are excluded and never invented."},action:function(){ state.project="pi5hub"; renderBOM(); }},
+  {target:"#ideas .duo-grid",dur:25,title:{zh:"下一站：創意與實驗",en:"Next stop: ideas and experiments"},text:{zh:"30 個原創硬體點子，每個自帶五段工序與 BOM 估算；20 個互動電子小實驗分 6 個階段，在模擬器裡弄壞不花錢。導覽完成，感謝參觀 FabHarbor 智造港。",en:"30 original hardware ideas, each with five stages and a BOM estimate; 20 interactive electronics mini-labs across 6 stages where breaking things is free. Tour complete — thank you for visiting FabHarbor."},action:function(){}}
+];
+var tour = {active:false, step:0, elapsed:0, paused:false, raf:null, lastTs:0};
+var tourEl, tourSpot, tourTitle, tourText, tourStepNo, tourStepDur, tourTime, tourBar, tourDots, tourPlay, tourPrev, tourNext, tourExit, toastEl;
+function tourTotal(){ return TOUR_STEPS.reduce(function(a,s){ return a+s.dur; },0); }
+function tourCumulative(idx){ var s=0; for(var i=0;i<idx;i++) s+=TOUR_STEPS[i].dur; return s; }
+function mmss(sec){ sec=Math.max(0,Math.floor(sec)); return pad2(Math.floor(sec/60))+":"+pad2(sec%60); }
+function renderDots(){
+  tourDots.innerHTML = TOUR_STEPS.map(function(s,i){
+    var cls = i===tour.step ? "is-now" : (i<tour.step ? "is-done" : "");
+    return '<button type="button" class="'+cls+'" data-dot="'+i+'" aria-label="'+esc(t("tour.step",{n:i+1,total:TOUR_STEPS.length}))+'"></button>';
+  }).join("");
+  $$("[data-dot]",tourDots).forEach(function(b){ b.addEventListener("click", function(){ goStep(parseInt(b.dataset.dot,10)); }); });
+}
+function renderTourStep(){
+  var s = TOUR_STEPS[tour.step];
+  tourStepNo.textContent = pad2(tour.step+1)+" / "+pad2(TOUR_STEPS.length);
+  tourStepDur.textContent = s.dur+"s";
+  tourTitle.textContent = L(s.title);
+  tourText.textContent = L(s.text);
+  tourPrev.disabled = tour.step===0;
+  tourPlay.textContent = t(tour.paused ? "tour.play" : "tour.pause");
+  tourNext.textContent = tour.step===TOUR_STEPS.length-1 ? t("tour.done") : t("tour.next");
+  renderDots();
+}
+function scrollToTarget(sel){
+  var el = document.querySelector(sel); if(!el) return;
+  var r = el.getBoundingClientRect();
+  var absTop = window.scrollY + r.top;
+  var vh = window.innerHeight;
+  var desired = r.height > vh-240 ? absTop - 96 : absTop - (vh - r.height)/2 - 20;
+  window.scrollTo({top: Math.max(0, desired), behavior: reduceMotion ? "auto" : "smooth"});
+}
+function goStep(i){
+  if(i<0) i=0;
+  if(i>=TOUR_STEPS.length){ endTour(true); return; }
+  tour.step = i; tour.elapsed = 0; tour.paused = false;
+  var s = TOUR_STEPS[i];
+  if(s.action){ try{ s.action(); }catch(e){} }
+  scrollToTarget(s.target);
+  renderTourStep();
+  updateTourChrome();
+  setTimeout(function(){ if(tour.active) updateTourChrome(); }, 480);
+}
+function positionSpotlight(){
+  if(!tour.active) return;
+  var s = TOUR_STEPS[tour.step];
+  var el = document.querySelector(s.target);
+  if(!el){ tourSpot.style.opacity = 0; return; }
+  var r = el.getBoundingClientRect();
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var pad = 8;
+  var left = Math.max(8, r.left - pad);
+  var top = Math.max(56, r.top - pad);
+  var right = Math.min(vw-8, r.right + pad);
+  var bottom = Math.min(vh-8, r.bottom + pad);
+  var maxH = vh - top - 200;
+  if(bottom-top > maxH) bottom = top + Math.max(140, maxH);
+  if(right-left < 80) right = Math.min(vw-8, left+80);
+  if(bottom-top < 50) bottom = Math.min(vh-8, top+50);
+  tourSpot.style.opacity = 1;
+  tourSpot.style.left = left.toFixed(0)+"px";
+  tourSpot.style.top = top.toFixed(0)+"px";
+  tourSpot.style.width = (right-left).toFixed(0)+"px";
+  tourSpot.style.height = (bottom-top).toFixed(0)+"px";
+}
+function updateTourChrome(){
+  var total = tourTotal();
+  var cur = tourCumulative(tour.step) + tour.elapsed;
+  tourTime.textContent = mmss(Math.min(total,cur))+" / "+mmss(total);
+  tourBar.style.width = Math.min(100,(cur/total)*100).toFixed(2)+"%";
+  positionSpotlight();
+}
+function tourTick(){
+  if(!tour.active) return;
+  var now = performance.now();
+  var dt = (now - tour.lastTs)/1000; tour.lastTs = now;
+  if(!tour.paused){
+    tour.elapsed += dt;
+    if(tour.elapsed >= TOUR_STEPS[tour.step].dur){
+      if(tour.step >= TOUR_STEPS.length-1){ endTour(true); return; }
+      goStep(tour.step+1); return;
+    }
+  }
+  updateTourChrome();
+  tour.raf = requestAnimationFrame(tourTick);
+}
+function startTour(){
+  tour.active = true; tour.paused = false;
+  tourEl.classList.add("is-open"); tourEl.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  tour.lastTs = performance.now();
+  goStep(0);
+  if(tour.raf) cancelAnimationFrame(tour.raf);
+  tour.raf = requestAnimationFrame(tourTick);
+}
+function endTour(finished){
+  tour.active = false;
+  if(tour.raf){ cancelAnimationFrame(tour.raf); tour.raf = null; }
+  if(tourEl){ tourEl.classList.remove("is-open"); tourEl.setAttribute("aria-hidden","true"); }
+  document.body.style.overflow = "";
+  if(finished) showToast(t("tour.doneToast"));
+}
+function showToast(msg){
+  toastEl = toastEl || $("#toast");
+  toastEl.textContent = msg; toastEl.classList.add("is-on");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ toastEl.classList.remove("is-on"); }, 3600);
+}
+function initTourControls(){
+  tourEl=$("#tour"); tourSpot=$("#tourSpot"); tourTitle=$("#tourTitle"); tourText=$("#tourText");
+  tourStepNo=$("#tourStepNo"); tourStepDur=$("#tourStepDur"); tourTime=$("#tourTime"); tourBar=$("#tourBar");
+  tourDots=$("#tourDots"); tourPlay=$("#tourPlay"); tourPrev=$("#tourPrev"); tourNext=$("#tourNext"); tourExit=$("#tourExit");
+  $$("[data-tour-start]").forEach(function(b){ b.addEventListener("click", startTour); });
+  tourPrev.addEventListener("click", function(){ if(tour.active) goStep(tour.step-1); });
+  tourNext.addEventListener("click", function(){ if(tour.active) goStep(tour.step+1); });
+  tourExit.addEventListener("click", function(){ endTour(false); });
+  tourPlay.addEventListener("click", function(){ if(!tour.active) return; tour.paused = !tour.paused; tourPlay.textContent = t(tour.paused ? "tour.play" : "tour.pause"); });
+  window.addEventListener("keydown", function(e){
+    if(!tour.active) return;
+    if(e.key==="Escape"){ endTour(false); }
+    else if(e.key==="ArrowRight"){ goStep(tour.step+1); }
+    else if(e.key==="ArrowLeft"){ goStep(tour.step-1); }
+    else if(e.key===" " && !/^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||""))){ e.preventDefault(); tour.paused=!tour.paused; tourPlay.textContent=t(tour.paused?"tour.play":"tour.pause"); }
+  });
+  window.addEventListener("wheel", function(e){ if(tour.active) e.preventDefault(); }, {passive:false});
+  window.addEventListener("touchmove", function(e){ if(tour.active) e.preventDefault(); }, {passive:false});
+  window.addEventListener("resize", function(){ sizeCanvas(); if(tour.active) positionSpotlight(); });
+}
+
+/* ============================================================
+   15. RENDER ALL / INIT
+   ============================================================ */
+function renderAll(){
+  renderStageTrack();
+  renderStorySteps();
+  renderStoryNodes();
+  setStage(state.stage, {fromScroll:true});
+  renderTwinSteps();
+  renderTwinNodes();
+  selectStation(state.station);
+  renderCatalog();
+  renderBOM();
+  renderIdeas();
+  renderLab();
+  renderRail();
+  setRailActive(currentRail);
+  bindStepObservers();
+}
+sizeCanvas();
+initTwinSvg();
+initMotion();
+renderAll();
+initReveal();
+initScrollObservers();
+initTourControls();
+applyLang();
+setStage(state.stage, {fromScroll:true});
+updateLive();
+drawStatic();
+storyDot = document.getElementById("storyDot");
+if(!reduceMotion) requestAnimationFrame(motionLoop);
+window.__fh = { setStage:setStage, selectStation:selectStation, startTour:startTour, endTour:endTour, goStep:goStep, state:state, renderCatalog:renderCatalog, renderBOM:renderBOM, applyTheme:applyTheme };
+})();
+</script>
+</body>
+</html>
