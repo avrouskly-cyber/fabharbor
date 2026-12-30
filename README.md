@@ -14,10 +14,11 @@ FabHarbor · 智造港（香港自建項目）是一個智慧硬件工作台：�
 
 ### 階段 0 改造範圍
 
-- 品牌視覺：`assets/brand/logo.svg`、`logo-dark.svg`、`favicon.svg`、`hero.svg`（原創 SVG，接入 `index.html` 與 `lab.html`）。
+- 品牌視覺：`assets/brand/logo.svg`、`logo-dark.svg`、`favicon.svg`、`hero.svg`（原創 SVG，接入 `index.html`、`lab.html` 與 `esp.html`）。
 - 用戶可見文案改為香港繁體中文；`data/` 內 1200+ 零件名稱與描述資料本階段保持原文（下階段再處理）。
-- 移除原站 `tangoai.club`、`momoq`、開源倉庫／網站版連結、Vercel／Netlify／Cloudflare／GitHub Pages 部署入口與 `vercel.json`、`netlify.toml`、`wrangler.toml`。
+- 移除原站品牌、網址、開源倉庫／網站版連結、一鍵部署入口與相關設定檔。
 - 移除 3D 頁面的第三方推廣署名與原站連結，保留 3D 展示技術內容；第三方素材出處保留於 `CREDITS.md`。
+- 同步上游 `open-hardware-bom`（至 `1f9fce0`）的 `esp.html`：整合 ESP32 工程教程（七篇 19 課），完成 FabHarbor 品牌化、香港繁體中文化、三態主題切換，並在 `index.html`、`lab.html` 加入「ESP 工程課」導航入口。
 
 ## 主要功能
 
@@ -31,6 +32,7 @@ FabHarbor · 智造港（香港自建項目）是一個智慧硬件工作台：�
 | 五段流程與買前驗證 | 創意 → 仿真 → 採購 → 組裝 → 成品；未仿真通過不進採購清單 | `data/sim-validation.json` |
 | PCB 下單前檢查卡 | 14 問提問卡，可複製給畫板 Agent | `scripts/pcb_snippet.html` |
 | 動手實驗室 | 20 個電子小實驗（獨立頁 `lab.html`），Three.js 真 3D | `scripts/plab_snippet.html` |
+| ESP 工程課 | ESP32 工程教程七篇 19 課（不含語音篇 16 課，含可選語音篇 19 課）：同一塊 ESP32-S3-DevKitC-1 由認板供電長成桌面環境小站，八層收斂排障、每課七欄目（獨立頁 `esp.html`） | `esp.html` |
 | 3D 展示 | 66 件文檔依據 3D（GLB）與 3D 互動展示頁 | `data/models.json`、`assets/models/`、`assets/kaataa-*` |
 
 ## 主題與視覺
@@ -43,7 +45,7 @@ FabHarbor · 智造港（香港自建項目）是一個智慧硬件工作台：�
 
 ```bash
 python3 scripts/build.py          # 由 data/*.json 重新生成 index.html、lab.html 與 data/parts.csv
-python3 -m http.server 8000       # 預覽 http://localhost:8000/index.html
+python3 -m http.server 8000       # 預覽 http://localhost:8000/index.html（另有 lab.html、esp.html）
 ```
 
 `index.html` 已內嵌資料，可直接以靜態伺服器或本機檔案開啟；本階段未包含任何部署設定。
@@ -53,6 +55,7 @@ python3 -m http.server 8000       # 預覽 http://localhost:8000/index.html
 ```
 index.html              主頁（BOM 價格冊 / 創意流水線 / PCB 檢查卡）
 lab.html                動手實驗室
+esp.html                ESP32 工程教程（七篇 19 課）
 assets/brand/           品牌 SVG（logo / logo-dark / favicon / hero）
 assets/                 零件圖、模型、3D 展示頁
 data/                   零件、專案、創意、仿真等 JSON 資料
@@ -70,7 +73,7 @@ LICENSE                 原始 MIT 授權
 
 ## English summary
 
-FabHarbor is a Hong Kong smart-hardware workbench covering a 1215-part price book, full-build BOM examples, external project index, idea pipeline with local rule-based decomposition (optional BYOK), PCB pre-order checklist, and a standalone hands-on lab. The UI is in Traditional Chinese (Hong Kong) for Phase 0; 1200+ part names and descriptions in `data/` remain in Simplified Chinese until Phase 2. This project is independently rebranded and modified from the MIT-licensed `open-hardware-bom` (Copyright (c) 2026 momoq); the original `LICENSE` is preserved and third-party asset credits remain in `CREDITS.md`.
+FabHarbor is a Hong Kong smart-hardware workbench covering a 1215-part price book, full-build BOM examples, external project index, idea pipeline with local rule-based decomposition (optional BYOK), PCB pre-order checklist, a standalone hands-on lab, and the ESP32 Engineering Course (`esp.html`, 7 parts / 19 lessons). The UI is in Traditional Chinese (Hong Kong) for Phase 0; 1200+ part names and descriptions in `data/` remain in Simplified Chinese until Phase 2. This project is independently rebranded and modified from the MIT-licensed `open-hardware-bom` (Copyright (c) 2026 momoq); the original `LICENSE` is preserved and third-party asset credits remain in `CREDITS.md`.
 
 ## 許可證
 

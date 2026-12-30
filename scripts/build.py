@@ -1012,7 +1012,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#" aria-label="FabHarbor · 智造港"><img class="brand-logo brand-logo-light" src="assets/brand/logo.svg" alt="FabHarbor · 智造港"><img class="brand-logo brand-logo-dark" src="assets/brand/logo-dark.svg" alt="FabHarbor · 智造港"></a>
   <nav class="topnav" aria-label="頁面導航">
-    <a href="#parts-sec-title">BOM 價格冊</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">創意庫</a><a href="#examples-sec">整機 BOM</a><a href="#external-sec">DIY 項目</a><a href="#sim-sec">買前驗證</a><a href="lab.html">動手實驗室</a>
+    <a href="#parts-sec-title">BOM 價格冊</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">創意庫</a><a href="#examples-sec">整機 BOM</a><a href="#external-sec">DIY 項目</a><a href="#sim-sec">買前驗證</a><a href="lab.html">動手實驗室</a><a href="esp.html">ESP 工程課</a>
   </nav>
   <div class="seg" role="group" aria-label="主題切換">
     <button type="button" data-theme-btn="light" aria-pressed="false">淺色</button>
@@ -1046,6 +1046,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <button type="button" role="tab" data-main-tab="pcb" aria-selected="false" tabindex="-1">PCB 下單前檢查卡<small>14 問 · 只回「沒問題」的打回</small></button>
 </div>
 <p class="lab-entry" style="margin:10px 0 0"><a href="lab.html" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none"><span><b>🔬 動手實驗室</b><span style="color:var(--muted)"> · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）</span></span><b style="color:var(--accent)">進實驗室 →</b></a></p>
+<p class="esp-entry" style="margin:10px 0 0"><a href="esp.html" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none"><span><b>ESP 工程課</b><span style="color:var(--muted)"> · 七篇 19 課 · ESP32 工程體系（獨立頁面）</span></span><b style="color:var(--accent)">進課程 →</b></a></p>
 <section id="panel-bom" role="tabpanel" aria-label="BOM 價格冊">
 <h2 id="parts-sec-title"><span class="stage-eyebrow">階段 3 · 採購</span>BOM 價格冊</h2>
 <div class="layout" id="parts-sec">
@@ -3954,7 +3955,7 @@ var EXACT={
 "拖動旋轉 · 滾輪 / 雙指縮放":"Drag to rotate · scroll / pinch to zoom",
 "智造港":"智造港",
 "由一粒元器件，到一座智慧工廠":"From a single component to a smart factory",
-"BOM 價格冊":"BOM Price Book","PCB 下單前檢查卡":"PCB Pre-order Checklist","14 問 · 只回「沒問題」的打回":"14 questions · \u201clooks fine\u201d gets sent back","動手實驗室":"Hands-on Lab"," · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）":" · 20 experiments — change one value, watch numbers and 3D move (standalone page)","進實驗室 →":"Open the lab →",
+"BOM 價格冊":"BOM Price Book","PCB 下單前檢查卡":"PCB Pre-order Checklist","14 問 · 只回「沒問題」的打回":"14 questions · \u201clooks fine\u201d gets sent back","動手實驗室":"Hands-on Lab","ESP 工程課":"ESP Course","進課程 →":"Open the course →"," · 七篇 19 課 · ESP32 工程體系（獨立頁面）":" · 7 parts, 19 lessons · ESP32 engineering track (standalone page)"," · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）":" · 20 experiments — change one value, watch numbers and 3D move (standalone page)","進實驗室 →":"Open the lab →",
 "AI 硬件創意流水線":"AI Hardware Pipeline",
 "創意流水線":"Idea Pipeline",
 "價格冊":"Price Book",
@@ -4534,7 +4535,7 @@ var JA={
 "從想法到做完":"アイデアから完成まで",
 "1215+ 項零件帶圖帶價 · 整機 BOM · 零件 3D":"部品1215點以上（寫真・価格）· 本體BOM · 部品3D",
 "創意 → 仿真 → 採購 → 組裝 → 成品":"アイデア → 検証 → 購入 → 組立 → 完成","主視圖切換":"メイン表示切替",
-"BOM 價格冊":"BOM価格表","PCB 下單前檢查卡":"PCB発注前チェックカード","14 問 · 只回「沒問題」的打回":"14問 · 「問題なし」は差し戻し","動手實驗室":"ハンズオンラボ"," · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）":" · 実験20件、値を変えて數字と3Dを確認（獨立ページ）","進實驗室 →":"ラボへ →","AI 硬件創意流水線":"AIハードウェア・パイプライン","創意流水線":"アイデア・パイプライン",
+"BOM 價格冊":"BOM価格表","PCB 下單前檢查卡":"PCB発注前チェックカード","14 問 · 只回「沒問題」的打回":"14問 · 「問題なし」は差し戻し","動手實驗室":"ハンズオンラボ","ESP 工程課":"ESPコース","進課程 →":"コースへ →"," · 七篇 19 課 · ESP32 工程體系（獨立頁面）":" · 全7編19課 · ESP32 工学コース（独立ページ）"," · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）":" · 実験20件、値を変えて數字と3Dを確認（獨立ページ）","進實驗室 →":"ラボへ →","AI 硬件創意流水線":"AIハードウェア・パイプライン","創意流水線":"アイデア・パイプライン",
 "價格冊":"価格表","創意庫":"アイデア集","外部項目":"外部プロジェクト","需求拆解":"要件分解","拆解需求":"分解する",
 "整機 BOM":"本體BOM","DIY 項目":"DIYプロジェクト","買前驗證":"購入前検証","一鍵部署 ▾":"ワンクリック配備 ▾",
 "主題切換":"テーマ切替","頁面導航":"ページナビ","淺色":"ライト","深色":"ダーク","跟隨系統":"自動",
@@ -4575,7 +4576,7 @@ var KO={
 "從想法到做完":"아이디어부터 완성까지",
 "1215+ 項零件帶圖帶價 · 整機 BOM · 零件 3D":"부품 1215개 이상(사진·가격) · 본체 BOM · 부품 3D",
 "創意 → 仿真 → 採購 → 組裝 → 成品":"아이디어 → 검증 → 구매 → 조립 → 완성","主視圖切換":"메인 화면 전환",
-"BOM 價格冊":"BOM 가격표","PCB 下單前檢查卡":"PCB 주문 전 체크카드","14 問 · 只回「沒問題」的打回":"14문항 · \u201c문제없음\u201d은 반려","動手實驗室":"핸즈온 랩"," · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）":" · 실험 20개, 값 하나 바꾸면 숫자와 3D가 함께 (독립 페이지)","進實驗室 →":"랩으로 →","AI 硬件創意流水線":"AI 하드웨어 파이프라인","創意流水線":"아이디어 파이프라인",
+"BOM 價格冊":"BOM 가격표","PCB 下單前檢查卡":"PCB 주문 전 체크카드","14 問 · 只回「沒問題」的打回":"14문항 · \u201c문제없음\u201d은 반려","動手實驗室":"핸즈온 랩","ESP 工程課":"ESP 강좌","進課程 →":"과정 보기 →"," · 七篇 19 課 · ESP32 工程體系（獨立頁面）":" · 7편 19강 · ESP32 공학 과정(독립 페이지)"," · 20 個小實驗，改一個變量，看數字和 3D 一起變（獨立頁面）":" · 실험 20개, 값 하나 바꾸면 숫자와 3D가 함께 (독립 페이지)","進實驗室 →":"랩으로 →","AI 硬件創意流水線":"AI 하드웨어 파이프라인","創意流水線":"아이디어 파이프라인",
 "價格冊":"가격표","創意庫":"아이디어 모음","外部項目":"외부 프로젝트","需求拆解":"요구 분해","拆解需求":"분해하기",
 "整機 BOM":"본체 BOM","DIY 項目":"DIY 프로젝트","買前驗證":"구매 전 검증","一鍵部署 ▾":"원클릭 배포 ▾",
 "主題切換":"테마 전환","頁面導航":"페이지 탐색","淺色":"라이트","深色":"다크","跟隨系統":"자동",
@@ -4957,7 +4958,7 @@ document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){}})();</scr
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="__HW__" aria-label="FabHarbor · 智造港"><img class="brand-logo brand-logo-light" src="assets/brand/logo.svg" alt="FabHarbor · 智造港"><img class="brand-logo brand-logo-dark" src="assets/brand/logo-dark.svg" alt="FabHarbor · 智造港"></a>
   <nav class="topnav" aria-label="頁面導航">
-    <a href="__HW__#parts-sec-title" data-labnav="bom">BOM 價格冊</a><a href="__HW__#ideas-sec" data-labnav="pipe">創意流水線</a><a href="__HW__#pcb-check" data-labnav="pcb">PCB 檢查卡</a><a href="lab.html" aria-current="page" data-labnav="lab">動手實驗室</a>
+    <a href="__HW__#parts-sec-title" data-labnav="bom">BOM 價格冊</a><a href="__HW__#ideas-sec" data-labnav="pipe">創意流水線</a><a href="__HW__#pcb-check" data-labnav="pcb">PCB 檢查卡</a><a href="lab.html" aria-current="page" data-labnav="lab">動手實驗室</a><a href="esp.html" data-labnav="esp">ESP 工程課</a>
   </nav>
   <select id="labLangSel" aria-label="語言 / Language">
     <option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
@@ -4976,6 +4977,7 @@ document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){}})();</scr
   <div class="lab-hero-links">
     <a class="primary" href="__HW__" data-labhero="back">← 回智造港（BOM 價格冊 / 創意流水線）</a>
     <a href="__HW__#pcb-check" data-labhero="pcb">🧾 PCB 下單前檢查卡</a>
+    <a href="esp.html" data-labhero="esp">ESP 工程課</a>
   </div>
   <img class="lab-hero-art" src="assets/brand/hero.svg" alt="FabHarbor · 智造港：由一粒元器件，到一座智慧工廠" loading="lazy">
 </header>
@@ -4990,10 +4992,10 @@ __SNIPPET__
 <script>
 (function(){
 var D={
- zh:{kick:"動手實驗室 · Hands-on Lab",h1:"動手實驗室",lede:"動動手，直觀瞭解常見電子知識。20 個小實驗按 6 個階段排：從零學電子，到搭建你自己的 Lab。改一個變量，看數字和 3D 一起變。電阻太小會燒 LED，燈帶太亮會拖垮 USB——在這裏弄壞，不花錢。",back:"← 回智造港（BOM 價格冊 / 創意流水線）",pcb:"🧾 PCB 下單前檢查卡",foot:"教學模擬：公式與量程按真實器件，3D 為重建示意、非實測。故意弄壞模式只在屏幕上壞，真機別試。聖誕樹點燈為參考實現原樣複製，來源不明，不冒充原創。",bom:"BOM 價格冊",pipe:"創意流水線",pcbnav:"PCB 檢查卡",lab:"動手實驗室",title:"動手實驗室 · 20 個電子小實驗｜FabHarbor · 智造港"},
- en:{kick:"Hands-on Lab",h1:"Hands-on Lab",lede:"Get hands-on and see how common electronics work. 20 experiments in 6 stages, from zero to building your own lab. Change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",back:"← Back to FabHarbor (BOM Price Book / Pipeline)",pcb:"🧾 PCB pre-order checklist",foot:"Teaching simulation: real formulas and ranges, rebuilt 3D illustration, not measured data. Break-it mode only breaks on screen. The Christmas tree is a reference implementation copied as-is; origin unknown, not claimed as original.",bom:"BOM Price Book",pipe:"Idea Pipeline",pcbnav:"PCB Checklist",lab:"Hands-on Lab",title:"Hands-on Lab · 20 electronics experiments | FabHarbor"},
- ja:{kick:"ハンズオンラボ",h1:"ハンズオンラボ",lede:"手を動かして、身近な電子の知識を直感的に。実験20件を6段階に配置。値を1つ変えると數字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",back:"← FabHarborに戻る（BOM価格表 / パイプライン）",pcb:"🧾 PCB発注前チェックカード",foot:"教育用シミュレーション：公式とレンジは実物準拠、3Dは再構成の模式図で実測ではありません。クリスマスツリーは參考実裝をそのまま複製したもので、出典不明・自作とは主張しません。",bom:"BOM価格表",pipe:"アイデア・パイプライン",pcbnav:"PCBチェック",lab:"ハンズオンラボ",title:"ハンズオンラボ · 電子実験20件 | FabHarbor"},
- ko:{kick:"핸즈온 랩",h1:"핸즈온 랩",lede:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 20개를 6단계로 배치했습니다. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",back:"← FabHarbor로 돌아가기 (BOM 가격표 / 파이프라인)",pcb:"🧾 PCB 주문 전 체크카드",foot:"교육용 시뮬레이션: 공식과 범위는 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다. 크리스마스 트리는 참고 구현을 그대로 복사한 것으로, 출처 미상이며 자작이라 주장하지 않습니다.",bom:"BOM 가격표",pipe:"아이디어 파이프라인",pcbnav:"PCB 체크카드",lab:"핸즈온 랩",title:"핸즈온 랩 · 전자 실험 20개 | FabHarbor"}};
+ zh:{kick:"動手實驗室 · Hands-on Lab",h1:"動手實驗室",lede:"動動手，直觀瞭解常見電子知識。20 個小實驗按 6 個階段排：從零學電子，到搭建你自己的 Lab。改一個變量，看數字和 3D 一起變。電阻太小會燒 LED，燈帶太亮會拖垮 USB——在這裏弄壞，不花錢。",back:"← 回智造港（BOM 價格冊 / 創意流水線）",pcb:"🧾 PCB 下單前檢查卡",foot:"教學模擬：公式與量程按真實器件，3D 為重建示意、非實測。故意弄壞模式只在屏幕上壞，真機別試。聖誕樹點燈為參考實現原樣複製，來源不明，不冒充原創。",bom:"BOM 價格冊",pipe:"創意流水線",pcbnav:"PCB 檢查卡",lab:"動手實驗室",esp:"ESP 工程課",title:"動手實驗室 · 20 個電子小實驗｜FabHarbor · 智造港"},
+ en:{kick:"Hands-on Lab",h1:"Hands-on Lab",lede:"Get hands-on and see how common electronics work. 20 experiments in 6 stages, from zero to building your own lab. Change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",back:"← Back to FabHarbor (BOM Price Book / Pipeline)",pcb:"🧾 PCB pre-order checklist",foot:"Teaching simulation: real formulas and ranges, rebuilt 3D illustration, not measured data. Break-it mode only breaks on screen. The Christmas tree is a reference implementation copied as-is; origin unknown, not claimed as original.",bom:"BOM Price Book",pipe:"Idea Pipeline",pcbnav:"PCB Checklist",lab:"Hands-on Lab",esp:"ESP Course",title:"Hands-on Lab · 20 electronics experiments | FabHarbor"},
+ ja:{kick:"ハンズオンラボ",h1:"ハンズオンラボ",lede:"手を動かして、身近な電子の知識を直感的に。実験20件を6段階に配置。値を1つ変えると數字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",back:"← FabHarborに戻る（BOM価格表 / パイプライン）",pcb:"🧾 PCB発注前チェックカード",foot:"教育用シミュレーション：公式とレンジは実物準拠、3Dは再構成の模式図で実測ではありません。クリスマスツリーは參考実裝をそのまま複製したもので、出典不明・自作とは主張しません。",bom:"BOM価格表",pipe:"アイデア・パイプライン",pcbnav:"PCBチェック",lab:"ハンズオンラボ",esp:"ESPコース",title:"ハンズオンラボ · 電子実験20件 | FabHarbor"},
+ ko:{kick:"핸즈온 랩",h1:"핸즈온 랩",lede:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 20개를 6단계로 배치했습니다. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",back:"← FabHarbor로 돌아가기 (BOM 가격표 / 파이프라인)",pcb:"🧾 PCB 주문 전 체크카드",foot:"교육용 시뮬레이션: 공식과 범위는 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다. 크리스마스 트리는 참고 구현을 그대로 복사한 것으로, 출처 미상이며 자작이라 주장하지 않습니다.",bom:"BOM 가격표",pipe:"아이디어 파이프라인",pcbnav:"PCB 체크카드",lab:"핸즈온 랩",esp:"ESP 강좌",title:"핸즈온 랩 · 전자 실험 20개 | FabHarbor"}};
 function lang(){var q=new URLSearchParams(location.search).get("lang");
  var v=q||localStorage.getItem("ohb-lang")||"zh";
  v=String(v).slice(0,2);return D[v]?v:"zh";}
@@ -5008,6 +5010,7 @@ sel.addEventListener("change",function(){
 function applyTheme(p){
  var dark=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
  document.documentElement.dataset.theme=dark?"dark":"light";
+ document.documentElement.dataset.themePref=p;
  document.querySelectorAll("[data-theme-btn]").forEach(function(b){
   b.setAttribute("aria-pressed",String(b.dataset.themeBtn===p));});}
 var pref="system";try{pref=localStorage.getItem("ohb-theme")||"system";}catch(e){}
