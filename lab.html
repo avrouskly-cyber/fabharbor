@@ -964,7 +964,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="index.html" aria-label="FabHarbor · 智造港"><img class="brand-logo brand-logo-light" src="assets/brand/logo.svg" alt="FabHarbor · 智造港"><img class="brand-logo brand-logo-dark" src="assets/brand/logo-dark.svg" alt="FabHarbor · 智造港"></a>
   <nav class="topnav" aria-label="頁面導航">
-    <a href="index.html#parts-sec-title" data-labnav="bom">BOM 價格冊</a><a href="index.html#ideas-sec" data-labnav="pipe">創意流水線</a><a href="index.html#pcb-check" data-labnav="pcb">PCB 檢查卡</a><a href="lab.html" aria-current="page" data-labnav="lab">動手實驗室</a>
+    <a href="index.html#parts-sec-title" data-labnav="bom">BOM 價格冊</a><a href="index.html#ideas-sec" data-labnav="pipe">創意流水線</a><a href="index.html#pcb-check" data-labnav="pcb">PCB 檢查卡</a><a href="lab.html" aria-current="page" data-labnav="lab">動手實驗室</a><a href="esp.html" data-labnav="esp">ESP 工程課</a>
   </nav>
   <select id="labLangSel" aria-label="語言 / Language">
     <option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
@@ -983,6 +983,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <div class="lab-hero-links">
     <a class="primary" href="index.html" data-labhero="back">← 回智造港（BOM 價格冊 / 創意流水線）</a>
     <a href="index.html#pcb-check" data-labhero="pcb">🧾 PCB 下單前檢查卡</a>
+    <a href="esp.html" data-labhero="esp">ESP 工程課</a>
   </div>
   <img class="lab-hero-art" src="assets/brand/hero.svg" alt="FabHarbor · 智造港：由一粒元器件，到一座智慧工廠" loading="lazy">
 </header>
@@ -3469,10 +3470,10 @@ if(IS_LAB_PAGE){
 <script>
 (function(){
 var D={
- zh:{kick:"動手實驗室 · Hands-on Lab",h1:"動手實驗室",lede:"動動手，直觀瞭解常見電子知識。20 個小實驗按 6 個階段排：從零學電子，到搭建你自己的 Lab。改一個變量，看數字和 3D 一起變。電阻太小會燒 LED，燈帶太亮會拖垮 USB——在這裏弄壞，不花錢。",back:"← 回智造港（BOM 價格冊 / 創意流水線）",pcb:"🧾 PCB 下單前檢查卡",foot:"教學模擬：公式與量程按真實器件，3D 為重建示意、非實測。故意弄壞模式只在屏幕上壞，真機別試。聖誕樹點燈為參考實現原樣複製，來源不明，不冒充原創。",bom:"BOM 價格冊",pipe:"創意流水線",pcbnav:"PCB 檢查卡",lab:"動手實驗室",title:"動手實驗室 · 20 個電子小實驗｜FabHarbor · 智造港"},
- en:{kick:"Hands-on Lab",h1:"Hands-on Lab",lede:"Get hands-on and see how common electronics work. 20 experiments in 6 stages, from zero to building your own lab. Change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",back:"← Back to FabHarbor (BOM Price Book / Pipeline)",pcb:"🧾 PCB pre-order checklist",foot:"Teaching simulation: real formulas and ranges, rebuilt 3D illustration, not measured data. Break-it mode only breaks on screen. The Christmas tree is a reference implementation copied as-is; origin unknown, not claimed as original.",bom:"BOM Price Book",pipe:"Idea Pipeline",pcbnav:"PCB Checklist",lab:"Hands-on Lab",title:"Hands-on Lab · 20 electronics experiments | FabHarbor"},
- ja:{kick:"ハンズオンラボ",h1:"ハンズオンラボ",lede:"手を動かして、身近な電子の知識を直感的に。実験20件を6段階に配置。値を1つ変えると數字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",back:"← FabHarborに戻る（BOM価格表 / パイプライン）",pcb:"🧾 PCB発注前チェックカード",foot:"教育用シミュレーション：公式とレンジは実物準拠、3Dは再構成の模式図で実測ではありません。クリスマスツリーは參考実裝をそのまま複製したもので、出典不明・自作とは主張しません。",bom:"BOM価格表",pipe:"アイデア・パイプライン",pcbnav:"PCBチェック",lab:"ハンズオンラボ",title:"ハンズオンラボ · 電子実験20件 | FabHarbor"},
- ko:{kick:"핸즈온 랩",h1:"핸즈온 랩",lede:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 20개를 6단계로 배치했습니다. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",back:"← FabHarbor로 돌아가기 (BOM 가격표 / 파이프라인)",pcb:"🧾 PCB 주문 전 체크카드",foot:"교육용 시뮬레이션: 공식과 범위는 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다. 크리스마스 트리는 참고 구현을 그대로 복사한 것으로, 출처 미상이며 자작이라 주장하지 않습니다.",bom:"BOM 가격표",pipe:"아이디어 파이프라인",pcbnav:"PCB 체크카드",lab:"핸즈온 랩",title:"핸즈온 랩 · 전자 실험 20개 | FabHarbor"}};
+ zh:{kick:"動手實驗室 · Hands-on Lab",h1:"動手實驗室",lede:"動動手，直觀瞭解常見電子知識。20 個小實驗按 6 個階段排：從零學電子，到搭建你自己的 Lab。改一個變量，看數字和 3D 一起變。電阻太小會燒 LED，燈帶太亮會拖垮 USB——在這裏弄壞，不花錢。",back:"← 回智造港（BOM 價格冊 / 創意流水線）",pcb:"🧾 PCB 下單前檢查卡",foot:"教學模擬：公式與量程按真實器件，3D 為重建示意、非實測。故意弄壞模式只在屏幕上壞，真機別試。聖誕樹點燈為參考實現原樣複製，來源不明，不冒充原創。",bom:"BOM 價格冊",pipe:"創意流水線",pcbnav:"PCB 檢查卡",lab:"動手實驗室",esp:"ESP 工程課",title:"動手實驗室 · 20 個電子小實驗｜FabHarbor · 智造港"},
+ en:{kick:"Hands-on Lab",h1:"Hands-on Lab",lede:"Get hands-on and see how common electronics work. 20 experiments in 6 stages, from zero to building your own lab. Change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",back:"← Back to FabHarbor (BOM Price Book / Pipeline)",pcb:"🧾 PCB pre-order checklist",foot:"Teaching simulation: real formulas and ranges, rebuilt 3D illustration, not measured data. Break-it mode only breaks on screen. The Christmas tree is a reference implementation copied as-is; origin unknown, not claimed as original.",bom:"BOM Price Book",pipe:"Idea Pipeline",pcbnav:"PCB Checklist",lab:"Hands-on Lab",esp:"ESP Course",title:"Hands-on Lab · 20 electronics experiments | FabHarbor"},
+ ja:{kick:"ハンズオンラボ",h1:"ハンズオンラボ",lede:"手を動かして、身近な電子の知識を直感的に。実験20件を6段階に配置。値を1つ変えると數字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",back:"← FabHarborに戻る（BOM価格表 / パイプライン）",pcb:"🧾 PCB発注前チェックカード",foot:"教育用シミュレーション：公式とレンジは実物準拠、3Dは再構成の模式図で実測ではありません。クリスマスツリーは參考実裝をそのまま複製したもので、出典不明・自作とは主張しません。",bom:"BOM価格表",pipe:"アイデア・パイプライン",pcbnav:"PCBチェック",lab:"ハンズオンラボ",esp:"ESPコース",title:"ハンズオンラボ · 電子実験20件 | FabHarbor"},
+ ko:{kick:"핸즈온 랩",h1:"핸즈온 랩",lede:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 20개를 6단계로 배치했습니다. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",back:"← FabHarbor로 돌아가기 (BOM 가격표 / 파이프라인)",pcb:"🧾 PCB 주문 전 체크카드",foot:"교육용 시뮬레이션: 공식과 범위는 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다. 크리스마스 트리는 참고 구현을 그대로 복사한 것으로, 출처 미상이며 자작이라 주장하지 않습니다.",bom:"BOM 가격표",pipe:"아이디어 파이프라인",pcbnav:"PCB 체크카드",lab:"핸즈온 랩",esp:"ESP 강좌",title:"핸즈온 랩 · 전자 실험 20개 | FabHarbor"}};
 function lang(){var q=new URLSearchParams(location.search).get("lang");
  var v=q||localStorage.getItem("ohb-lang")||"zh";
  v=String(v).slice(0,2);return D[v]?v:"zh";}
@@ -3487,6 +3488,7 @@ sel.addEventListener("change",function(){
 function applyTheme(p){
  var dark=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
  document.documentElement.dataset.theme=dark?"dark":"light";
+ document.documentElement.dataset.themePref=p;
  document.querySelectorAll("[data-theme-btn]").forEach(function(b){
   b.setAttribute("aria-pressed",String(b.dataset.themeBtn===p));});}
 var pref="system";try{pref=localStorage.getItem("ohb-theme")||"system";}catch(e){}
