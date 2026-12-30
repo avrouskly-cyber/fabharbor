@@ -1,15 +1,44 @@
-# FabHarbor · 智造港 — 3 套創新 UI 設計方案原型
+# FabHarbor · 智造港 — UI 設計原型與點菜式自選工作台
 
-> **由一粒元器件，到一座智慧工廠。**
-> 把原站 `open-hardware-bom`（MIT 開源硬體零件價格庫）獨立改造為 **FabHarbor · 智造港** 的互動介面探索。
-> 本目錄只放 3 套**單文件、離線可跑**的靜態 HTML 原型、README 與截圖；不改動 `design/` 以外的任何檔案。
+> **由一粒元器件，到一座智慧工廠。** · *From a single component to a smart factory.*
+> 把原站 `open-hardware-bom`（MIT 開源硬體零件價格庫）獨立探索為 **FabHarbor · 智造港** 的智慧工廠互動介面。
+> 本目錄只放**單文件、離線可跑**的靜態 HTML 原型、設計菜單與高清截圖；絕不改動 `design/` 以外的任何檔案。
 
-- 分支：`design/schemes`
+---
+
+## ⭐ v2 推薦入口：GitHub 高星設計感「點菜式 UI 自選工作台」
+
+- **分支**：`design/ui-studio-v2`
+- **主工作台**：[`design/ui-studio.html`](./ui-studio.html)（單文件離線可跑，支援 `python3 -m http.server` 與 `file://` 直接開啟）
+- **點菜菜單參考**：[`design/UI-CATALOG.md`](./UI-CATALOG.md)（完整列出 `G1–G4` 流派、`L1–L3` 骨架、`C1–C8` 組件與 URL 直達參數）
+- **核心亮點**：
+  - **4 大 GitHub 高評價設計流派即時切換 (`G1–G4`)**：`G1 Geist / Linear Precision`、`G2 Magic Bento Showcase`、`G3 Tremor Industrial Telemetry`、`G4 Glass Spatial Studio`，100% 沿用原站 `index.html` 色板變數並支援淺色／深色／跟隨系統三態。
+  - **3 種頁面骨架 (`L1–L3`)**：`L1 1080p 大屏指揮艙`、`L2 現代側欄工作台`、`L3 敘事便當盒展廳`。
+  - **8 個可獨立開關的主流交互組件 (`C1–C8`)**：`⌘K` 全局命令面板、可拖曳節點連線產線 DAG、30 格 Status Tracker 與十字準星微波形、Radix/shadcn 右側滑出詳情抽屜、支援 5 層 PCB 爆炸＋本地真 GLB 的 3D 元器件展台、Spotlight 聚光＋Border Beam 流光邊框、5 分鐘 9 站 Dynamic Island 參觀導覽島（含 Kiosk 全屏）、香港繁中／EN 雙語＋Sonner Toast。
+  - **點菜式 UI 自選台 (`Shift+D`)**：支援 URL 查詢參數雙向同步、「純淨參觀視圖」一鍵隱藏與「一鍵複製我的 UI 配方」。
+- **v2 高清截圖（`1920×1080`）**：
+  - `design/screenshots/v2-g1-geist-linear-dark.png`
+  - `design/screenshots/v2-g1-geist-linear-light.png`
+  - `design/screenshots/v2-g2-magic-bento-dark.png`
+  - `design/screenshots/v2-g3-tremor-telemetry-dark.png`
+  - `design/screenshots/v2-g4-glass-spatial-light.png`
+  - `design/screenshots/v2-picker-and-inspector.png`
+
+```bash
+# 本地預覽 v2 工作台（建議使用 http.server 以啟用真 GLB 模型載入）
+python3 -m http.server 8080
+# 瀏覽：http://localhost:8080/design/ui-studio.html
+```
+
+---
+
+## 第 1 輪原型對比保留（`design/schemes`）
+
 - 原型檔案：
-  - `scheme-a-command-deck.html` — 方案 A「指揮艙 · Command Deck」
-  - `scheme-b-open-factory.html` — 方案 B「透明工廠 · Open Factory」
-  - `scheme-c-pulse-line.html` — 方案 C「脈動產線 · Pulse Line」
-- 截圖：`design/screenshots/`（每套 1920×1080、1440×900，另附 390×844 手機自檢圖）
+  - [`scheme-a-command-deck.html`](./scheme-a-command-deck.html) — 方案 A「指揮艙 · Command Deck」
+  - [`scheme-b-open-factory.html`](./scheme-b-open-factory.html) — 方案 B「透明工廠 · Open Factory」
+  - [`scheme-c-pulse-line.html`](./scheme-c-pulse-line.html) — 方案 C「脈動產線 · Pulse Line」
+- 截圖：`design/screenshots/scheme-{a,b,c}-*.png`（每套 1920×1080、1440×900 與 390×844 手機自檢圖）
 
 ---
 
