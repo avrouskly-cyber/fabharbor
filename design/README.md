@@ -6,29 +6,52 @@
 
 ---
 
-## ⭐ v2 推薦入口：GitHub 高星設計感「點菜式 UI 自選工作台」
+## ⭐ v3 最新主推薦：結構級差異「4 流派 × 3 骨架 × 4 角色」UI Studio (`design/ui-studio-v3`)
 
-- **分支**：`design/ui-studio-v2`
+- **分支**：`design/ui-studio-v3`
 - **主工作台**：[`design/ui-studio.html`](./ui-studio.html)（單文件離線可跑，支援 `python3 -m http.server` 與 `file://` 直接開啟）
-- **點菜菜單參考**：[`design/UI-CATALOG.md`](./UI-CATALOG.md)（完整列出 `G1–G4` 流派、`L1–L3` 骨架、`C1–C8` 組件與 URL 直達參數）
-- **核心亮點**：
-  - **4 大 GitHub 高評價設計流派即時切換 (`G1–G4`)**：`G1 Geist / Linear Precision`、`G2 Magic Bento Showcase`、`G3 Tremor Industrial Telemetry`、`G4 Glass Spatial Studio`，100% 沿用原站 `index.html` 色板變數並支援淺色／深色／跟隨系統三態。
-  - **3 種頁面骨架 (`L1–L3`)**：`L1 1080p 大屏指揮艙`、`L2 現代側欄工作台`、`L3 敘事便當盒展廳`。
-  - **8 個可獨立開關的主流交互組件 (`C1–C8`)**：`⌘K` 全局命令面板、可拖曳節點連線產線 DAG、30 格 Status Tracker 與十字準星微波形、Radix/shadcn 右側滑出詳情抽屜、支援 5 層 PCB 爆炸＋本地真 GLB 的 3D 元器件展台、Spotlight 聚光＋Border Beam 流光邊框、5 分鐘 9 站 Dynamic Island 參觀導覽島（含 Kiosk 全屏）、香港繁中／EN 雙語＋Sonner Toast。
-  - **點菜式 UI 自選台 (`Shift+D`)**：支援 URL 查詢參數雙向同步、「純淨參觀視圖」一鍵隱藏與「一鍵複製我的 UI 配方」。
-- **v2 高清截圖（`1920×1080`）**：
-  - `design/screenshots/v2-g1-geist-linear-dark.png`
-  - `design/screenshots/v2-g1-geist-linear-light.png`
-  - `design/screenshots/v2-g2-magic-bento-dark.png`
-  - `design/screenshots/v2-g3-tremor-telemetry-dark.png`
-  - `design/screenshots/v2-g4-glass-spatial-light.png`
-  - `design/screenshots/v2-picker-and-inspector.png`
+- **完整圖文點菜目錄與分支深化指引**：[`design/UI-CATALOG.md`](./UI-CATALOG.md)
+- **v3 徹底解決 v2 視覺趨同問題**：做到「縮圖一眼可辨 4 套完全不同的設計語言、3 種完全不同的應用骨架與 4 大角色專屬作業區」，同時 100% 沿用 FabHarbor 原站色板並支援淺色／深色／跟隨系統三態與繁中／EN 雙語。
+
+### 三大同框標註對比海報
+
+#### 1. 四大設計流派對比（`G2 Magic Bento` / `G1 Geist Linear` / `G3 Tremor SCADA` / `G4 Glass Spatial`）
+![FabHarbor UI Studio v3 四大設計流派對比海報](screenshots/compare-4-styles.png)
+
+#### 2. 三種應用骨架對比（`L1 1080p 大屏指揮艙` / `L2 現代側欄三欄工作台` / `L3 便當盒敘事展廳`）
+![FabHarbor UI Studio v3 三種應用骨架對比海報](screenshots/compare-3-layouts.png)
+
+#### 3. 四大業務角色場景對比（`R1 對外展示` / `R2 供應鏈採購` / `R3 開發者工程` / `R4 後台管理`）
+![FabHarbor UI Studio v3 四大角色場景對比海報](screenshots/compare-4-roles.png)
+
+### v3 場景快速對照與獨立分支深化指引
+
+| 維度 | 代號與名稱 | 適用場景 | 獨立深化分支 |
+|---|---|---|---|
+| **流派** | `G2 · Magic Bento`（預設） | 政府考察大屏、展廳主視覺 | `style/g2-magic-bento` |
+| **流派** | `G1 · Geist / Linear` | 精密線框、工程規格表、無干擾技術介面 | `style/g1-geist-linear` |
+| **流派** | `G3 · Tremor / Grafana SCADA` | 工廠中控牆幕、高密度遙測與告警監控 | `style/g3-tremor-telemetry` |
+| **流派** | `G4 · Glass Spatial` | 白底貴賓簡報、創科展覽空間畫廊 | `style/g4-glass-spatial` |
+| **骨架** | `L1 · 1080p 大屏指揮艙`（預設） | 考察電視牆與中控室一屏總覽 | `layout/l1-kiosk-command-deck` |
+| **骨架** | `L2 · 現代側欄三欄工作台` | 採購核價、工程研發與後台日常作業 | `layout/l2-sidebar-workbench` |
+| **骨架** | `L3 · 便當盒敘事展廳` | 對外發布、領導匯報投影與平板導覽 | `layout/l3-editorial-showcase` |
+| **角色** | `R1 gov` / `R2 supply` / `R3 dev` / `R4 admin` | 參觀展示／批量試算 CSV／AI 拆解＋PCB 14 問／6 工位稽核 | 透過 `?role=gov\|supply\|dev\|admin` 即時切換 |
 
 ```bash
-# 本地預覽 v2 工作台（建議使用 http.server 以啟用真 GLB 模型載入）
+# 本地預覽 v3 工作台（建議使用 http.server 以啟用真 GLB 模型載入）
 python3 -m http.server 8080
 # 瀏覽：http://localhost:8080/design/ui-studio.html
 ```
+
+---
+
+<details>
+<summary>查看 v2 歷史紀錄（<code>design/ui-studio-v2</code>）</summary>
+
+- **分支**：`design/ui-studio-v2`
+- **歷史截圖**：`design/screenshots/v2-*.png`
+
+</details>
 
 ---
 
