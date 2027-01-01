@@ -1,3 +1,12 @@
+> **獨立預設分支：`layout/l2-sidebar-workbench`**  
+> **方案名稱**：L2 · 現代側欄三欄工作台骨架  
+> **開機預設配置**：`style: "g2"` · `layout: "l2"` · `role: "supply"`  
+> **適用場景**：供應鏈採購／硬體工程師／後台管理日常高頻作業：左側固定 248px 導航樹＋中央工作台＋右側檢視面板
+
+![L2 · 現代側欄三欄工作台骨架](design/screenshots/layout-l2-sidebar-workbench.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
