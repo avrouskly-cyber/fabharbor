@@ -19,6 +19,7 @@ var dark=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").m
 document.documentElement.dataset.theme=dark?"dark":"light";
 document.documentElement.dataset.themePref=p;}catch(e){}})();
 </script>
+<script src="assets/cockpit/cockpit-config.js"></script>
 <style>
 :root{
   --topbar-h:61px;
@@ -938,6 +939,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   .maintabs-pill,.ohb-toast,.backtop{transition:none}
 }
 </style>
+<link rel="stylesheet" href="assets/cockpit/cockpit.css">
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -1143,7 +1145,7 @@ const ideas = (DATA.ideasDoc||{}).ideas || [], sparkVocab = (DATA.ideasDoc||{}).
 const partBySlug = Object.fromEntries(parts.map(p => [p.slug, p]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const T2S_MAP = {"並":"并","乾":"干","亂":"乱","亞":"亚","佈":"布","佔":"占","併":"并","來":"来","係":"系","倉":"仓","個":"个","們":"们","側":"侧","備":"备","傳":"传","傷":"伤","傾":"倾","僅":"仅","價":"价","儀":"仪","儘":"尽","優":"优","儲":"储","內":"内","兩":"两","冊":"册","別":"别","刪":"删","則":"则","剎":"刹","剛":"刚","創":"创","勁":"劲","動":"动","務":"务","勢":"势","匯":"汇","區":"区","參":"参","問":"问","啓":"启","單":"单","嘯":"啸","噴":"喷","嚮":"向","嚴":"严","國":"国","圍":"围","圓":"圆","圖":"图","執":"执","報":"报","場":"场","塊":"块","墊":"垫","壓":"压","壞":"坏","壽":"寿","夠":"够","學":"学","實":"实","審":"审","寫":"写","寬":"宽","寵":"宠","寶":"宝","將":"将","專":"专","對":"对","導":"导","屜":"屉","層":"层","屬":"属","峯":"峰","島":"岛","帶":"带","幀":"帧","幣":"币","幫":"帮","幹":"干","幾":"几","庫":"库","廠":"厂","廢":"废","張":"张","強":"强","彈":"弹","彎":"弯","彙":"汇","後":"后","徑":"径","從":"从","復":"复","態":"态","慣":"惯","憑":"凭","憶":"忆","應":"应","懶":"懒","懸":"悬","拋":"抛","捨":"舍","捲":"卷","掃":"扫","掛":"挂","採":"采","換":"换","損":"损","搶":"抢","撐":"撑","撲":"扑","擇":"择","擊":"击","擋":"挡","據":"据","擠":"挤","擬":"拟","擰":"拧","擴":"扩","擾":"扰","攔":"拦","攜":"携","攝":"摄","攢":"攒","敗":"败","數":"数","斷":"断","於":"于","昇":"升","時":"时","暈":"晕","暫":"暂","書":"书","會":"会","東":"东","桿":"杆","條":"条","棄":"弃","業":"业","極":"极","構":"构","樂":"乐","標":"标","樣":"样","樹":"树","橋":"桥","機":"机","橫":"横","檔":"档","檢":"检","欄":"栏","權":"权","歐":"欧","歸":"归","殘":"残","殼":"壳","氣":"气","決":"决","沒":"没","況":"况","淺":"浅","減":"减","測":"测","湊":"凑","準":"准","滯":"滞","滾":"滚","滿":"满","漲":"涨","澆":"浇","濕":"湿","濾":"滤","瀏":"浏","為":"为","無":"无","煙":"烟","熱":"热","燈":"灯","燒":"烧","燙":"烫","營":"营","燬":"毁","爍":"烁","爾":"尔","牀":"床","牆":"墙","牽":"牵","犧":"牺","狀":"状","獨":"独","現":"现","環":"环","產":"产","畫":"画","異":"异","當":"当","疊":"叠","療":"疗","發":"发","盞":"盏","監":"监","盤":"盘","確":"确","碼":"码","磚":"砖","礎":"础","礙":"碍","禮":"礼","種":"种","稱":"称","積":"积","穩":"稳","窩":"窝","筆":"笔","節":"节","範":"范","篩":"筛","簡":"简","簾":"帘","籤":"签","約":"约","紅":"红","紋":"纹","納":"纳","紐":"纽","純":"纯","級":"级","紮":"扎","細":"细","紹":"绍","組":"组","結":"结","絕":"绝","絡":"络","給":"给","絨":"绒","統":"统","絲":"丝","經":"经","綜":"综","綠":"绿","維":"维","網":"网","綴":"缀","緊":"紧","緒":"绪","線":"线","緣":"缘","編":"编","緩":"缓","練":"练","縫":"缝","縮":"缩","縱":"纵","總":"总","繞":"绕","繪":"绘","繼":"继","續":"续","纏":"缠","纜":"缆","義":"义","習":"习","翹":"翘","聖":"圣","聞":"闻","聯":"联","聲":"声","聽":"听","脈":"脉","腦":"脑","腳":"脚","膠":"胶","臨":"临","與":"与","舉":"举","舊":"旧","萬":"万","葉":"叶","蓋":"盖","薦":"荐","藍":"蓝","藝":"艺","藥":"药","處":"处","虛":"虚","號":"号","蝕":"蚀","術":"术","衝":"冲","裏":"里","補":"补","裝":"装","製":"制","複":"复","見":"见","規":"规","視":"视","覺":"觉","覽":"览","觀":"观","觸":"触","訂":"订","計":"计","託":"托","記":"记","訣":"诀","設":"设","許":"许","診":"诊","註":"注","証":"证","評":"评","詞":"词","試":"试","話":"话","該":"该","詳":"详","誌":"志","認":"认","誕":"诞","語":"语","誤":"误","説":"说","誰":"谁","調":"调","談":"谈","請":"请","論":"论","證":"证","識":"识","譜":"谱","譯":"译","議":"议","護":"护","讀":"读","變":"变","讓":"让","豎":"竖","貓":"猫","負":"负","貨":"货","貫":"贯","貴":"贵","買":"买","費":"费","貼":"贴","賦":"赋","質":"质","賬":"账","購":"购","車":"车","軌":"轨","軟":"软","軸":"轴","較":"较","載":"载","輔":"辅","輕":"轻","輝":"辉","輪":"轮","輯":"辑","輸":"输","輻":"辐","轉":"转","辦":"办","農":"农","迴":"回","這":"这","連":"连","週":"周","進":"进","運":"运","過":"过","達":"达","違":"违","遜":"逊","遠":"远","適":"适","遲":"迟","遷":"迁","選":"选","還":"还","邊":"边","邏":"逻","郵":"邮","鄰":"邻","醫":"医","釋":"释","針":"针","鈕":"钮","鉗":"钳","銅":"铜","銘":"铭","銷":"销","鋪":"铺","鋰":"锂","錄":"录","錐":"锥","錢":"钱","錨":"锚","錫":"锡","錯":"错","録":"录","鍊":"炼","鍵":"键","鎖":"锁","鏈":"链","鏡":"镜","鐘":"钟","鐵":"铁","鑑":"鉴","長":"长","門":"门","閃":"闪","閉":"闭","開":"开","閒":"闲","間":"间","閘":"闸","閥":"阀","閾":"阈","關":"关","陣":"阵","陰":"阴","陽":"阳","階":"阶","際":"际","隨":"随","險":"险","隱":"隐","隻":"只","雙":"双","雜":"杂","離":"离","難":"难","雲":"云","電":"电","靈":"灵","靜":"静","韓":"韩","響":"响","頁":"页","頂":"顶","項":"项","順":"顺","須":"须","預":"预","頭":"头","頸":"颈","頻":"频","顆":"颗","題":"题","額":"额","類":"类","顯":"显","風":"风","飄":"飘","飽":"饱","飾":"饰","餘":"余","饋":"馈","馬":"马","驅":"驱","驗":"验","驟":"骤","體":"体","鬆":"松","鳥":"鸟","鳴":"鸣","麥":"麦","麵":"面","麼":"么","點":"点","齊":"齐","齒":"齿"}; const toSimp = s => String(s ?? "").replace(/[\u4e00-\u9fff]/g, ch => T2S_MAP[ch] || ch);
+const T2S_MAP = {"並":"并","乾":"干","亂":"乱","亞":"亚","佈":"布","佔":"占","併":"并","來":"来","係":"系","倉":"仓","個":"个","們":"们","側":"侧","備":"备","傳":"传","傷":"伤","傾":"倾","僅":"仅","價":"价","儀":"仪","儘":"尽","優":"优","儲":"储","內":"内","兩":"两","冊":"册","凍":"冻","別":"别","刪":"删","則":"则","剝":"剥","剎":"刹","剛":"刚","創":"创","勁":"劲","動":"动","務":"务","勢":"势","匯":"汇","區":"区","參":"参","問":"问","啓":"启","單":"单","嘯":"啸","噴":"喷","嚮":"向","嚴":"严","國":"国","圍":"围","圓":"圆","圖":"图","執":"执","報":"报","場":"场","塊":"块","墊":"垫","塵":"尘","壓":"压","壞":"坏","壽":"寿","夠":"够","學":"学","實":"实","審":"审","寫":"写","寬":"宽","寵":"宠","寶":"宝","將":"将","專":"专","尋":"寻","對":"对","導":"导","屜":"屉","層":"层","屬":"属","峯":"峰","島":"岛","帶":"带","幀":"帧","幣":"币","幫":"帮","幹":"干","幾":"几","庫":"库","廠":"厂","廢":"废","張":"张","強":"强","彈":"弹","彎":"弯","彙":"汇","後":"后","徑":"径","從":"从","復":"复","態":"态","慣":"惯","憑":"凭","憶":"忆","應":"应","懶":"懒","懸":"悬","拋":"抛","捨":"舍","捲":"卷","掃":"扫","掛":"挂","採":"采","揚":"扬","換":"换","損":"损","搖":"摇","搶":"抢","撐":"撑","撲":"扑","擇":"择","擊":"击","擋":"挡","據":"据","擠":"挤","擬":"拟","擰":"拧","擴":"扩","擺":"摆","擾":"扰","攔":"拦","攜":"携","攝":"摄","攢":"攒","敗":"败","數":"数","斷":"断","於":"于","昇":"升","時":"时","暈":"晕","暫":"暂","書":"书","會":"会","東":"东","桿":"杆","條":"条","棄":"弃","業":"业","極":"极","構":"构","槍":"枪","樂":"乐","標":"标","樣":"样","樹":"树","橋":"桥","機":"机","橫":"横","檔":"档","檢":"检","櫃":"柜","欄":"栏","權":"权","歐":"欧","歸":"归","殘":"残","殼":"壳","氣":"气","決":"决","沒":"没","況":"况","淺":"浅","淨":"净","涼":"凉","減":"减","測":"测","湊":"凑","溫":"温","準":"准","滯":"滞","滾":"滚","滿":"满","漲":"涨","澆":"浇","潔":"洁","濁":"浊","濕":"湿","濾":"滤","瀏":"浏","為":"为","無":"无","煙":"烟","熱":"热","燈":"灯","燒":"烧","燙":"烫","營":"营","燬":"毁","爍":"烁","爾":"尔","牀":"床","牆":"墙","牽":"牵","犧":"牺","狀":"状","獨":"独","現":"现","環":"环","產":"产","畫":"画","異":"异","當":"当","疊":"叠","療":"疗","發":"发","盞":"盏","監":"监","盤":"盘","確":"确","碼":"码","磚":"砖","礎":"础","礙":"碍","鹼":"碱","禮":"礼","種":"种","稱":"称","積":"积","穩":"稳","窩":"窝","筆":"笔","節":"节","範":"范","篩":"筛","簡":"简","簾":"帘","籤":"签","約":"约","紅":"红","紋":"纹","納":"纳","紐":"纽","純":"纯","紙":"纸","級":"级","紮":"扎","細":"细","紹":"绍","組":"组","結":"结","絕":"绝","絡":"络","給":"给","絨":"绒","統":"统","絲":"丝","經":"经","綜":"综","綠":"绿","維":"维","網":"网","綴":"缀","緊":"紧","緒":"绪","線":"线","緣":"缘","編":"编","緩":"缓","練":"练","縫":"缝","縮":"缩","縱":"纵","總":"总","繞":"绕","繪":"绘","繼":"继","續":"续","纏":"缠","纜":"缆","義":"义","習":"习","翹":"翘","聖":"圣","聞":"闻","聯":"联","聲":"声","聽":"听","脈":"脉","腦":"脑","腳":"脚","膠":"胶","臨":"临","與":"与","舉":"举","舊":"旧","萬":"万","葉":"叶","蓋":"盖","薦":"荐","藍":"蓝","藝":"艺","藥":"药","螢":"荧","處":"处","虛":"虚","號":"号","蝕":"蚀","衛":"卫","術":"术","衝":"冲","裏":"里","補":"补","裝":"装","錶":"表","製":"制","複":"复","見":"见","規":"规","視":"视","覺":"觉","覽":"览","觀":"观","觸":"触","訂":"订","計":"计","託":"托","記":"记","訣":"诀","設":"设","許":"许","診":"诊","註":"注","証":"证","評":"评","詞":"词","詢":"询","試":"试","話":"话","該":"该","詳":"详","誌":"志","認":"认","誕":"诞","語":"语","誤":"误","説":"说","誰":"谁","調":"调","談":"谈","請":"请","論":"论","證":"证","識":"识","譜":"谱","譯":"译","議":"议","護":"护","讀":"读","變":"变","讓":"让","豎":"竖","貓":"猫","負":"负","貨":"货","貫":"贯","貴":"贵","買":"买","費":"费","貼":"贴","賦":"赋","質":"质","賬":"账","購":"购","車":"车","軌":"轨","軟":"软","軸":"轴","較":"较","載":"载","輔":"辅","輕":"轻","輝":"辉","輪":"轮","輯":"辑","輸":"输","輻":"辐","轉":"转","辦":"办","農":"农","迴":"回","這":"这","連":"连","週":"周","進":"进","跡":"迹","運":"运","過":"过","達":"达","違":"违","遙":"遥","遜":"逊","遠":"远","適":"适","遲":"迟","遷":"迁","選":"选","遺":"遗","還":"还","邊":"边","邏":"逻","郵":"邮","鄰":"邻","醫":"医","釋":"释","針":"针","釘":"钉","鈕":"钮","鈴":"铃","鉗":"钳","鉛":"铅","銅":"铜","鋁":"铝","銘":"铭","銀":"银","銷":"销","鋪":"铺","鋰":"锂","錄":"录","錐":"锥","錢":"钱","錨":"锚","錫":"锡","錯":"错","録":"录","鋼":"钢","鍊":"炼","鍵":"键","鎖":"锁","鏈":"链","鏡":"镜","鐘":"钟","鐵":"铁","鑑":"鉴","鑰":"钥","鐳":"镭","鑷":"镊","長":"长","門":"门","閃":"闪","閉":"闭","開":"开","閒":"闲","間":"间","閱":"阅","閘":"闸","閥":"阀","閾":"阈","關":"关","陣":"阵","陰":"阴","陽":"阳","階":"阶","際":"际","隨":"随","險":"险","隱":"隐","隻":"只","雙":"双","雜":"杂","離":"离","難":"难","雲":"云","電":"电","霧":"雾","靈":"灵","靜":"静","韓":"韩","響":"响","頁":"页","頂":"顶","項":"项","順":"顺","須":"须","預":"预","頭":"头","頸":"颈","頻":"频","顆":"颗","題":"题","額":"额","類":"类","顯":"显","風":"风","飄":"飘","飽":"饱","飾":"饰","餘":"余","饋":"馈","馬":"马","驅":"驱","驗":"验","驟":"骤","體":"体","鬆":"松","鳥":"鸟","鳴":"鸣","麥":"麦","麵":"面","麼":"么","黃":"黄","點":"点","齊":"齐","齒":"齿"}; const toSimp = s => String(s ?? "").replace(/[\u4e00-\u9fff]/g, ch => T2S_MAP[ch] || ch);
 const money = v => "¥" + (Number.isInteger(v) ? v.toLocaleString() : v.toFixed(2));
 const priceText = p => p.priceLow == null ? "價格待核實" :
   (money(p.priceLow) === money(p.priceHigh) ? money(p.priceLow)
@@ -1190,7 +1192,7 @@ viewBtns.forEach(b => b.addEventListener("click", () => applyView(b.dataset.view
 try { applyView(localStorage.getItem("ohb-view") || "grid"); } catch (e) { applyView("grid"); }
 
 /* ---------- 篩選狀態 ---------- */
-const state = { q: "", group: "", range: "", verOnly: false, pricedOnly: false, sort: "default" };
+const state = { q: "", group: "", range: "", verOnly: false, pricedOnly: false, customFilter: "", sort: "default" };
 const RANGES = [
   ["", "全部價格"], ["0-10", "¥10 內"], ["10-50", "¥10–50"], ["50-100", "¥50–100"],
   ["100-500", "¥100–500"], ["500-", "¥500+"]
@@ -1226,7 +1228,7 @@ function amzLine(p){
   return `<div class="amz" title="${esc(a.note||"")} · 核價 ${esc(a.checkedAt||"")}">${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${inner} ↗</a>` : inner}</div>`;
 }
 function card(p, i) {
-  return `<article class="card${i < 24 ? " card-in" : ""}"${i < 24 ? ` style="animation-delay:${i * 24}ms"` : ""} tabindex="0" aria-label="${esc(p.name)}">
+  return `<article class="card${i < 24 ? " card-in" : ""}" data-part-slug="${esc(p.slug)}"${i < 24 ? ` style="animation-delay:${i * 24}ms"` : ""} tabindex="0" aria-label="${esc(p.name)}">
     <div class="thumb">${p.image
       ? `<img src="${esc(p.image)}" alt="${esc(p.name)} 產品圖" loading="lazy">`
       : `<div class="noimg">暫無圖片</div>`}</div>
@@ -1249,6 +1251,10 @@ function renderParts() {
     (!state.group || p.group === state.group) &&
     (!state.verOnly || p.verified) &&
     (!state.pricedOnly || p.priceLow != null) &&
+    (!state.customFilter ||
+      (state.customFilter === "multi" && (((p.offers||[]).filter(o=>o.priceLow!=null).length >= 2) || (p.priceLow != null && p.amazon && p.amazon.usdLow != null))) ||
+      (state.customFilter === "amz" && !!(p.amazon && p.amazon.usdLow != null)) ||
+      (state.customFilter === "unverified" && p.priceLow == null)) &&
     inRange(p) &&
     tokens.every(t => toSimp(p.name + " " + p.spec + " " + p.category + " " + p.group + " " + p.slug)
       .toLowerCase().includes(t)));
@@ -1261,7 +1267,7 @@ function renderParts() {
   $("parts").innerHTML = list.map(card).join("");
   $("qClear").hidden = !$("q").value;
   $("empty").hidden = list.length > 0;
-  const active = [state.q, state.group, state.range, state.verOnly, state.pricedOnly].filter(Boolean).length;
+  const active = [state.q, state.group, state.range, state.verOnly, state.pricedOnly, state.customFilter].filter(Boolean).length;
   $("count").innerHTML = `顯示 <b>${list.length}</b> / ${parts.length} 項` +
     (active ? ` · 已啓用 ${active} 個篩選條件` : "");
 }
@@ -1299,7 +1305,7 @@ $("priceChips").addEventListener("click", e => {
   });
 });
 $("clearFilters").addEventListener("click", () => {
-  Object.assign(state, { q:"", group:"", range:"", verOnly:false, pricedOnly:false, sort:"default" });
+  Object.assign(state, { q:"", group:"", range:"", verOnly:false, pricedOnly:false, customFilter:"", sort:"default" });
   $("q").value = ""; $("sort").value = "default";
   document.querySelectorAll("#groupList .fbtn").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.group === "")));
@@ -1313,6 +1319,30 @@ $("clearFilters").addEventListener("click", () => {
 $("filterToggle").addEventListener("click", () => {
   const open = $("filters").classList.toggle("open");
   $("filterToggle").setAttribute("aria-expanded", String(open));
+});
+window.OHB_BRIDGE = Object.assign(window.OHB_BRIDGE || {}, {
+  toSimp: toSimp,
+  applyTheme: applyTheme,
+  getPartsState: () => Object.assign({}, state),
+  setPartsFilter: (opts) => {
+    if (!opts) return;
+    if ("q" in opts) { state.q = opts.q || ""; $("q").value = state.q; }
+    if ("group" in opts) {
+      state.group = opts.group || "";
+      document.querySelectorAll("#groupList .fbtn").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.dataset.group === state.group)));
+    }
+    if ("range" in opts) {
+      state.range = opts.range || "";
+      document.querySelectorAll("#priceChips .chip").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.dataset.range === state.range)));
+    }
+    if ("verOnly" in opts) { state.verOnly = !!opts.verOnly; $("verOnly").setAttribute("aria-pressed", String(state.verOnly)); }
+    if ("pricedOnly" in opts) { state.pricedOnly = !!opts.pricedOnly; $("pricedOnly").setAttribute("aria-pressed", String(state.pricedOnly)); }
+    if ("customFilter" in opts) state.customFilter = opts.customFilter || "";
+    if ("sort" in opts) { state.sort = opts.sort || "default"; $("sort").value = state.sort; }
+    renderParts();
+  }
 });
 renderParts();
 
@@ -2954,6 +2984,11 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
   });
   var mx0 = location.hash.match(/^#ext-(\d+)$/);
   if (mx0) openExternal(parseInt(mx0[1], 10), null);
+  window.OHB_BRIDGE = Object.assign(window.OHB_BRIDGE || {}, {
+    openIdea: openIdea,
+    openExample: openExample,
+    openExternal: openExternal
+  });
 
   /* ---------- 卡片下一步行 + 段位篩選 ---------- */
   ideas.forEach(function (idea) {
@@ -5098,7 +5133,7 @@ window.addEventListener("hashchange",legacyHash);
 <style>
 .pd-overlay{position:fixed;inset:0;z-index:210;background:rgba(4,18,24,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .22s}
 .pd-overlay.open{opacity:1;pointer-events:auto}
-.pd-drawer{position:fixed;top:0;right:0;z-index:211;width:min(680px,100vw);height:100dvh;background:var(--surface,#fff);color:var(--text,#12211c);box-shadow:-24px 0 60px rgba(0,0,0,.28);transform:translateX(102%);transition:transform .26s ease;display:flex;flex-direction:column}
+.pd-drawer{position:fixed;top:0;right:0;z-index:211;width:min(680px,100vw);height:100dvh;background:var(--surface,#fff);color:var(--ink,var(--text,#12211c));box-shadow:-24px 0 60px rgba(0,0,0,.28);transform:translateX(102%);transition:transform .26s ease;display:flex;flex-direction:column}
 .pd-drawer.open{transform:none}
 .pd-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line,#dce8e0)}
 .pd-head h3{margin:0;font-size:22px;line-height:1.3}
@@ -5323,5 +5358,6 @@ window.OHBOpenPart=openPart;
 
 <script>/*OHB-KAATAA-LANG-v1*/document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="kaataa-"]');if(!a)return;try{var l=localStorage.getItem('ohb-lang')||document.documentElement.lang||'zh';var u=new URL(a.href,location.href);u.searchParams.set('lang',String(l).toLowerCase().indexOf('en')===0?'en':'zh');a.href=u.toString();}catch(err){}},true);</script>
 
+<script src="assets/cockpit/cockpit.js" defer></script>
 </body>
 </html>
