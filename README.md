@@ -1,3 +1,12 @@
+> **獨立預設分支：`layout/l1-kiosk-command-deck`**  
+> **方案名稱**：L1 · 1080p 展廳大屏指揮艙骨架（正式主線預設）  
+> **開機預設配置**：`style: "g2"` · `layout: "l1"` · `role: "gov"`  
+> **適用場景**：政府現場考察電視牆／智慧工廠中控室：首屏一屏收斂 KPI、產線 DAG、3D 展台與 5 分鐘自動導覽島
+
+![L1 · 1080p 展廳大屏指揮艙骨架（正式主線預設）](design/screenshots/layout-l1-kiosk-deck.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
