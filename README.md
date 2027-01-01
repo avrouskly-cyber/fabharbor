@@ -1,3 +1,12 @@
+> **獨立預設分支：`style/g4-glass-spatial`**  
+> **方案名稱**：G4 · Glass Spatial 毛玻璃空間展廳風  
+> **開機預設配置**：`style: "g4"` · `layout: "l1"` · `role: "gov"`  
+> **適用場景**：多色柔和環境光場透過毛玻璃折射＋置中展覽海報排版與大留白，適合明亮會議廳與白底匯報投影
+
+![G4 · Glass Spatial 毛玻璃空間展廳風](design/screenshots/style-g4-glass-spatial.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
