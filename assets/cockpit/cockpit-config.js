@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  window.FABHARBOR_DEFAULT_CONFIG = { style: "g2", layout: "l1", role: "gov" };
+  window.FABHARBOR_DEFAULT_CONFIG = { style: "g2", layout: "l3", role: "gov" };
 
   var VALID_STYLES = { g1: 1, g2: 1, g3: 1, g4: 1 };
   var VALID_LAYOUTS = { l1: 1, l2: 1, l3: 1 };

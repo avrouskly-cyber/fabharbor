@@ -1,3 +1,12 @@
+> **獨立預設分支：`layout/l3-editorial-showcase`**  
+> **方案名稱**：L3 · 便當盒敘事展廳長頁骨架  
+> **開機預設配置**：`style: "g2"` · `layout: "l3"` · `role: "gov"`  
+> **適用場景**：對外官網發布／政府領導投影匯報／平板導覽：左側黏性章節進度軌＋雙欄海報 Hero＋分段敘事展區
+
+![L3 · 便當盒敘事展廳長頁骨架](design/screenshots/layout-l3-editorial-showcase.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
