@@ -1,3 +1,12 @@
+> **獨立預設分支：`style/g1-geist-linear`**  
+> **方案名稱**：G1 · Geist / Linear 極簡精密線框風  
+> **開機預設配置**：`style: "g1"` · `layout: "l1"` · `role: "gov"`  
+> **適用場景**：44px 貼邊命令列＋零圓角 1px Hairline 建築格紙＋交點 + 十字準星，適合極簡精密工程美學場景
+
+![G1 · Geist / Linear 極簡精密線框風](design/screenshots/style-g1-geist-linear.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
