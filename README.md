@@ -1,3 +1,12 @@
+> **獨立預設分支：`style/g3-tremor-telemetry`**  
+> **方案名稱**：G3 · Tremor / Grafana 工業中控遙測大屏風  
+> **開機預設配置**：`style: "g3"` · `layout: "l1"` · `role: "gov"`  
+> **適用場景**：28px 工程藍圖網格＋四角瞄準角標＋SCADA 跑馬燈與大型 OEE 刻度儀表環，適合車間中控室遙測大屏
+
+![G3 · Tremor / Grafana 工業中控遙測大屏風](design/screenshots/style-g3-tremor-telemetry.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
