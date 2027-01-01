@@ -1,3 +1,12 @@
+> **獨立預設分支：`style/g2-magic-bento`**  
+> **方案名稱**：G2 · Magic Bento 便當盒流光風（正式主線預設）  
+> **開機預設配置**：`style: "g2"` · `layout: "l1"` · `role: "gov"`  
+> **適用場景**：不對稱 Bento 馬賽克＋動態 Border Beam 流光框＋Spotlight 聚光懸浮，適合政府考察與創科品牌主展台
+
+![G2 · Magic Bento 便當盒流光風（正式主線預設）](design/screenshots/style-g2-magic-bento.png)
+
+---
+
 # FabHarbor · 智造港
 
 **由一粒元器件，到一座智慧工廠。** / *From a single component to a smart factory.*
